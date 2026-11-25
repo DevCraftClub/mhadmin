@@ -138,6 +138,33 @@ final class Registry {
 	}
 
 	/**
+	 * Хост-модуль (после встраивания сателлитов), у которого есть это action.
+	 *
+	 * Нужен, когда URL открыли с чужим `mod` (например `devcraft` вместо `notifications`).
+	 *
+	 * @since 200.4.2
+	 */
+	public function hostForAction(string $action): ?PluginContext {
+		if($action === '') {
+			return NULL;
+		}
+
+		foreach($this->modules() as $modId => $manifest) {
+			if($manifest->extends !== NULL && $manifest->extends !== '') {
+				continue;
+			}
+
+			$context = $this->forMod((string) $modId);
+
+			if($context !== NULL && $context->pageClass($action) !== NULL) {
+				return $context;
+			}
+		}
+
+		return NULL;
+	}
+
+	/**
 	 * Контексты модулей с extends === $hostMod (без повторного enrich).
 	 *
 	 * @return list<PluginContext>

@@ -28,12 +28,14 @@ use DevCraft\Core\Twig\EnvironmentFactory;
 use DevCraft\Core\Admin\AdminErrorRenderer;
 use DevCraft\Core\Database\DatabaseGateway;
 use DevCraft\Core\Exception\DevCraftException;
+use DevCraft\Core\Module\PluginContext;
 use DevCraft\Core\Support\AssetsCheckerService;
 use DevCraft\Core\Support\DataManager;
 use DevCraft\Core\Support\ExceptionDetailFormatter;
 use DevCraft\Core\Config\DevCraftConfig;
 use DevCraft\Core\Debug\DebugHooks;
 use DevCraft\Core\Logging\LogGenerator;
+use DevCraft\Modules\Admin\AdminIdentity;
 
 /**
  * Главный контейнер приложения DevCraft (Singleton).
@@ -207,16 +209,17 @@ final class Application {
 			$action = (string) $_GET['sites'];
 		}
 
-		if($action === 'clear_cache') {
-			$this->handleClearCacheAction($mod ?? 'devcraft');
-			return;
-		}
-
 		$errorRenderer = new AdminErrorRenderer();
 		$plugin        = NULL;
 
 		try {
 			$plugin = $this->registry()->forModuleDir($moduleDir, $mod);
+
+			if($action === 'clear_cache') {
+				$this->handleClearCacheAction($plugin?->mod() ?? ($mod ?? AdminIdentity::mod()), $plugin);
+
+				return;
+			}
 
 			if($plugin === NULL) {
 				$errorRenderer->render(
@@ -264,7 +267,7 @@ final class Application {
 	 *
 	 * @since 200.4.2
 	 */
-	private function handleClearCacheAction(string $mod): void {
+	private function handleClearCacheAction(string $mod, ?PluginContext $plugin = NULL): void {
 		global $dle_login_hash;
 
 		$requestHash = (string) ($_REQUEST['user_hash'] ?? '');
@@ -276,6 +279,8 @@ final class Application {
 				__('Ошибка'),
 				__('Недопустимый хеш сессии. Обновите страницу и повторите.'),
 				403,
+				NULL,
+				$plugin,
 			);
 
 			return;

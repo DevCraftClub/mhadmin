@@ -116,6 +116,22 @@ final class Router {
 		$class = $plugin->pageClass($action);
 
 		if($class === NULL || !class_exists($class)) {
+			$owner = Application::instance()->registry()->hostForAction($action);
+
+			if($owner !== NULL && $owner->mod() !== $plugin->mod()) {
+				$url = '?mod=' . rawurlencode($owner->mod()) . '&action=' . rawurlencode($action);
+
+				if(!headers_sent()) {
+					header('Location: ' . $url, true, 302);
+				}
+
+				echo '<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0;url='
+					. htmlspecialchars($url, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
+					. '"></head><body></body></html>';
+
+				return;
+			}
+
 			$errorRenderer->render(
 				AdminErrorKind::NotFound,
 				__('Страница не найдена'),

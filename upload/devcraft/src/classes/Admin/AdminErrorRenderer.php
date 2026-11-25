@@ -66,7 +66,8 @@ final class AdminErrorRenderer {
 			http_response_code($status);
 		}
 
-		$mod = $plugin?->mod() ?? 'devcraft';
+		$mod        = $plugin?->mod() ?? AdminIdentity::mod();
+		$homeAction = $plugin?->defaultAction() ?? 'dashboard';
 
 		$template = match ($kind) {
 			AdminErrorKind::NotFound    => 'core/errors/404.twig',
@@ -80,8 +81,17 @@ final class AdminErrorRenderer {
 			AdminErrorKind::Generic     => '',
 		};
 
+		$returnAction = (string) ($_GET['action'] ?? '');
+
+		if($returnAction === '' || preg_match('/^[a-z0-9_-]{1,64}$/i', $returnAction) !== 1 || $returnAction === 'clear_cache') {
+			$returnAction = $homeAction;
+		}
+
 		$clearCacheUrl = $kind === AdminErrorKind::ServerError
-			? '?mod=' . rawurlencode($mod) . '&action=clear_cache&user_hash=' . rawurlencode((string) ($dle_login_hash ?? ''))
+			? '?mod=' . rawurlencode($mod)
+				. '&action=clear_cache'
+				. '&user_hash=' . rawurlencode((string) ($dle_login_hash ?? ''))
+				. '&return=' . rawurlencode($returnAction)
 			: '';
 
 		$assetBase = Application::instance()->public_asset_url();
@@ -96,7 +106,7 @@ final class AdminErrorRenderer {
 				'message'       => $message,
 				'detail'        => $detail,
 				'code'          => $code,
-				'dashboard_url' => '?mod=' . rawurlencode($mod) . '&action=dashboard',
+				'dashboard_url' => '?mod=' . rawurlencode($mod) . '&action=' . rawurlencode($homeAction),
 				'clear_cache_url' => $clearCacheUrl,
 				'migrations_url'  => $kind === AdminErrorKind::ServerError? self::migrationsUrl() : '',
 			]),

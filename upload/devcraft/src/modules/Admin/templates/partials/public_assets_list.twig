@@ -34,8 +34,6 @@
 
 	<p class="text-small mb-2">{{ total|default(rows|length) }} {{ 'записей'|trans }}</p>
 
-	{% include 'core/includes/page/hydrate_shell.twig' with { hydrate: hydrate|default(null) } only %}
-
 	<table id="dc-public-assets-table" class="table striped table-border row-hover mt-2 dc-public-assets-table">
 		<thead>
 			<tr>

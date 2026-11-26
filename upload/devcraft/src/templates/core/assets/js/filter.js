@@ -774,10 +774,13 @@
       ? Math.max(1, parseInt(String(tableEl._dcPendingPage), 10) || 0)
       : 0;
     const dataPage = Math.max(1, parseInt(String(data.page || 1), 10) || 1);
-    const page = Math.max(
-      1,
-      pending || dataPage,
-    );
+
+    // Устаревший ответ (другая страница ещё в полёте) — не трогаем пейджер.
+    if (pending && dataPage !== pending) {
+      return;
+    }
+
+    const page = dataPage;
     const perPage = Math.max(
       1,
       parseInt(String(data.perPage || tableEl.getAttribute('data-rows') || 25), 10) || 25,
@@ -1022,21 +1025,6 @@
       const val = detail.val != null ? detail.val : detail;
       handleServerRowsCountChange(tableEl, val);
     });
-
-    // Дубль через Dom.on — на случай старых вызовов/обёрток.
-    if ($table && typeof $table.on === 'function') {
-      $table.on('data-loaded', function (event) {
-        onListPayload(getMetroEventDetail(event));
-      });
-      $table.on('data-load-end', function (event) {
-        onServerPagingApply(getMetroEventDetail(event));
-      });
-      $table.on('draw', function () {
-        if (isServerPagedTable(tableEl) && tableEl._dcServerPageData) {
-          applyServerPaging(tableEl, tableEl._dcServerPageData);
-        }
-      });
-    }
 
     bindServerPaginationClicks(tableEl);
   }

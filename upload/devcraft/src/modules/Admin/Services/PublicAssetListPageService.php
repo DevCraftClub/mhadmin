@@ -123,8 +123,9 @@ final class PublicAssetListPageService {
 			$rows[] = [
 				'id'              => $entry->id(),
 				'name'            => $entry->name,
-				'content'         => $content,
 				'content_preview' => $preview,
+				// Полный текст только для ручных — кнопка «Копировать».
+				'content'         => $entry->origin === 'manual' ? $content : '',
 				'origin'          => $entry->origin,
 				'active'          => $entry->active,
 				'module_code'     => $entry->module_code,

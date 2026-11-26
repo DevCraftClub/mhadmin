@@ -111,10 +111,14 @@ final class QueryBuilder extends AbstractWith {
 	/**
 	 * Собирает билдеры в {@see QueryCollector} для совместного execute / executeAsync.
 	 *
+	 * Принимает один билдер, несколько аргументов или массив (как {@see QueryCollector::withQuery()}).
+	 *
+	 * @param   QueryBuilder|list<QueryBuilder>  ...$builders
+	 *
 	 * @since 200.4.2
 	 */
-	public static function collector(QueryBuilder ...$builders): QueryCollector {
-		return new QueryCollector(array_values($builders));
+	public static function collector(QueryBuilder|array ...$builders): QueryCollector {
+		return (new QueryCollector([]))->withQuery(...$builders);
 	}
 
 	/**

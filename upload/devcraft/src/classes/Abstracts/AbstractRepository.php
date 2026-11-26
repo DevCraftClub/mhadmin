@@ -142,9 +142,11 @@ abstract class AbstractRepository extends Repository implements RepositoryInterf
 		$select = $this->select();
 		$this->applyCriteria($select, $criteria);
 
-		$total = $select->count();
-		$page  = max(1, $page);
-		$order = in_array($order, $allowedOrderColumns, true)? $order : $defaultOrder;
+		$total   = $select->count();
+		$perPage = max(1, $perPage);
+		$pages   = $total === 0 ? 1 : (int) max(1, (int) ceil($total / $perPage));
+		$page    = min(max(1, $page), $pages);
+		$order   = in_array($order, $allowedOrderColumns, true)? $order : $defaultOrder;
 
 		return [
 			'items' => $this->fetchFilteredPage($select, $order, $sort, $perPage, $page, $columns),

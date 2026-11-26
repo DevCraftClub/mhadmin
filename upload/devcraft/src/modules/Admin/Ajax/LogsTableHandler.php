@@ -118,12 +118,12 @@ final class LogsTableHandler implements AjaxHandlerInterface {
 
 		$pageResult = ListPageResolver::result($rows, (int) $result['total'], $listRequest);
 
-		return new JsonResponse(array_merge(
+		return new JsonResponse(ListPageResolver::withLoadGen(array_merge(
 			[
 				'header' => $this->buildTableHeader($schema, $order, $sort),
 			],
 			$pageResult->toArray(),
-		));
+		), $query));
 	}
 
 	/**

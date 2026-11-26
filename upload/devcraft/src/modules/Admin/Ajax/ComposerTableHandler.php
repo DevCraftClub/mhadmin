@@ -93,7 +93,7 @@ final class ComposerTableHandler implements AjaxHandlerInterface {
 
 			$pageResult = ListPageResolver::result($rows, (int) ($listResult['total'] ?? 0), $listRequest);
 
-			return new JsonResponse(array_merge(
+			return new JsonResponse(ListPageResolver::withLoadGen(array_merge(
 				[
 					'header' => [
 						['name' => 'package', 'title' => __('Пакет'), 'sortable' => true],
@@ -106,7 +106,7 @@ final class ComposerTableHandler implements AjaxHandlerInterface {
 					],
 				],
 				$pageResult->toArray(),
-			));
+			), $query));
 		} catch(\Throwable $e) {
 			LogGenerator::for(AdminIdentity::name())->log($e->getMessage(), 'error');
 

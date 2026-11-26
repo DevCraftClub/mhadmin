@@ -34,17 +34,7 @@ final class NarrowInQueryMergeStrategy implements QueryMergeStrategyInterface {
 			$merged = $merged->withOrder($order);
 		}
 
-		$limit = $template->getLimit();
-
-		if($limit !== null) {
-			$merged = $merged->withLimit($limit);
-		}
-
-		$offset = $template->getOffset();
-
-		if($offset !== null) {
-			$merged = $merged->withOffset($offset);
-		}
+		// limit/offset в analyze запрещены — на слитный IN не переносим.
 
 		return $merged;
 	}

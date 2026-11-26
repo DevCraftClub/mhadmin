@@ -214,9 +214,10 @@ final class FilterFormService {
 	 */
 	public static function getDefaultFilters(array $additionalFilters = []): array {
 		$defaultFilters = [
-			'page'       => FILTER_VALIDATE_INT,
-			'perPage'    => FILTER_VALIDATE_INT,
-			'list_count' => FILTER_VALIDATE_INT,
+			'page'         => FILTER_VALIDATE_INT,
+			'perPage'      => FILTER_VALIDATE_INT,
+			'list_count'   => FILTER_VALIDATE_INT,
+			'dc_load_gen'  => FILTER_VALIDATE_INT,
 			'mod'        => FILTER_SANITIZE_FULL_SPECIAL_CHARS|FILTER_NULL_ON_FAILURE,
 			'action'     => FILTER_SANITIZE_FULL_SPECIAL_CHARS|FILTER_NULL_ON_FAILURE,
 			'sites'      => FILTER_SANITIZE_FULL_SPECIAL_CHARS|FILTER_NULL_ON_FAILURE,

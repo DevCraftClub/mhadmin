@@ -21,8 +21,12 @@ final class QueryCollector {
 	 * @param   QueryMergeStrategyInterface|null  $strategy  По умолчанию узкое IN-слияние.
 	 */
 	public function __construct(array $builders, ?QueryMergeStrategyInterface $strategy = null) {
-		$this->builders = array_values($builders);
+		$this->builders = [];
 		$this->strategy = $strategy ?? new NarrowInQueryMergeStrategy();
+
+		if($builders !== []) {
+			$this->withQuery($builders);
+		}
 	}
 
 	/**

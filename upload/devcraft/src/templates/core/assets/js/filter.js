@@ -523,6 +523,10 @@
       url.searchParams.set('perPage', String(perPage));
     }
 
+    if (tableEl && tableEl._dcLoadGen) {
+      url.searchParams.set('dc_load_gen', String(tableEl._dcLoadGen));
+    }
+
     const rules = parseFilterJson(
       document.getElementById('dc-filter-bar')?.dataset.filterRules,
       [],
@@ -774,8 +778,10 @@
       ? Math.max(1, parseInt(String(tableEl._dcPendingPage), 10) || 0)
       : 0;
     const dataPage = Math.max(1, parseInt(String(data.page || 1), 10) || 1);
-
-    // Устаревший ответ (другая страница ещё в полёте) — не трогаем пейджер.
+    // Устаревший ответ (другое поколение или чужая страница) — не трогаем пейджер.
+    if (isStaleListPayload(tableEl, data)) {
+      return;
+    }
     if (pending && dataPage !== pending) {
       return;
     }
@@ -878,6 +884,140 @@
     return getFilterTablePlugin();
   }
 
+  /** Ответ устарел: ждём gen, а в JSON его нет или он другой. */
+  function isStaleListPayload(tableEl, data) {
+    const currentGen = parseInt(String((tableEl && tableEl._dcLoadGen) || 0), 10) || 0;
+    if (currentGen <= 0) {
+      return false;
+    }
+
+    const dataGen = parseInt(String((data && data.dc_load_gen) || 0), 10) || 0;
+    return dataGen !== currentGen;
+  }
+
+  /**
+   * Для серверных таблиц: свой fetch с AbortController и проверкой dc_load_gen
+   * до _createItemsFromJSON / _rebuild (иначе Metro рисует чужие строки).
+   */
+  function wrapServerPagedTableLoadData(tableEl, plugin) {
+    if (!tableEl || !plugin || typeof plugin.loadData !== 'function') {
+      return;
+    }
+    if (!isServerPagedTable(tableEl) || plugin._dcLoadDataWrapped === true) {
+      return;
+    }
+
+    plugin._dcLoadDataWrapped = true;
+
+    plugin.loadData = function (source, rebuild) {
+      const nextRebuild = rebuild !== false;
+      const url = (source != null && String(source) !== '')
+        ? source
+        : (plugin.options && plugin.options.source);
+
+      if (!url) {
+        if (typeof plugin._rebuild === 'function') {
+          plugin._rebuild(nextRebuild);
+        }
+        return;
+      }
+
+      if (plugin._dcFetchAbort) {
+        try {
+          plugin._dcFetchAbort.abort();
+        } catch (error) {
+          // ignore
+        }
+      }
+
+      const ac = new AbortController();
+      plugin._dcFetchAbort = ac;
+      const expectedGen = parseInt(String(tableEl._dcLoadGen || 0), 10) || 0;
+
+      if (plugin.options) {
+        plugin.options.source = url;
+      }
+
+      if (plugin.element && typeof plugin.element.html === 'function') {
+        plugin.element.html('');
+      }
+
+      if (typeof plugin._fireEvent === 'function') {
+        plugin._fireEvent('data-load', { source: url });
+      }
+
+      const runFetch = function () {
+        fetch(url, { signal: ac.signal })
+          .then(function (res) {
+            if (!res.ok) {
+              throw new Error(String(res.status));
+            }
+            return res.json();
+          })
+          .then(function (payload) {
+            if (expectedGen > 0) {
+              const dataGen = parseInt(String((payload && payload.dc_load_gen) || 0), 10) || 0;
+              if (dataGen !== expectedGen) {
+                if (plugin.activity && typeof plugin.activity.hide === 'function') {
+                  plugin.activity.hide();
+                }
+                return;
+              }
+            }
+
+            if (plugin.activity && typeof plugin.activity.hide === 'function') {
+              plugin.activity.hide();
+            }
+
+            plugin.items = [];
+            plugin.heads = [];
+            plugin.foots = [];
+
+            if (typeof plugin._fireEvent === 'function') {
+              plugin._fireEvent('data-loaded', { source: url, data: payload });
+            }
+
+            if (plugin.options && Array.isArray(plugin.options.head)) {
+              plugin.heads = plugin.options.head;
+            }
+            if (plugin.options && Array.isArray(plugin.options.body)) {
+              plugin.items = plugin.options.body;
+            }
+
+            if (typeof plugin._createItemsFromJSON === 'function') {
+              plugin._createItemsFromJSON(payload);
+            }
+            if (typeof plugin._rebuild === 'function') {
+              plugin._rebuild(nextRebuild);
+            }
+            if (typeof plugin._resetInspector === 'function') {
+              plugin._resetInspector();
+            }
+            if (typeof plugin._fireEvent === 'function') {
+              plugin._fireEvent('data-load-end', { source: url, data: payload });
+            }
+          })
+          .catch(function (error) {
+            if (error && error.name === 'AbortError') {
+              return;
+            }
+            if (plugin.activity && typeof plugin.activity.hide === 'function') {
+              plugin.activity.hide();
+            }
+            if (typeof plugin._fireEvent === 'function') {
+              plugin._fireEvent('data-load-error', { source: url, error: error });
+            }
+          });
+      };
+
+      if (plugin.activity && typeof plugin.activity.show === 'function') {
+        plugin.activity.show(runFetch);
+      } else {
+        runFetch();
+      }
+    };
+  }
+
   function reloadFilterTable(pageOverride) {
     const tableEl = getFilterTableEl();
     const plugin = getFilterTablePlugin();
@@ -886,13 +1026,20 @@
       return;
     }
 
+    wrapServerPagedTableLoadData(tableEl, plugin);
+
     // Старые строки остаются до ответа — только уведомление и индикатор Metro.
     showListLoadingAlert();
 
-    const sourceUrl = buildTableSourceUrl(pageOverride);
-    if (pageOverride != null) {
-      tableEl._dcPendingPage = Math.max(1, parseInt(String(pageOverride), 10) || 1);
-    }
+    tableEl._dcLoadGen = (tableEl._dcLoadGen || 0) + 1;
+
+    const pageUrl = new URL(window.location.href);
+    const expectedPage = pageOverride != null
+      ? Math.max(1, parseInt(String(pageOverride), 10) || 1)
+      : Math.max(1, parseInt(pageUrl.searchParams.get('page') || '1', 10) || 1);
+    tableEl._dcPendingPage = expectedPage;
+
+    const sourceUrl = buildTableSourceUrl(pageOverride != null ? pageOverride : expectedPage);
     tableEl.setAttribute('data-source', sourceUrl);
 
     if (typeof plugin.setDataSourceUrl === 'function') {
@@ -975,10 +1122,13 @@
       const data = extractListPayload(detail) || (detail && detail.data) || detail;
 
       if (data && typeof data.total !== 'undefined') {
+        if (isStaleListPayload(tableEl, data)) {
+          return;
+        }
         updateTableTotalDisplay(data.total);
+        // Пейджер — на dataloadend/draw (после _rebuild Metro), не здесь.
         if (isServerPagedTable(tableEl)) {
-          // loadData часто не доходит до draw/dataloadend — пейджер ставим здесь (событие стабильно есть).
-          applyServerPaging(tableEl, data);
+          tableEl._dcServerPageData = data;
         }
       } else if (data && Array.isArray(data) && !isServerPagedTable(tableEl)) {
         updateTableTotalDisplay(data.length);
@@ -1901,23 +2051,32 @@
       bindLogsTableMetroEvents(tableEl);
     }
 
-    const sourceUrl = buildTableSourceUrl();
-    tableEl.setAttribute('data-source', sourceUrl);
+    tableEl._dcLoadGen = (tableEl._dcLoadGen || 0) + 1;
 
-    const plugin = getFilterTablePlugin();
+    const sourceUrl = buildTableSourceUrl();
+
+    let plugin = getFilterTablePlugin();
+
+    // Без source на create — иначе Metro сам fetch до нашей обёртки.
+    if (!plugin) {
+      tableEl.setAttribute('data-source', '');
+      DevCraft.Metro.makePlugin(tableEl, 'table');
+      plugin = getFilterTablePlugin();
+    }
 
     if (!plugin) {
-      DevCraft.Metro.makePlugin(tableEl, 'table');
+      tableEl.setAttribute('data-source', sourceUrl);
       return;
     }
 
-    const existingSource = (plugin.options && plugin.options.source) || tableEl.getAttribute('data-source') || '';
+    wrapServerPagedTableLoadData(tableEl, plugin);
 
+    tableEl.setAttribute('data-source', sourceUrl);
     if (plugin.options) {
       plugin.options.source = sourceUrl;
     }
 
-    if (!logsTableSourcesMatch(existingSource, sourceUrl) && typeof plugin.loadData === 'function') {
+    if (typeof plugin.loadData === 'function') {
       plugin.loadData(sourceUrl);
     }
   }

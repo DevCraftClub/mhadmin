@@ -45,4 +45,22 @@ final class ListPageResolver {
 		return ListPageResult::from($rows, $total, $request, $alerts);
 	}
 
+	/**
+	 * Добавляет `dc_load_gen` из query в payload (для отсева устаревших AJAX на клиенте).
+	 *
+	 * @param   array<string, mixed>  $payload
+	 * @param   array<string, mixed>  $query
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function withLoadGen(array $payload, array $query): array {
+		$gen = (int) ($query['dc_load_gen'] ?? 0);
+
+		if($gen > 0) {
+			$payload['dc_load_gen'] = $gen;
+		}
+
+		return $payload;
+	}
+
 }

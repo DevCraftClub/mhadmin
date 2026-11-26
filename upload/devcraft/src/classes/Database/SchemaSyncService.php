@@ -685,8 +685,7 @@ final class SchemaSyncService {
 	/**
 	 * Migrator Cycle над каталогами `Migrations` всех модулей (Admin — основной, остальные — vendorDirectories).
 	 *
-	 * Один экземпляр на HTTP-запрос. `configure()` (тяжёлая introspection таблицы учёта) — только если
-	 * таблицы ещё нет; перед накатом {@see runPending()} всё равно вызывает `configure()`.
+	 * Один экземпляр на HTTP-запрос. `configure()` — один раз при создании memo (не на каждый вызов).
 	 *
 	 * @since 200.4.2
 	 *
@@ -716,10 +715,8 @@ final class SchemaSyncService {
 			new Migrations\FileRepository($migrator_config),
 		);
 
-		// Cycle::configure → isConfigured → полная загрузка схемы таблицы на каждый вызов.
-		if(!$this->tableExists(PREFIX . '_devcraft_migrations')) {
-			$migrator->configure();
-		}
+		// Один configure на memo: Cycle workbench/getMigrations нуждаются в нём и при существующей таблице.
+		$migrator->configure();
 
 		return self::$migratorMemo = $migrator;
 	}

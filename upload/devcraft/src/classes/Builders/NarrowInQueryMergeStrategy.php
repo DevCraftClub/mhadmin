@@ -103,6 +103,11 @@ final class NarrowInQueryMergeStrategy implements QueryMergeStrategyInterface {
 		$offset  = $template->getOffset();
 		$keys    = array_keys($baseCond);
 
+		// LIMIT/OFFSET на слитном IN искажает слоты (N×LIMIT 1 → один LIMIT 1 на группу).
+		if($limit !== null || $offset !== null) {
+			return null;
+		}
+
 		foreach($builders as $builder) {
 			if($builder->getTable() !== $table) {
 				return null;
@@ -116,7 +121,7 @@ final class NarrowInQueryMergeStrategy implements QueryMergeStrategyInterface {
 				return null;
 			}
 
-			if($builder->getLimit() !== $limit || $builder->getOffset() !== $offset) {
+			if($builder->getLimit() !== null || $builder->getOffset() !== null) {
 				return null;
 			}
 

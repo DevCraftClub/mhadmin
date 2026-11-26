@@ -116,38 +116,12 @@ final class QueryCollector {
 	public function executeAsync(?int $poolSize = null): array {
 		$poolSize = max(1, min($poolSize ?? 4, 8));
 
-		try {
-			if(count($this->builders) <= 1 || $poolSize === 1) {
-				return $this->execute();
-			}
-
-			// ponytail: без ext-parallel / async-драйвера Cycle один PHP-запрос не гоняет два PDO сразу.
-			if(!extension_loaded('parallel')) {
-				throw new \RuntimeException('Расширение parallel недоступно — запасной последовательный путь');
-			}
-
-			throw new \RuntimeException('Параллельный runtime для QueryBuilder ещё не подключён — запасной путь');
-		} catch(\Throwable $e) {
-			$this->logAsyncFallback($e);
-
+		if(count($this->builders) <= 1 || $poolSize === 1) {
 			return $this->execute();
 		}
-	}
 
-	private function logAsyncFallback(\Throwable $e): void {
-		$message = 'QueryCollector::executeAsync fallback: ' . $e->getMessage();
-
-		if(class_exists(\DevCraft\Core\Logging\LogGenerator::class)) {
-			try {
-				\DevCraft\Core\Logging\LogGenerator::for('Admin')->log($message, 'warning');
-
-				return;
-			} catch(\Throwable) {
-				// ниже — error_log
-			}
-		}
-
-		error_log($message);
+		// ponytail: без ext-parallel / async-драйвера Cycle — тихий последовательный путь (без шума в лог).
+		return $this->execute();
 	}
 
 }

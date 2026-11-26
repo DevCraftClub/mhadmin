@@ -33,8 +33,6 @@
 
 	<p class="text-small mb-2">{{ total|default(rows|length) }} {{ 'записей'|trans }}</p>
 
-	{% include 'core/includes/page/hydrate_shell.twig' with { hydrate: hydrate|default(null) } only %}
-
 	<table id="dc-public-headers-table" class="table striped table-border row-hover mt-2 dc-public-headers-table">
 		<thead>
 			<tr>
@@ -66,7 +64,7 @@
 						</span>
 					</td>
 					<td class="dc-public-header-name"><code>{{ row.name|e }}</code></td>
-					<td class="dc-public-header-content" title="{{ row.content|e('html_attr') }}">{{ (row.content_preview|default(row.content))|e }}</td>
+					<td class="dc-public-header-content" title="{{ row.content_preview|e('html_attr') }}">{{ row.content_preview|e }}</td>
 					<td>{{ row.module_code|default('—')|e }}</td>
 					<td>
 						<input type="checkbox"

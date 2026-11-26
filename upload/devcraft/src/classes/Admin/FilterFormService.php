@@ -22,6 +22,7 @@ use DevCraft\Core\Config\Paths;
 use DevCraft\Types\FilterSchema;
 use Cycle\ORM\RepositoryInterface;
 use Cycle\Database\Query\SelectQuery;
+use DevCraft\Core\DTO\ListPageRequest;
 use DevCraft\Core\Support\DataManager;
 use DevCraft\Core\Logging\LogGenerator;
 use DevCraft\Core\Config\DevCraftConfig;
@@ -154,7 +155,14 @@ final class FilterFormService {
 			'user_hash'  => $userHash,
 			'order'      => $order,
 			'sort'       => $sort,
+			'page'       => max(1, (int) ($query['page'] ?? 1)),
 		];
+
+		$perPage = (int) ($query['perPage'] ?? $query['list_count'] ?? 0);
+		if($perPage <= 0) {
+			$perPage = self::resolveListCount();
+		}
+		$params['perPage'] = max(1, min(ListPageRequest::MAX_PER_PAGE, $perPage));
 
 		if(isset($query['filter_rules']) && is_array($query['filter_rules'])) {
 			$params['filter_rules'] = $query['filter_rules'];
@@ -206,12 +214,14 @@ final class FilterFormService {
 	 */
 	public static function getDefaultFilters(array $additionalFilters = []): array {
 		$defaultFilters = [
-			'page'   => FILTER_VALIDATE_INT,
-			'mod'    => FILTER_SANITIZE_FULL_SPECIAL_CHARS|FILTER_NULL_ON_FAILURE,
-			'action' => FILTER_SANITIZE_FULL_SPECIAL_CHARS|FILTER_NULL_ON_FAILURE,
-			'sites'  => FILTER_SANITIZE_FULL_SPECIAL_CHARS|FILTER_NULL_ON_FAILURE,
-			'order'  => FILTER_SANITIZE_FULL_SPECIAL_CHARS|FILTER_NULL_ON_FAILURE,
-			'sort'   => FILTER_SANITIZE_FULL_SPECIAL_CHARS|FILTER_FLAG_STRIP_LOW|FILTER_NULL_ON_FAILURE,
+			'page'       => FILTER_VALIDATE_INT,
+			'perPage'    => FILTER_VALIDATE_INT,
+			'list_count' => FILTER_VALIDATE_INT,
+			'mod'        => FILTER_SANITIZE_FULL_SPECIAL_CHARS|FILTER_NULL_ON_FAILURE,
+			'action'     => FILTER_SANITIZE_FULL_SPECIAL_CHARS|FILTER_NULL_ON_FAILURE,
+			'sites'      => FILTER_SANITIZE_FULL_SPECIAL_CHARS|FILTER_NULL_ON_FAILURE,
+			'order'      => FILTER_SANITIZE_FULL_SPECIAL_CHARS|FILTER_NULL_ON_FAILURE,
+			'sort'       => FILTER_SANITIZE_FULL_SPECIAL_CHARS|FILTER_FLAG_STRIP_LOW|FILTER_NULL_ON_FAILURE,
 		];
 
 		foreach($additionalFilters as $key => $value) {

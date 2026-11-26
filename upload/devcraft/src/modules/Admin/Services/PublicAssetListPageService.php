@@ -6,6 +6,8 @@ namespace DevCraft\Modules\Admin\Services;
 
 use DevCraft\Core\Admin\FilterFormService;
 use DevCraft\Core\Application;
+use DevCraft\Core\DTO\ListPageRequest;
+use DevCraft\Core\Support\ListPageResolver;
 use DevCraft\Modules\Admin\AdminIdentity;
 use DevCraft\Modules\Admin\Models\PublicAssetEntry;
 use DevCraft\Modules\Admin\Models\PublicHeaderEntry;
@@ -19,15 +21,31 @@ use DLEPlugins;
  */
 final class PublicAssetListPageService {
 
+	/** @var list<string> Колонки списка meta-заголовков. */
+	private const HEADER_LIST_COLUMNS = [
+		'id',
+		'name',
+		'content',
+		'origin',
+		'active',
+		'module_code',
+		'sort_order',
+	];
+
 	/**
 	 * @return array<string, mixed>
 	 */
 	public function assetsPayload(string $kind, string $pageAction): array {
 		(new PublicAssetSeedService())->ensureRegistered();
 
-		$filter = $this->filterPayload(
+		$filter      = $this->filterPayload(
 			'Admin/Filter/public_assets.filter.schema.php',
 			$pageAction,
+		);
+		// Пока в шаблоне нет пейджера — по умолчанию до MAX_PER_PAGE (раньше было 500).
+		$listRequest = ListPageResolver::requestFromQuery(
+			$filter['query'] ?? [],
+			ListPageRequest::MAX_PER_PAGE,
 		);
 
 		/** @var PublicAssetEntryRepository $repo */
@@ -35,8 +53,8 @@ final class PublicAssetListPageService {
 		$result = $repo->findFilteredForKind(
 			$kind,
 			$filter['criteria'],
-			1,
-			500,
+			$listRequest->page,
+			$listRequest->perPage,
 			$filter['order'],
 			$filter['sort'],
 			$filter['schema']->sortColumnKeys(),
@@ -61,7 +79,7 @@ final class PublicAssetListPageService {
 			];
 		}
 
-		return $this->mergeList($filter, $rows, $result['total'], $pageAction);
+		return $this->mergeList($filter, $rows, $result['total'], $pageAction, $listRequest);
 	}
 
 	/**
@@ -70,21 +88,26 @@ final class PublicAssetListPageService {
 	public function headersPayload(string $pageAction): array {
 		(new PublicAssetSeedService())->ensureRegistered();
 
-		$filter = $this->filterPayload(
+		$filter      = $this->filterPayload(
 			'Admin/Filter/public_headers.filter.schema.php',
 			$pageAction,
+		);
+		$listRequest = ListPageResolver::requestFromQuery(
+			$filter['query'] ?? [],
+			ListPageRequest::MAX_PER_PAGE,
 		);
 
 		/** @var PublicHeaderEntryRepository $repo */
 		$repo   = Application::instance()->database()->repository(PublicHeaderEntry::class);
 		$result = $repo->findFiltered(
 			$filter['criteria'],
-			1,
-			500,
+			$listRequest->page,
+			$listRequest->perPage,
 			$filter['order'],
 			$filter['sort'],
 			$filter['schema']->sortColumnKeys(),
 			$filter['schema']->defaultOrder,
+			self::HEADER_LIST_COLUMNS,
 		);
 
 		$rows = [];
@@ -94,17 +117,21 @@ final class PublicAssetListPageService {
 				continue;
 			}
 
+			$content = (string) $entry->content;
+			$preview = mb_strlen($content) > 120 ? mb_substr($content, 0, 120) . '…' : $content;
+
 			$rows[] = [
-				'id'          => $entry->id(),
-				'name'        => $entry->name,
-				'content'     => $entry->content,
-				'origin'      => $entry->origin,
-				'active'      => $entry->active,
-				'module_code' => $entry->module_code,
+				'id'              => $entry->id(),
+				'name'            => $entry->name,
+				'content'         => $content,
+				'content_preview' => $preview,
+				'origin'          => $entry->origin,
+				'active'          => $entry->active,
+				'module_code'     => $entry->module_code,
 			];
 		}
 
-		return $this->mergeList($filter, $rows, $result['total'], $pageAction);
+		return $this->mergeList($filter, $rows, $result['total'], $pageAction, $listRequest);
 	}
 
 	/**
@@ -139,6 +166,7 @@ final class PublicAssetListPageService {
 			'criteria'       => $filterService->rulesToCriteria($rules, $schema),
 			'order'          => $order,
 			'sort'           => $sort,
+			'query'          => $query,
 			'filter_rules'   => $rules,
 			'filter_chips'   => $filterService->buildChipViewModel($rules, $schema),
 			'filter_catalog' => $filterService->buildCatalogViewModel($schema, $catalogRepo),
@@ -147,17 +175,24 @@ final class PublicAssetListPageService {
 	}
 
 	/**
-	 * @param   array<string, mixed>     $filter
+	 * @param   array<string, mixed>       $filter
 	 * @param   list<array<string, mixed>> $rows
 	 *
 	 * @return array<string, mixed>
 	 */
-	private function mergeList(array $filter, array $rows, int $total, string $pageAction): array {
+	private function mergeList(
+		array $filter,
+		array $rows,
+		int $total,
+		string $pageAction,
+		?ListPageRequest $listRequest = null,
+	): array {
 		global $dle_login_hash;
 
-		return [
-			'rows'           => $rows,
-			'total'          => $total,
+		$listRequest ??= ListPageResolver::requestFromQuery($filter['query'] ?? []);
+		$pageResult  = ListPageResolver::result($rows, $total, $listRequest);
+
+		return array_merge($pageResult->toArray(), [
 			'order'          => $filter['order'],
 			'sort'           => $filter['sort'],
 			'filter_rules'   => $filter['filter_rules'],
@@ -167,7 +202,7 @@ final class PublicAssetListPageService {
 			'mod'            => AdminIdentity::mod(),
 			'action'         => $pageAction,
 			'dnd_enabled'    => $filter['filter_rules'] === [],
-		];
+		]);
 	}
 
 	private function loadSchema(string $rel): FilterSchema {

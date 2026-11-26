@@ -27,24 +27,31 @@
     {{ 'В таблице отображаются пакеты из composer.json и manifest модулей. Обязательные пакеты (hardRequired) помечены в колонке «Обязательный». Если чего-то не хватает — сверху строка «Установить все» (composer install).'|trans }}
 </div>
 
+{% include 'core/includes/page/hydrate_shell.twig' with { hydrate: hydrate|default(null) } only %}
+
+<div id="dc-composer-pagination" class="mb-2"></div>
+
 <table id="{{ table_id|default('dc-composer-table') }}"
        class="table striped row-hover border responsive-md fixed-header mt-2"
        data-role="table"
        data-dc-table-method="composer_table"
        data-dc-table-controller="admin"
+       data-dc-server-page="1"
+       data-dc-pagination="#dc-composer-pagination,#dc-composer-pagination-bottom"
        data-default-order="{{ order|default('package') }}"
        data-default-sort="{{ sort|default('ASC') }}"
        data-rows="{{ per_page|default(25) }}"
        data-rows-steps="10, 25, 50, 100"
-       data-show-activity="false"
+       data-show-activity="true"
+       data-show-pagination="false"
        data-source="{{ table_initial_source_url|e('html_attr') }}"
        data-show-skip="true"
-       data-pagination-wrapper="#dc-composer-pagination"
        data-horizontal-scroll="true"
        data-cell-wrapper="true">
     <thead></thead>
-    <tbody></tbody>
+    {% include 'core/includes/table/row_shell.twig' with { placeholder_rows: 5, placeholder_cols: 7 } only %}
 </table>
-<div id="dc-composer-pagination"></div>
+
+<div id="dc-composer-pagination-bottom" class="mt-2"></div>
 
 {% include 'core/includes/dashboard/composer_scripts.twig' %}

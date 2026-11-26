@@ -24,6 +24,7 @@ use DevCraft\Types\FilterSchema;
 use DevCraft\Core\Http\AjaxRequest;
 use DevCraft\Core\Http\JsonResponse;
 use DevCraft\Core\Admin\FilterFormService;
+use DevCraft\Core\Support\ListPageResolver;
 use DevCraft\Modules\Admin\Models\LogRecord;
 use DevCraft\Core\Interfaces\AjaxHandlerInterface;
 use DevCraft\Modules\Admin\Repositories\LogRecordRepository;
@@ -37,13 +38,16 @@ use DevCraft\Modules\Admin\Repositories\LogRecordRepository;
  */
 final class LogsTableHandler implements AjaxHandlerInterface {
 
-	/**
-	 * Максимальное число строк, возвращаемых одним AJAX-запросом таблицы.
-	 *
-	 * @since 200.4.0
-	 * @var int
-	 */
-	private const TABLE_ROW_LIMIT = 10000;
+	/** @var list<string> Колонки списка журнала (без лишних полей аудита). */
+	private const LIST_COLUMNS = [
+		'id',
+		'uuid',
+		'log_type',
+		'plugin',
+		'fn_name',
+		'time',
+		'message',
+	];
 
 	/**
 	 * Возвращает заголовок и строки таблицы журнала по текущим фильтрам.
@@ -60,9 +64,13 @@ final class LogsTableHandler implements AjaxHandlerInterface {
 	public function handle(AjaxRequest $request): JsonResponse {
 		$filterService = new FilterFormService();
 		$query         = $filterService->parseRequestQuery();
+		$listRequest   = ListPageResolver::requestFromQuery($query);
 		$schema        = $this->loadFilterSchema();
-		$order         = FilterFormService::normalizeOrder((string) ($query['order'] ?? $schema->defaultOrder), $schema);
-		$sort          = strtoupper((string) ($query['sort'] ?? 'DESC'));
+		$order         = FilterFormService::normalizeOrder(
+			(string) ($listRequest->order ?? $query['order'] ?? $schema->defaultOrder),
+			$schema,
+		);
+		$sort = strtoupper((string) ($listRequest->sort ?? $query['sort'] ?? 'DESC'));
 
 		$rules = $filterService->parseRules($query);
 
@@ -71,12 +79,13 @@ final class LogsTableHandler implements AjaxHandlerInterface {
 		$criteria   = $filterService->rulesToCriteria($rules, $schema);
 		$result     = $repository->findFiltered(
 			$criteria,
-			1,
-			self::TABLE_ROW_LIMIT,
+			$listRequest->page,
+			$listRequest->perPage,
 			$order,
 			$sort,
 			$schema->sortColumnKeys(),
 			$schema->defaultOrder,
+			self::LIST_COLUMNS,
 		);
 
 		$rows = [];
@@ -86,31 +95,35 @@ final class LogsTableHandler implements AjaxHandlerInterface {
 				continue;
 			}
 
-			$uuid      = $record->uuid?->toString() ?? '';
-			$message   = htmlspecialchars($record->message, ENT_QUOTES|ENT_SUBSTITUTE, 'UTF-8');
-			$viewUrl   = htmlspecialchars($this->buildViewUrl($uuid, $query), ENT_QUOTES|ENT_SUBSTITUTE, 'UTF-8');
-			$viewBtn   = '<a class="button small primary" href="' . $viewUrl . '">' . __('Просмотр') . '</a>';
+			$uuid    = $record->uuid?->toString() ?? '';
+			$preview = self::messagePreview($record->message);
+			$safeMsg = htmlspecialchars($preview, ENT_QUOTES|ENT_SUBSTITUTE, 'UTF-8');
+			$viewUrl = htmlspecialchars($this->buildViewUrl($uuid, $query), ENT_QUOTES|ENT_SUBSTITUTE, 'UTF-8');
+			$viewBtn = '<a class="button small primary" href="' . $viewUrl . '">' . __('Просмотр') . '</a>';
 			$deleteBtn = '<button type="button" class="button small alert js-delete-log" data-uuid="'
 			             . htmlspecialchars($uuid, ENT_QUOTES|ENT_SUBSTITUTE, 'UTF-8')
 			             . '">' . __('Удалить') . '</button>';
 
 			$rows[] = [
 				$record->id(),
-				$record->log_type,
-				$record->plugin,
-				$record->fn_name,
+				htmlspecialchars((string) $record->log_type, ENT_QUOTES|ENT_SUBSTITUTE, 'UTF-8'),
+				htmlspecialchars((string) $record->plugin, ENT_QUOTES|ENT_SUBSTITUTE, 'UTF-8'),
+				htmlspecialchars((string) $record->fn_name, ENT_QUOTES|ENT_SUBSTITUTE, 'UTF-8'),
 				$record->time->format('Y-m-d H:i:s'),
-				'<div class="text-ellipsis" style="max-width: 420px;" title="' . $message . '">' . $message . '</div>',
+				'<div class="text-ellipsis" style="max-width: 420px;" title="' . $safeMsg . '">' . $safeMsg . '</div>',
 				'<div class="d-flex flex-wrap gap-1">' . $viewBtn . $deleteBtn . '</div>',
-				$uuid,
+				htmlspecialchars($uuid, ENT_QUOTES|ENT_SUBSTITUTE, 'UTF-8'),
 			];
 		}
 
-		return new JsonResponse([
-			'header' => $this->buildTableHeader($schema, $order, $sort),
-			'data'   => $rows,
-			'total'  => $result['total'],
-		]);
+		$pageResult = ListPageResolver::result($rows, (int) $result['total'], $listRequest);
+
+		return new JsonResponse(array_merge(
+			[
+				'header' => $this->buildTableHeader($schema, $order, $sort),
+			],
+			$pageResult->toArray(),
+		));
 	}
 
 	/**
@@ -186,6 +199,19 @@ final class LogsTableHandler implements AjaxHandlerInterface {
 		}
 
 		return '?' . http_build_query($params);
+	}
+
+	/**
+	 * Короткий текст для ячейки списка (полный — на странице просмотра по uuid).
+	 */
+	private static function messagePreview(string $message, int $max = 200): string {
+		$plain = trim(html_entity_decode(strip_tags($message), ENT_QUOTES|ENT_HTML5, 'UTF-8'));
+
+		if(mb_strlen($plain) <= $max) {
+			return $plain;
+		}
+
+		return mb_substr($plain, 0, $max) . '…';
 	}
 
 }

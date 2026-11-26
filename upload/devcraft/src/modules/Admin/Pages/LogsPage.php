@@ -16,6 +16,8 @@ use DevCraft\Core\Config\Paths;
 use DevCraft\Types\FilterSchema;
 use DevCraft\Core\Abstracts\AbstractPage;
 use DevCraft\Core\Admin\FilterFormService;
+use DevCraft\Core\DTO\PageHydrationConfig;
+use DevCraft\Core\Support\ListPageResolver;
 use DevCraft\Modules\Admin\Models\LogRecord;
 use DevCraft\Modules\Admin\Services\LogMessagePresenter;
 use DevCraft\Modules\Admin\Repositories\LogRecordRepository;
@@ -34,29 +36,46 @@ final class LogsPage extends AbstractPage {
 		return $this->listPage();
 	}
 
+	public function getHydrationConfig(): ?PageHydrationConfig {
+		if(trim((string) ($_GET['uuid'] ?? '')) !== '') {
+			return null;
+		}
+
+		$listRequest = ListPageResolver::requestFromQuery(
+			(new FilterFormService())->parseRequestQuery(),
+		);
+
+		return new PageHydrationConfig(
+			endpoint: 'logs_table',
+			tableId: 'dc-logs-table',
+			page: $listRequest->page,
+			perPage: $listRequest->perPage,
+		);
+	}
+
 	/**
 	 * @return array{view: string, data: array<string, mixed>}
 	 */
 	private function listPage(): array {
 		$filterService = new FilterFormService();
 		$query         = $filterService->parseRequestQuery();
+		$listRequest   = ListPageResolver::requestFromQuery($query);
 		$schema        = $this->loadFilterSchema();
-		$order         = FilterFormService::normalizeOrder((string) ($query['order'] ?? $schema->defaultOrder), $schema);
-		$sort          = strtoupper((string) ($query['sort'] ?? 'DESC'));
-		$perPage       = FilterFormService::resolveListCount();
-		$rules         = $filterService->parseRules($query);
+		$order         = FilterFormService::normalizeOrder(
+			(string) ($listRequest->order ?? $query['order'] ?? $schema->defaultOrder),
+			$schema,
+		);
+		$sort  = strtoupper((string) ($listRequest->sort ?? $query['sort'] ?? 'DESC'));
+		$rules = $filterService->parseRules($query);
 
 		/** @var LogRecordRepository $repository */
 		$repository = Application::instance()->database()->repository(LogRecord::class);
 		$criteria   = $filterService->rulesToCriteria($rules, $schema);
-		$listResult = $repository->findFiltered(
-			$criteria,
-			max(1, (int) ($query['page'] ?? 1)),
-			$perPage,
-			$order,
-			$sort,
-			$schema->sortColumnKeys(),
-			$schema->defaultOrder,
+		// SSR: только total — строки грузит AJAX (hydrate).
+		$pageResult = ListPageResolver::result(
+			[],
+			$repository->countFiltered($criteria),
+			$listRequest,
 		);
 		$catalog    = $filterService->buildCatalogViewModel($schema, $repository);
 		$chips      = $filterService->buildChipViewModel($rules, $schema);
@@ -70,8 +89,10 @@ final class LogsPage extends AbstractPage {
 				'page_title'               => __('Вывод логов'),
 				'order'                    => $order,
 				'sort'                     => $sort,
-				'total'                    => $listResult['total'],
-				'per_page'                 => $perPage,
+				'total'                    => $pageResult->total,
+				'page'                     => $pageResult->page,
+				'pages'                    => $pageResult->pages,
+				'per_page'                 => $pageResult->perPage,
 				'filter_rules'             => $rules,
 				'filter_chips'             => $chips,
 				'filter_catalog'           => $catalog,
@@ -84,6 +105,7 @@ final class LogsPage extends AbstractPage {
 					$sort,
 				),
 				'table_id'                 => 'dc-logs-table',
+				'hydrate'                  => $this->getHydrationConfig()?->toArray(),
 			],
 		];
 	}

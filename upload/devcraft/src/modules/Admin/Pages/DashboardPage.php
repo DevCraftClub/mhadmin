@@ -63,6 +63,19 @@ final class DashboardPage extends AbstractPage {
 		$menu        = [];
 		$composerUrl = '?mod=' . $mod . '&action=composer';
 		$metrics     = new DashboardPackageMetricService();
+		$packages    = $metrics->packagesForDashboard();
+		$missing     = 0;
+		$hasUninst   = false;
+
+		foreach($packages as $package) {
+			$installed = (bool) ($package['installed'] ?? false);
+			if(($package['isHardRequired'] ?? false) && !$installed) {
+				$missing++;
+			}
+			if(!$installed) {
+				$hasUninst = true;
+			}
+		}
 
 		foreach($context->menu() as $link) {
 			if($link->type !== 'link' || $link->action === NULL || $link->action === 'dashboard') {
@@ -92,10 +105,10 @@ final class DashboardPage extends AbstractPage {
 					'show_update'      => true,
 					'composer'         => [
 						'url'                 => $composerUrl,
-						'missing_required'    => $metrics->missingRequiredCount(),
-						'has_uninstalled'     => $metrics->hasUninstalledPackages(),
+						'missing_required'    => $missing,
+						'has_uninstalled'     => $hasUninst,
 						'install_all_package' => ComposerInstallAllPlaceholder::PACKAGE,
-						'packages'            => $metrics->packagesForDashboard(),
+						'packages'            => $packages,
 						'dump_autoload_url'   => 'dump_autoload',
 					]
 				],

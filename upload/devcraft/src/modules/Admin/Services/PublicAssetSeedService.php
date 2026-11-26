@@ -21,10 +21,12 @@ final class PublicAssetSeedService {
 
 	/**
 	 * Создаёт строку `dc_public.js` и подставляет siteAssets в списки Admin.
+	 *
+	 * Полный sync манифестов — только если изменились `manifest.php` (см. {@see PublicAssetManifestSyncService::syncIfChanged()}).
 	 */
 	public function ensureRegistered(): void {
 		$this->ensureAdminDcPublicJs();
-		(new PublicAssetManifestSyncService())->syncAll();
+		(new PublicAssetManifestSyncService())->syncIfChanged();
 	}
 
 	public function ensureAdminDcPublicJs(): void {

@@ -109,6 +109,26 @@ final class QueryBuilder extends AbstractWith {
 	}
 
 	/**
+	 * Собирает билдеры в {@see QueryCollector} для совместного execute / executeAsync.
+	 *
+	 * @since 200.4.2
+	 */
+	public static function collector(QueryBuilder ...$builders): QueryCollector {
+		return new QueryCollector(array_values($builders));
+	}
+
+	/**
+	 * Задаёт колонки SELECT с проверкой: пустой список и `*` запрещены.
+	 *
+	 * @since 200.4.2
+	 *
+	 * @param   list<string>  $columns  Имена колонок.
+	 */
+	public function withRequiredColumns(array $columns): self {
+		return $this->withColumns(DataLoaderService::requireColumns($columns));
+	}
+
+	/**
 	 * Собирает массив аргументов для {@see DataLoaderService::loadData()}.
 	 *
 	 * @since 200.4.0

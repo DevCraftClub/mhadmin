@@ -16,6 +16,8 @@ declare(strict_types=1);
 
 namespace DevCraft\Core\Interfaces;
 
+use DevCraft\Core\DTO\PageHydrationConfig;
+
 /**
  * Контракт обработчика административной страницы модуля.
  *
@@ -37,5 +39,12 @@ interface PageInterface {
 	 *     echo $twig->render($result['view'], $result['data']);
 	 */
 	public function handle(): array;
+
+	/**
+	 * Метаданные ленивой подгрузки списка; `null` — страница без скелета/AJAX-списка.
+	 *
+	 * @since 200.4.2
+	 */
+	public function getHydrationConfig(): ?PageHydrationConfig;
 
 }

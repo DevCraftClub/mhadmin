@@ -1,0 +1,11 @@
+{# Плейсхолдеры строк до прихода AJAX (Metro activity + серые полосы). #}
+{% set rows = placeholder_rows|default(5) %}
+<tbody class="dc-row-shell" data-dc-row-shell="1" aria-hidden="true">
+{% for i in 1..rows %}
+    <tr class="dc-row-shell__row">
+        <td colspan="{{ placeholder_cols|default(6) }}">
+            <div class="bg-grayBorder rounded" style="height: 1rem; width: {{ 60 + (i * 7) % 30 }}%; opacity: .45;"></div>
+        </td>
+    </tr>
+{% endfor %}
+</tbody>

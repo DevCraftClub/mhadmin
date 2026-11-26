@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace DevCraft\Modules\Admin\Repositories;
 
 use DevCraft\Core\Abstracts\AbstractRepository;
-use DevCraft\Core\Admin\FilterFormService;
 use DevCraft\Modules\Admin\Models\PublicAssetEntry;
 use DevCraft\Modules\Admin\Services\PublicAssetCatalogCache;
 
@@ -13,6 +12,19 @@ use DevCraft\Modules\Admin\Services\PublicAssetCatalogCache;
  * Репозиторий записей публичных CSS/JS (`dc_public_assets`).
  */
 class PublicAssetEntryRepository extends AbstractRepository {
+
+	/** @var list<string> Колонки списка публичных CSS/JS. */
+	public const LIST_COLUMNS = [
+		'id',
+		'kind',
+		'label',
+		'local_path',
+		'source_url',
+		'origin',
+		'active',
+		'module_code',
+		'sort_order',
+	];
 
 	/**
 	 * @return list<PublicAssetEntry>
@@ -79,15 +91,8 @@ class PublicAssetEntryRepository extends AbstractRepository {
 		$page  = max(1, $page);
 		$order = in_array($order, $allowedOrderColumns, true) ? $order : $defaultOrder;
 
-		/** @var object[] $items */
-		$items = $select
-			->orderBy($order, FilterFormService::getSort($sort))
-			->limit($perPage)
-			->offset(($page - 1) * $perPage)
-			->fetchAll();
-
 		return [
-			'items' => $items,
+			'items' => $this->fetchFilteredPage($select, $order, $sort, $perPage, $page, self::LIST_COLUMNS),
 			'total' => $total,
 		];
 	}

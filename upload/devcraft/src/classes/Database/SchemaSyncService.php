@@ -48,6 +48,12 @@ final class SchemaSyncService {
 	/** @var list<string> Файлы миграций, созданные последней компиляцией схемы. */
 	private array $lastWritten = [];
 
+	/** @var array<string, bool> Наличие таблиц в рамках одного HTTP-запроса. */
+	private static array $tableExistsMemo = [];
+
+	/** Migrator на запрос: без повторного Cycle configure(). */
+	private static ?Migrations\Migrator $migratorMemo = null;
+
 	/**
 	 * @since 200.4.1
 	 *
@@ -679,13 +685,20 @@ final class SchemaSyncService {
 	/**
 	 * Migrator Cycle над каталогами `Migrations` всех модулей (Admin — основной, остальные — vendorDirectories).
 	 *
+	 * Один экземпляр на HTTP-запрос. `configure()` (тяжёлая introspection таблицы учёта) — только если
+	 * таблицы ещё нет; перед накатом {@see runPending()} всё равно вызывает `configure()`.
+	 *
 	 * @since 200.4.2
 	 *
 	 * @param   EntityPathResolver|null  $path_resolver  Резолвер путей; по умолчанию из реестра.
 	 *
-	 * @return Migrations\Migrator Настроенный Migrator.
+	 * @return Migrations\Migrator Migrator (таблица учёта создаётся лениво).
 	 */
 	public function migrator(?EntityPathResolver $path_resolver = NULL): Migrations\Migrator {
+		if(self::$migratorMemo !== NULL) {
+			return self::$migratorMemo;
+		}
+
 		$directories = ($path_resolver ?? new EntityPathResolver($this->registry))->migrationDirectories();
 
 		$migrator_config = new MigrationConfig(
@@ -702,9 +715,13 @@ final class SchemaSyncService {
 			$this->gateway->databaseManager(),
 			new Migrations\FileRepository($migrator_config),
 		);
-		$migrator->configure();
 
-		return $migrator;
+		// Cycle::configure → isConfigured → полная загрузка схемы таблицы на каждый вызов.
+		if(!$this->tableExists(PREFIX . '_devcraft_migrations')) {
+			$migrator->configure();
+		}
+
+		return self::$migratorMemo = $migrator;
 	}
 
 	/**
@@ -1053,6 +1070,11 @@ final class SchemaSyncService {
 	}
 
 	private function tableExists(string $tableName): bool {
+		// Только положительный ответ: «нет» не кэшируем — в том же запросе таблицу могли только что создать.
+		if(isset(self::$tableExistsMemo[$tableName])) {
+			return TRUE;
+		}
+
 		$result = $this->gateway->query(
 			'SELECT COUNT(*) AS total FROM information_schema.tables WHERE table_schema = :schema AND table_name = :table',
 			[
@@ -1063,7 +1085,13 @@ final class SchemaSyncService {
 
 		$total = isset($result[0]['total']) ? (int) $result[0]['total'] : 0;
 
-		return $total > 0;
+		if($total > 0) {
+			self::$tableExistsMemo[$tableName] = TRUE;
+
+			return TRUE;
+		}
+
+		return FALSE;
 	}
 
 	private function markMigrationAsExecuted(string $migrationTable, State $state): void {

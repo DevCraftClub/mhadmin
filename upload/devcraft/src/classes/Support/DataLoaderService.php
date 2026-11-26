@@ -16,6 +16,7 @@ declare(strict_types=1);
 namespace DevCraft\Core\Support;
 
 use Throwable;
+use InvalidArgumentException;
 use DevCraft\Core\Application;
 use DevCraft\Builders\QueryBuilder;
 use Cycle\Database\Injection\Expression;
@@ -61,6 +62,48 @@ final class DataLoaderService {
 	 * @since 200.4.0
 	 */
 	private function __construct() {}
+
+	/**
+	 * Нормализует явный список колонок SELECT: пустой список и `*` запрещены.
+	 *
+	 * @since 200.4.2
+	 *
+	 * @param   list<string|mixed>  $columns  Имена колонок без `*`.
+	 *
+	 * @return list<string> Уникальные непустые имена колонок.
+	 *
+	 * @throws InvalidArgumentException Если после очистки список пуст.
+	 */
+	public static function requireColumns(array $columns): array {
+		$normalized = [];
+
+		foreach($columns as $column) {
+			$name = trim((string) $column);
+
+			if($name === '' || $name === '*') {
+				continue;
+			}
+
+			// Только простой идентификатор / table.column — без выражений SQL.
+			if(preg_match('/^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)?$/', $name) !== 1) {
+				throw new InvalidArgumentException(
+					__('Недопустимое имя колонки: {name}', ['{name}' => $name]),
+				);
+			}
+
+			$normalized[] = $name;
+		}
+
+		$normalized = array_values(array_unique($normalized));
+
+		if($normalized === []) {
+			throw new InvalidArgumentException(
+				__('Нужен явный список колонок: нельзя выбирать все поля сразу.'),
+			);
+		}
+
+		return $normalized;
+	}
 
 	/**
 	 * Загружает данные таблицы DLE с кешированием (legacy load_data).
@@ -310,7 +353,9 @@ final class DataLoaderService {
 		$columns = $args['columns'] ?? '*';
 
 		if(is_array($columns) && $columns !== []) {
-			$select->columns($columns);
+			$select->columns(self::requireColumns($columns));
+		} elseif($columns !== '*' && is_string($columns) && $columns !== '') {
+			$select->columns(self::requireColumns([$columns]));
 		}
 
 		$conditions = $args['conditions'] ?? [];

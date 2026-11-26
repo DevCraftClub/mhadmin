@@ -15,9 +15,21 @@ use DevCraft\Core\Composer\ComposerDbSyncService;
 use DevCraft\Core\Interfaces\AjaxHandlerInterface;
 use DevCraft\Core\Composer\Repositories\ComposerDataRepository;
 use DevCraft\Core\Logging\LogGenerator;
+use DevCraft\Core\Support\ListPageResolver;
 use DevCraft\Modules\Admin\AdminIdentity;
 
 final class ComposerTableHandler implements AjaxHandlerInterface {
+
+	/** @var list<string> Колонки списка пакетов Composer. */
+	private const LIST_COLUMNS = [
+		'id',
+		'plugin',
+		'package',
+		'version',
+		'app_code',
+		'installed',
+		'required',
+	];
 
 	public function handle(AjaxRequest $request): JsonResponse {
 		try {
@@ -29,21 +41,22 @@ final class ComposerTableHandler implements AjaxHandlerInterface {
 			if(!in_array($order, $allowedSortColumns, true)) {
 				$order = in_array('package', $allowedSortColumns, true)? 'package' : $schema->defaultOrder;
 			}
-			$sort     = strtoupper((string) ($query['sort'] ?? 'ASC'));
-			$rules    = $filterService->parseRules($query);
-			$criteria = $filterService->rulesToCriteria($rules, $schema);
-			$perPage  = max(1, FilterFormService::resolveListCount());
+			$listRequest = ListPageResolver::requestFromQuery($query);
+			$sort        = strtoupper((string) ($listRequest->sort ?? $query['sort'] ?? 'ASC'));
+			$rules       = $filterService->parseRules($query);
+			$criteria    = $filterService->rulesToCriteria($rules, $schema);
 
 			/** @var ComposerDataRepository $repository */
 			$repository = Application::instance()->database()->repository(ComposerData::class);
 			$listResult = $repository->findFiltered(
 				$criteria,
-				max(1, (int) ($query['page'] ?? 1)),
-				$perPage,
+				$listRequest->page,
+				$listRequest->perPage,
 				$order,
 				$sort,
 				$allowedSortColumns,
 				$schema->defaultOrder,
+				self::LIST_COLUMNS,
 			);
 
 			// Если таблица пуста, мягко подставляем зависимости из composer.json и повторяем выборку.
@@ -51,12 +64,13 @@ final class ComposerTableHandler implements AjaxHandlerInterface {
 				(new ComposerDbSyncService())->syncFromRuntimeSnapshot();
 				$listResult = $repository->findFiltered(
 					$criteria,
-					max(1, (int) ($query['page'] ?? 1)),
-					$perPage,
+					$listRequest->page,
+					$listRequest->perPage,
 					$order,
 					$sort,
 					$allowedSortColumns,
 					$schema->defaultOrder,
+					self::LIST_COLUMNS,
 				);
 			}
 
@@ -67,31 +81,40 @@ final class ComposerTableHandler implements AjaxHandlerInterface {
 				}
 
 				$rows[] = [
-					$item->package,
-					$item->version,
-					$item->plugin,
+					htmlspecialchars((string) $item->package, ENT_QUOTES|ENT_SUBSTITUTE, 'UTF-8'),
+					htmlspecialchars((string) $item->version, ENT_QUOTES|ENT_SUBSTITUTE, 'UTF-8'),
+					htmlspecialchars((string) $item->plugin, ENT_QUOTES|ENT_SUBSTITUTE, 'UTF-8'),
 					$item->required? __('Да') : __('Нет'),
 					$item->installed? __('Да') : __('Нет'),
-					$item->appCode,
+					htmlspecialchars((string) $item->appCode, ENT_QUOTES|ENT_SUBSTITUTE, 'UTF-8'),
 					$this->actionsCell($item),
 				];
 			}
 
-			return new JsonResponse([
-				'header' => [
-					['name' => 'package', 'title' => __('Пакет'), 'sortable' => true],
-					['name' => 'version', 'title' => __('Версия'), 'sortable' => true],
-					['name' => 'plugin', 'title' => __('Модуль'), 'sortable' => true],
-					['name' => 'required', 'title' => __('Обязательный'), 'sortable' => true],
-					['name' => 'installed', 'title' => __('Установлен'), 'sortable' => true],
-					['name' => 'app_code', 'title' => __('Код приложения'), 'sortable' => true],
-					['name' => 'actions', 'title' => '', 'sortable' => false],
+			$pageResult = ListPageResolver::result($rows, (int) ($listResult['total'] ?? 0), $listRequest);
+
+			return new JsonResponse(array_merge(
+				[
+					'header' => [
+						['name' => 'package', 'title' => __('Пакет'), 'sortable' => true],
+						['name' => 'version', 'title' => __('Версия'), 'sortable' => true],
+						['name' => 'plugin', 'title' => __('Модуль'), 'sortable' => true],
+						['name' => 'required', 'title' => __('Обязательный'), 'sortable' => true],
+						['name' => 'installed', 'title' => __('Установлен'), 'sortable' => true],
+						['name' => 'app_code', 'title' => __('Код приложения'), 'sortable' => true],
+						['name' => 'actions', 'title' => '', 'sortable' => false],
+					],
 				],
-				'data'   => $rows,
-				'total'  => $listResult['total'],
-			]);
+				$pageResult->toArray(),
+			));
 		} catch(\Throwable $e) {
 			LogGenerator::for(AdminIdentity::name())->log($e->getMessage(), 'error');
+
+			$safeFail = htmlspecialchars(
+				__('Не удалось загрузить таблицу Composer. Проверьте миграции базы данных.'),
+				ENT_QUOTES|ENT_SUBSTITUTE,
+				'UTF-8',
+			);
 
 			return new JsonResponse([
 				'header' => [
@@ -111,15 +134,13 @@ final class ComposerTableHandler implements AjaxHandlerInterface {
 						'—',
 						'—',
 						'—',
-						'<span class="fg-red">' .
-						htmlspecialchars(__('Ошибка загрузки: {msg}', ['{msg}' => $e->getMessage()]), ENT_QUOTES|ENT_SUBSTITUTE, 'UTF-8') . '</span>',
+						'<span class="fg-red">' . $safeFail . '</span>',
 					],
 				],
 				'total'  => 1,
 				'error'  => [
 					'code'    => 'composer_table_failed',
 					'message' => __('Не удалось загрузить таблицу Composer. Проверьте миграции базы данных.'),
-					'detail'  => $e->getMessage(),
 				],
 			], 200);
 		}

@@ -13,6 +13,7 @@ use DevCraft\Core\Logging\LogGenerator;
 use DevCraft\Modules\Admin\AdminIdentity;
 use DevCraft\Modules\Admin\Models\PublicHeaderEntry;
 use DevCraft\Modules\Admin\Repositories\PublicHeaderEntryRepository;
+use DevCraft\Modules\Admin\Services\PublicAssetCatalogCache;
 use RuntimeException;
 use Throwable;
 
@@ -36,6 +37,7 @@ final class PublicHeaderToggleHandler implements AjaxHandlerInterface {
 
 			$entry->active = $active;
 			$repo->saveEntity($entry);
+			PublicAssetCatalogCache::invalidate();
 			LogGenerator::for(AdminIdentity::name())->log(
 				__('Публичный заголовок {id}: {state}', [
 					'{id}'    => (string) $entry->id(),

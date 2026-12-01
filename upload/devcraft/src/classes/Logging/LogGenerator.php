@@ -724,7 +724,8 @@ final class LogGenerator {
 			self::telegramLog($logMessage, $type);
 		}
 
-		if($dbLogging) {
+		// debug в БД не пишем: иначе при ?dc_debug=1 журнал раздувается тысячами служебных строк.
+		if($dbLogging && $type !== 'debug') {
 			self::dbLog($logMessage, $type);
 		}
 	}

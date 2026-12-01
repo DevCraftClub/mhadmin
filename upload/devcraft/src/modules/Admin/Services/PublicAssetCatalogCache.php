@@ -17,7 +17,8 @@ use ReflectionProperty;
  */
 final class PublicAssetCatalogCache {
 
-	public const string TYPE = 'public_assets';
+	/** Отдельный namespace CacheControl: не пересекается с `cache/public_assets` (бандлы, .htaccess, manifest_sync.stamp). */
+	public const string TYPE = 'public_assets_catalog';
 
 	/**
 	 * @param   callable(): list<PublicAssetEntry>  $loader

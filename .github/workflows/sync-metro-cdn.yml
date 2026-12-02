@@ -22,7 +22,9 @@ jobs:
         uses: actions/checkout@v7
         with:
           token: ${{ secrets.DEVBOT_GITHUB_TOKEN }}
-          fetch-depth: 0
+          # Полная история не нужна: ниже есть git fetch origin $DEFAULT_BRANCH.
+          # fetch-depth: 0 на runner часто долго висит на «Fetching the repository».
+          fetch-depth: 1
 
       - name: Download CDN and compare
         id: download

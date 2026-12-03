@@ -794,6 +794,29 @@ final class DataManager {
 	}
 
 	/**
+	 * Накладывает патч на JSON-конфиг модуля и сохраняет результат.
+	 *
+	 * Читает текущий файл (или пустой массив), сливает ключи патча поверх,
+	 * пишет через {@see saveConfig()}. Полная замена конфига — через saveConfig.
+	 *
+	 * @since 200.4.2
+	 *
+	 * @param   string                $codename    Имя конфигурации (имя файла без .json).
+	 * @param   array<string, mixed>  $patch       Ключи для слияния поверх диска.
+	 * @param   string|null           $configPath  Каталог конфигурации или null для Paths::config().
+	 *
+	 * @return bool true при успешной атомарной записи.
+	 *
+	 * @example
+	 *     DataManager::updateConfig('app', ['flag' => true]);
+	 */
+	public static function updateConfig(string $codename, array $patch, ?string $configPath = NULL): bool {
+		$disk = self::getConfig($codename, $configPath);
+
+		return self::saveConfig($codename, array_merge($disk, $patch), $configPath);
+	}
+
+	/**
 	 * Загружает конфигурацию из JSON или мигрирует legacy PHP-конфиг DLE.
 	 *
 	 * @since 173.3.0

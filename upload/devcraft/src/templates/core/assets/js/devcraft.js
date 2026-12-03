@@ -621,7 +621,11 @@
                 const current = themeBtn.getAttribute('data-dc-theme') === 'dark' ? 'dark' : 'light';
                 const next = current === 'dark' ? 'light' : 'dark';
 
-                postAjax('settings', { theme: next, __loaderText: t('Сохраняем тему…') }).then(function (payload) {
+                postAjax('settings', {
+                    theme: next,
+                    __mod: 'devcraft',
+                    __loaderText: t('Сохраняем тему…')
+                }).then(function (payload) {
                     if (payload && payload.success) {
                         window.location.reload();
                         return;
@@ -643,7 +647,11 @@
                     return;
                 }
 
-                postAjax('settings', { language: language, __loaderText: t('Сохраняем язык…') }).then(function (payload) {
+                postAjax('settings', {
+                    language: language,
+                    __mod: 'devcraft',
+                    __loaderText: t('Сохраняем язык…')
+                }).then(function (payload) {
                     if (payload && payload.success) {
                         window.location.reload();
                         return;
@@ -657,7 +665,10 @@
 
         if (schemaBtn) {
             schemaBtn.addEventListener('click', function () {
-                postAjax('schema_sync', { __loaderText: t('Обновляем таблицы…') }).then(function (payload) {
+                postAjax('schema_sync', {
+                    __mod: 'devcraft',
+                    __loaderText: t('Обновляем таблицы…')
+                }).then(function (payload) {
                     if (payload && payload.success) {
                         dcNotify(t('Готово'), (payload.notice && payload.notice.message) || t('Таблицы базы в актуальном состоянии'), 'success');
                         return;
@@ -675,15 +686,18 @@
             controller: 'admin',
             method: method
         };
-        const mod = document.body.dataset.mod;
+        const payload = Object.assign({}, data || {});
+        const loaderText = typeof payload.__loaderText === 'string' ? payload.__loaderText : '';
+        const modOverride = typeof payload.__mod === 'string' ? payload.__mod.trim() : '';
+        delete payload.__loaderText;
+        delete payload.__mod;
+
+        // Верхняя панель и ядро Admin: __mod=devcraft. Иначе — текущий модуль страницы.
+        const mod = modOverride !== '' ? modOverride : (document.body.dataset.mod || '');
 
         if (mod) {
             params.mod = mod;
         }
-
-        const payload = Object.assign({}, data || {});
-        const loaderText = typeof payload.__loaderText === 'string' ? payload.__loaderText : '';
-        delete payload.__loaderText;
 
         dcLoaderShow(loaderText || t('Выполняем запрос, пожалуйста подождите…'));
 

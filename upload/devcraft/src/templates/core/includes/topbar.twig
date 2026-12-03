@@ -12,14 +12,14 @@
             {% endfor %}
         </ul>
     </div>
-    <a class="button square outline dc-topbar__cache"
+    <a class="button square flat dc-topbar__cache"
        href="?mod={{ mod|default('devcraft')|url_encode }}&action=clear_cache&user_hash={{ dle_login_hash|default('')|url_encode }}&return={{ action|default('dashboard')|url_encode }}"
        title="{{ 'Очистить кеш'|trans }}"
        aria-label="{{ 'Очистить кеш'|trans }}">
         <span class="mif-bin"></span>
     </a>
     <button type="button"
-            class="button square outline dc-topbar__theme"
+            class="button square flat dc-topbar__theme"
             data-dc-theme="{{ devcraft_theme|default('light') }}"
             title="{{ 'Тема оформления админки'|trans }}">
         <span class="mif-dark-light"></span>

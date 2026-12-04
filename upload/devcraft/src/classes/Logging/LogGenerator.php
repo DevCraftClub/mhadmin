@@ -26,6 +26,7 @@ use DevCraft\Core\Config\Paths;
 use DevCraft\Core\Config\DevCraftConfig;
 use DevCraft\Core\Database\SchemaSyncService;
 use DevCraft\Core\I18n\Translation;
+use DevCraft\Core\Support\AdminAccess;
 use DevCraft\Modules\Admin\Models\LogRecord;
 
 /**
@@ -157,15 +158,20 @@ final class LogGenerator {
 	 *     $debug = LogGenerator::isDebugEnabled();
 	 */
 	public static function isDebugEnabled(): bool {
+		if((bool) (DevCraftConfig::raw()['debug'] ?? false)) {
+			return true;
+		}
+
+		// ?dc_debug=1 / сессия — только для группы 1 (иначе гость включает DoS и флуд логов).
+		if(!AdminAccess::isSuperAdmin()) {
+			return false;
+		}
+
 		if(isset($_GET['dc_debug']) && (string) $_GET['dc_debug'] === '1') {
 			return true;
 		}
 
-		if(isset($_SESSION['dc_debug']) && $_SESSION['dc_debug'] === true) {
-			return true;
-		}
-
-		return (bool) (DevCraftConfig::raw()['debug'] ?? false);
+		return isset($_SESSION['dc_debug']) && $_SESSION['dc_debug'] === true;
 	}
 
 	/**
@@ -720,7 +726,8 @@ final class LogGenerator {
 			self::writeFileLog($logFile, $logMessage, self::logLevelForType($type));
 		}
 
-		if($telegramSend) {
+		// debug никогда в Telegram — иначе ?dc_debug=1 заливает канал и блокирует воркеры.
+		if($telegramSend && $type !== 'debug') {
 			self::telegramLog($logMessage, $type);
 		}
 

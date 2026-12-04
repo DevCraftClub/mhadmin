@@ -61,6 +61,24 @@ final class DebugHooks {
 	}
 
 	/**
+	 * Пакет `_dc_debug` для JSON AJAX (null, если панель выключена).
+	 *
+	 * @param   array<string, float|int>  $pipelineMs
+	 * @param   array{mod?: string, controller?: string, method?: string}  $route
+	 *
+	 * @return array<string, mixed>|null
+	 */
+	public static function ajaxDebugBag(array $pipelineMs = [], array $route = []): ?array {
+		$class = self::toolbarClass();
+
+		if($class === null) {
+			return null;
+		}
+
+		return $class::instance()->exportAjaxBag($pipelineMs, $route);
+	}
+
+	/**
 	 * Подключить Cycle SQL-tap, если шлюз БД уже создан.
 	 */
 	public static function refreshCycleSqlTap(): void {

@@ -68,6 +68,17 @@ final class AjaxRouteRegistry {
 		string $handlerClass,
 		bool $allowGuest = false,
 	): void {
+		if(!in_array($controller, self::STAGES, true)) {
+			LogGenerator::for(AjaxRouteRegistry::class)->log([
+				'error'      => __('Неизвестная стадия AJAX: {controller}', ['{controller}' => $controller]),
+				'mod'        => $mod,
+				'controller' => $controller,
+				'method'     => $method,
+			]);
+
+			return;
+		}
+
 		$this->routes[$mod][$controller][$method]     = $handlerClass;
 		$this->guestFlags[$mod][$controller][$method] = $allowGuest;
 

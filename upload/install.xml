@@ -13,7 +13,7 @@
   <mysqlinstall><![CDATA[]]></mysqlinstall>
   <mysqlupgrade><![CDATA[]]></mysqlupgrade>
   <mysqlenable><![CDATA[INSERT INTO {prefix}_admin_sections (name, title, descr, icon, allow_groups)
-VALUES('devcraft', 'DevCraft Admin v200.4.2', 'Панель администрирования для плагинов от DevCraft', 'devcraft/src/modules/Admin/Public/icon.png', '1,2')
+VALUES('devcraft', 'DevCraft Admin v200.4.2', 'Панель администрирования для плагинов от DevCraft', 'devcraft/src/modules/Admin/Public/icon.png', '1')
 ON DUPLICATE KEY UPDATE title = 'DevCraft Admin v200.4.2';]]></mysqlenable>
   <mysqldisable><![CDATA[DELETE FROM {prefix}_admin_sections WHERE name = 'devcraft';]]></mysqldisable>
   <mysqldelete><![CDATA[DELETE FROM {prefix}_admin_sections WHERE name = 'devcraft';

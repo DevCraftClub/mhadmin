@@ -17,8 +17,10 @@ use DevCraft\Core\Interfaces\ResponseInterface;
 use DevCraft\Core\Interfaces\AjaxHandlerInterface;
 use DevCraft\Core\Exception\JsonResponseException;
 use DevCraft\Core\Logging\LogGenerator;
+use DevCraft\Core\Http\Attribute\RequiresSuperAdmin;
 use DevCraft\Core\Support\AdminAccess;
 use DevCraft\Core\Support\ExceptionDetailFormatter;
+use ReflectionClass;
 
 /**
  * Диспетчер AJAX-запросов DevCraft: аутентификация, маршрутизация, ответ.
@@ -168,6 +170,33 @@ final class AjaxController {
 				__('Ошибка'),
 				__('Требуется авторизация на сайте'),
 				'auth_failed',
+				403,
+			),
+				$mark);
+
+			return;
+		}
+
+		// Стадия `mod` — только группа DLE 1 (зарезервировано под будущие маршруты).
+		if ($request->controller === 'mod' && !AdminAccess::isSuperAdmin()) {
+			$this->sendTimed(JsonResponse::fail(
+				__('Ошибка'),
+				__('Недостаточно прав'),
+				'forbidden',
+				403,
+			),
+				$mark);
+
+			return;
+		}
+
+		$reflection = new ReflectionClass($handlerClass);
+
+		if ($reflection->getAttributes(RequiresSuperAdmin::class) !== [] && !AdminAccess::isSuperAdmin()) {
+			$this->sendTimed(JsonResponse::fail(
+				__('Ошибка'),
+				__('Недостаточно прав'),
+				'forbidden',
 				403,
 			),
 				$mark);

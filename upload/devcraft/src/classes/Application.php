@@ -29,6 +29,7 @@ use DevCraft\Core\Admin\AdminErrorRenderer;
 use DevCraft\Core\Database\DatabaseGateway;
 use DevCraft\Core\Exception\DevCraftException;
 use DevCraft\Core\Module\PluginContext;
+use DevCraft\Core\Support\AdminAccess;
 use DevCraft\Core\Support\AssetsCheckerService;
 use DevCraft\Core\Support\DataManager;
 use DevCraft\Core\Support\ExceptionDetailFormatter;
@@ -228,6 +229,19 @@ final class Application {
 					__('Манифест плагина не найден или недействителен.'),
 					503,
 					__('Проверьте каталог модуля «{mod}» и файл manifest.php.', ['{mod}' => $moduleDir]),
+				);
+
+				return;
+			}
+
+			if(!AdminAccess::allowsSection($plugin->mod())) {
+				$errorRenderer->render(
+					AdminErrorKind::Generic,
+					__('Ошибка'),
+					__('Недостаточно прав'),
+					403,
+					NULL,
+					$plugin,
 				);
 
 				return;

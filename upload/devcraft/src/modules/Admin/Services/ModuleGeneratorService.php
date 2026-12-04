@@ -487,7 +487,7 @@ final class ModuleGeneratorService {
 			"{$normalized['name']} v{$normalized['version']}",
 			$normalized['description'],
 			$normalized['plugin_icon'],
-			'1,2',
+			'1',
 		);
 
 		$linkHtml = $normalized['link'] !== ''
@@ -499,7 +499,7 @@ final class ModuleGeneratorService {
 		$notice   = $db->safesql('<ul>' . $linkHtml . $docsHtml . '</ul>');
 
 		$mysqlUpgrade =
-			"INSERT INTO {prefix}_admin_sections (name, title, descr, icon, allow_groups) VALUES ('{$latin}', '{$name} v{$version}', '{$description}', '{$icon}', '1, 2') ON DUPLICATE KEY UPDATE title = VALUE('title');";
+			"INSERT INTO {prefix}_admin_sections (name, title, descr, icon, allow_groups) VALUES ('{$latin}', '{$name} v{$version}', '{$description}', '{$icon}', '1') ON DUPLICATE KEY UPDATE title = VALUE('title');";
 		$mysqlEnable  = $mysqlUpgrade;
 		$mysqlDisable = "DELETE FROM {prefix}_admin_sections WHERE name = '{$latin}';";
 		$mysqlDelete  = $mysqlDisable;

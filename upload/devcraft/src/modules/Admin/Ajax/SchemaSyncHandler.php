@@ -16,6 +16,7 @@ declare(strict_types=1);
 namespace DevCraft\Modules\Admin\Ajax;
 
 use DevCraft\Core\Application;
+use DevCraft\Core\Http\Attribute\RequiresSuperAdmin;
 use DevCraft\Core\Database\SchemaSyncService;
 use DevCraft\Core\Http\AjaxRequest;
 use DevCraft\Core\Http\JsonResponse;
@@ -32,6 +33,7 @@ use Throwable;
  * @since      200.4.2
  * @subpackage Modules.Admin
  */
+#[RequiresSuperAdmin]
 final class SchemaSyncHandler implements AjaxHandlerInterface {
 
 	/**

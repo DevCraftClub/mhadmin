@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace DevCraft\Modules\Admin\Ajax;
 
 use DevCraft\Core\Http\AjaxRequest;
+use DevCraft\Core\Http\Attribute\RequiresSuperAdmin;
 use DevCraft\Core\Http\JsonResponse;
 use DevCraft\Core\Interfaces\AjaxHandlerInterface;
 use DevCraft\Core\Composer\DefaultPackagePolicyStore;
 
+#[RequiresSuperAdmin]
 final class ComposerPolicyHandler implements AjaxHandlerInterface {
 
 	public function handle(AjaxRequest $request): JsonResponse {

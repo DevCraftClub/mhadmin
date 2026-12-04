@@ -15,7 +15,7 @@ final class AdminIdentity extends AbstractModuleIdentity {
 
 	public const string CODE = 'devcraft';
 
-	public const string VERSION = '200.4.2';
+	public const string VERSION = '210.4.3';
 
 	public static function name(): string {
 		return __('DevCraft: Админ панель');
@@ -42,7 +42,7 @@ final class AdminIdentity extends AbstractModuleIdentity {
 	}
 
 	public static function docsUrl(): string {
-		return 'https://readme.devcraft.club/dev/dle/devcraft_admin/200.4.2/getting_started';
+		return 'https://readme.devcraft.club/dev/dle/devcraft_admin/210.4.3/getting_started';
 	}
 
 }

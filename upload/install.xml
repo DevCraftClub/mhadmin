@@ -3,7 +3,7 @@
   <name>DevCraft Admin</name>
   <description>DevCraft Admin - панель администрирования для плагинов от DevCraft</description>
   <icon>devcraft/src/modules/Admin/Public/icon.png</icon>
-  <version>200.4.2</version>
+  <version>210.4.3</version>
   <dleversion>20</dleversion>
   <versioncompare>greater</versioncompare>
   <upgradeurl></upgradeurl>
@@ -13,8 +13,8 @@
   <mysqlinstall><![CDATA[]]></mysqlinstall>
   <mysqlupgrade><![CDATA[]]></mysqlupgrade>
   <mysqlenable><![CDATA[INSERT INTO {prefix}_admin_sections (name, title, descr, icon, allow_groups)
-VALUES('devcraft', 'DevCraft Admin v200.4.2', 'Панель администрирования для плагинов от DevCraft', 'devcraft/src/modules/Admin/Public/icon.png', '1')
-ON DUPLICATE KEY UPDATE title = 'DevCraft Admin v200.4.2';]]></mysqlenable>
+VALUES('devcraft', 'DevCraft Admin v210.4.3', 'Панель администрирования для плагинов от DevCraft', 'devcraft/src/modules/Admin/Public/icon.png', '1')
+ON DUPLICATE KEY UPDATE title = 'DevCraft Admin v210.4.3';]]></mysqlenable>
   <mysqldisable><![CDATA[DELETE FROM {prefix}_admin_sections WHERE name = 'devcraft';]]></mysqldisable>
   <mysqldelete><![CDATA[DELETE FROM {prefix}_admin_sections WHERE name = 'devcraft';
 DROP TABLE IF EXISTS {prefix}_devcraft_logs;
@@ -221,9 +221,10 @@ if (is_file(ROOT_DIR . '/devcraft/init.php')) {
 	 */
 	function has_check($text) {
 		$process_has_block = function ($text) use (&$process_has_block) {
-			$regex = '/\[has\b([^\]]*)\]/i';
+			$regex  = '/\[has\b([^\]]*)\]/i';
+			$offset = 0;
 
-			while (preg_match($regex, $text, $matches, PREG_OFFSET_CAPTURE)) {
+			while (preg_match($regex, $text, $matches, PREG_OFFSET_CAPTURE, $offset)) {
 				$full_open_tag = $matches[0][0];
 				$attrs_raw     = $matches[1][0];
 				$start_pos     = $matches[0][1];
@@ -263,12 +264,10 @@ if (is_file(ROOT_DIR . '/devcraft/init.php')) {
 					$end_pos = $sub_matches[0][1] + strlen($sub_matches[0][0]);
 				}
 
-				if ($depth > 0) {
-					break;
-				}
-
-				if (!$attrs_ok) {
-					break;
+				// A16: битый или незакрытый блок — пропуск, остальные [has] продолжают работать.
+				if ($depth > 0 || !$attrs_ok) {
+					$offset = $start_pos + strlen($full_open_tag);
+					continue;
 				}
 
 				$block_content = substr($text, $start_pos + strlen($full_open_tag), $end_pos - $start_pos - strlen($full_open_tag) - strlen('[/has]'));
@@ -282,6 +281,7 @@ if (is_file(ROOT_DIR . '/devcraft/init.php')) {
 
 				$replacement = $met ? $process_has_block($then) : ($else !== '' ? $process_has_block($else) : '');
 				$text        = substr_replace($text, $replacement, $start_pos, $end_pos - $start_pos);
+				$offset      = $start_pos + strlen($replacement);
 			}
 
 			return $text;

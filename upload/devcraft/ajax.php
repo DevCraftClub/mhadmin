@@ -24,8 +24,10 @@
 
 declare(strict_types=1);
 
-error_reporting(E_ALL^E_WARNING^E_DEPRECATED^E_NOTICE);
-ini_set('error_reporting', E_ALL^E_WARNING^E_DEPRECATED^E_NOTICE);
+// A18: пишем в журнал сервера, на экран не отдаём (не глушим WARNING/NOTICE в reporting).
+error_reporting(E_ALL);
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
 
 $GLOBALS['__dc_ajax_t0'] = hrtime(true);
 $GLOBALS['__dc_ajax_marks'] = ['entry' => 0.0];

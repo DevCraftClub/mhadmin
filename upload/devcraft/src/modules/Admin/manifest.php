@@ -65,7 +65,7 @@ use DevCraft\Modules\Admin\Ajax\PublicHeaderToggleHandler;
  *
  * @package    DevCraft
  * @since      200.4.0
- * @version    200.4.2
+ * @version    210.4.3
  * @subpackage Modules.Admin
  *
  * @return ModuleManifest

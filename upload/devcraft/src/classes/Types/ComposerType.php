@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace DevCraft\Core\Types;
 
 use DevCraft\Core\Abstracts\AbstractType;

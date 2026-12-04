@@ -9,6 +9,7 @@ if(!defined('DATALIFEENGINE')) {
 $baseUrl  = rtrim((string) (($config['http_home_url'] ?? '/') ?: '/'), '/');
 $ajaxUrl  = $baseUrl . '/devcraft/bootstrap.ajax.php';
 $adminUrl = $baseUrl . '/admin.php?mod=devcraft';
+$userHash = (string) ($dle_login_hash ?? '');
 ?>
 <!doctype html>
 <html lang="ru">
@@ -132,7 +133,10 @@ $adminUrl = $baseUrl . '/admin.php?mod=devcraft';
       fetch('<?= htmlspecialchars($ajaxUrl, ENT_QUOTES); ?>', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ operation: op }).toString()
+        body: new URLSearchParams({
+          operation: op,
+          user_hash: <?= json_encode($userHash, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>
+        }).toString()
       })
         .then(parseResponse)
         .then(function (payload) {

@@ -634,23 +634,10 @@ final class SchemaSyncService {
 	 * @return array<string, mixed>|null
 	 */
 	private function loadCachedSchema(string $fingerprint): ?array {
-		$path = rtrim(Paths::cache(), '/\\') . '/cycle_orm_schema.ser';
-
-		if (!is_file($path)) {
-			return NULL;
-		}
-
-		$raw = @file_get_contents($path);
-
-		if ($raw === FALSE || $raw === '') {
-			return NULL;
-		}
-
-		/** @var mixed $payload */
-		$payload = @unserialize($raw);
+		$payload = SchemaCacheFile::read();
 
 		// version=2: старые запасы без моделей Admin отбрасываем один раз.
-		if (!is_array($payload)
+		if ($payload === NULL
 		    || (int) ($payload['version'] ?? 0) < 2
 		    || ($payload['fingerprint'] ?? NULL) !== $fingerprint
 		    || !is_array($payload['schema'] ?? NULL)
@@ -680,6 +667,7 @@ final class SchemaSyncService {
 			'fingerprint' => $fingerprint,
 			'schema'      => $schema,
 		]), LOCK_EX);
+		SchemaCacheFile::reset();
 	}
 
 	/**

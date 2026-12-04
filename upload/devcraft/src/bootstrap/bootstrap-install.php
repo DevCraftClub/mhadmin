@@ -58,21 +58,54 @@ function dc_bootstrap_apply_composer_env(): void {
 	}
 }
 
+/** Закреплённая версия Composer и SHA-256 (getcomposer.org/download). */
+const DC_COMPOSER_VERSION = '2.8.12';
+const DC_COMPOSER_SHA256  = 'f446ea719708bb85fcbf4ef18def5d0515f1f9b4d703f6d820c9c1656e10a2f2';
+const DC_COMPOSER_MAX     = 10 * 1024 * 1024;
+
 function dc_bootstrap_ensure_composer_phar(): bool {
 	$composerPhar = ROOT_DIR . '/devcraft/composer.phar';
 
-	if(is_file($composerPhar)) {
+	if(is_file($composerPhar) && hash_equals(DC_COMPOSER_SHA256, (string) hash_file('sha256', $composerPhar))) {
 		return true;
 	}
 
-	$download = @file_get_contents('https://getcomposer.org/composer-stable.phar');
-	if($download === false) {
+	$ctx = stream_context_create([
+		'http' => [
+			'timeout'         => 30,
+			'follow_location' => 0,
+		],
+		'ssl'  => [
+			'verify_peer'      => true,
+			'verify_peer_name' => true,
+		],
+	]);
+
+	$url  = 'https://getcomposer.org/download/' . DC_COMPOSER_VERSION . '/composer.phar';
+	$body = @file_get_contents($url, false, $ctx, 0, DC_COMPOSER_MAX + 1);
+
+	if(!is_string($body)
+		|| strlen($body) > DC_COMPOSER_MAX
+		|| !hash_equals(DC_COMPOSER_SHA256, hash('sha256', $body))
+	) {
 		return false;
 	}
 
-	file_put_contents($composerPhar, $download);
+	$tmp = $composerPhar . '.' . bin2hex(random_bytes(4)) . '.tmp';
 
-	return is_file($composerPhar);
+	if(file_put_contents($tmp, $body, LOCK_EX) === false) {
+		return false;
+	}
+
+	@chmod($tmp, 0640);
+
+	if(!@rename($tmp, $composerPhar)) {
+		@unlink($tmp);
+
+		return false;
+	}
+
+	return is_file($composerPhar) && hash_equals(DC_COMPOSER_SHA256, (string) hash_file('sha256', $composerPhar));
 }
 
 function dc_bootstrap_read_log_excerpt(int $maxBytes = 65536): string {
@@ -202,14 +235,36 @@ function dc_bootstrap_build_response(string $operation): array {
 			];
 		}
 
-		$pid         = dc_bootstrap_read_pid();
-		$isRunning   = dc_bootstrap_is_pid_running($pid);
-		$shouldStart = in_array($operation, ['start', 'retry'], true);
+		$paths = dc_bootstrap_state_paths();
+		dc_bootstrap_ensure_state_dir();
+		$lock = @fopen($paths['dir'] . '/start.lock', 'c');
 
-		if(!$isRunning && $shouldStart) {
-			dc_bootstrap_start_install();
-			$isRunning = true;
+		if($lock === false || !flock($lock, LOCK_EX | LOCK_NB)) {
+			return [
+				'currentStep' => 'install_defaults',
+				'status'      => 'in_progress',
+				'message'     => 'Установка уже выполняется…',
+				'logExcerpt'  => '',
+			];
 		}
+
+		try {
+			$pid         = dc_bootstrap_read_pid();
+			$isRunning   = dc_bootstrap_is_pid_running($pid);
+			$shouldStart = in_array($operation, ['start', 'retry'], true);
+
+			if(!$isRunning && $shouldStart) {
+				dc_bootstrap_start_install();
+				$isRunning = true;
+			}
+		} finally {
+			flock($lock, LOCK_UN);
+			fclose($lock);
+		}
+
+		// повторное чтение после возможного старта
+		$pid       = dc_bootstrap_read_pid();
+		$isRunning = dc_bootstrap_is_pid_running($pid);
 
 		if($isRunning) {
 			return [

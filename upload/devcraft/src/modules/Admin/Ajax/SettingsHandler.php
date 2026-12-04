@@ -16,6 +16,7 @@ declare(strict_types=1);
 namespace DevCraft\Modules\Admin\Ajax;
 
 use DevCraft\Modules\Admin\AdminIdentity;
+use DevCraft\Core\Http\Attribute\RequiresSuperAdmin;
 
 use DevCraft\Core\I18n\Translation;
 use DevCraft\Core\Http\JsonResponse;
@@ -29,6 +30,7 @@ use DevCraft\Core\Abstracts\AbstractSettingsHandler;
  * @since      200.4.0
  * @subpackage Modules.Admin
  */
+#[RequiresSuperAdmin]
 final class SettingsHandler extends AbstractSettingsHandler {
 	protected function configName(): ?string {
 		return AdminIdentity::code();

@@ -26,6 +26,17 @@ final class AdminAccess {
 	private static array $allowGroupsCache = [];
 
 	/**
+	 * Текущий пользователь — группа DLE 1 (полный администратор).
+	 *
+	 * @since 200.4.3
+	 */
+	public static function isSuperAdmin(): bool {
+		global $member_id;
+
+		return (int) ($member_id['user_group'] ?? 0) === 1;
+	}
+
+	/**
 	 * Доступ к панели DevCraft (секция name=devcraft).
 	 *
 	 * @since 200.4.0

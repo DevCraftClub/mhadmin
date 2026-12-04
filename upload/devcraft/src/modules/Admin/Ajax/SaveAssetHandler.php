@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace DevCraft\Modules\Admin\Ajax;
 
 use DevCraft\Core\Application;
+use DevCraft\Core\Http\Attribute\RequiresSuperAdmin;
 use DevCraft\Core\Http\AjaxRequest;
 use DevCraft\Core\Http\JsonResponse;
 use DevCraft\Core\Interfaces\AjaxHandlerInterface;
@@ -28,6 +29,7 @@ use DevCraft\Core\Interfaces\AjaxHandlerInterface;
  * @since      200.4.0
  * @subpackage Modules.Admin
  */
+#[RequiresSuperAdmin]
 final class SaveAssetHandler implements AjaxHandlerInterface {
 
 	/**

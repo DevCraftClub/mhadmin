@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace DevCraft\Modules\Admin\Ajax;
 
 use DevCraft\Core\Http\AjaxRequest;
+use DevCraft\Core\Http\Attribute\RequiresSuperAdmin;
 use DevCraft\Core\Http\JsonResponse;
 use DevCraft\Core\Interfaces\AjaxHandlerInterface;
 use DevCraft\Core\Interfaces\ResponseInterface;
@@ -13,6 +14,7 @@ use DevCraft\Modules\Admin\Services\PublicHeaderWriteService;
 use Throwable;
 
 /** Сохранение meta-заголовка. */
+#[RequiresSuperAdmin]
 final class PublicHeaderSaveHandler implements AjaxHandlerInterface {
 
 	public function handle(AjaxRequest $request): ResponseInterface {

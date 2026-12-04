@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace DevCraft\Modules\Admin\Ajax;
 
 use DevCraft\Core\Http\AjaxRequest;
+use DevCraft\Core\Http\Attribute\RequiresSuperAdmin;
 use DevCraft\Core\Http\FileResponse;
 use DevCraft\Core\Http\JsonResponse;
 use DevCraft\Core\Interfaces\AjaxHandlerInterface;
@@ -34,6 +35,7 @@ use Throwable;
  * @since      200.4.2
  * @subpackage Modules.Admin
  */
+#[RequiresSuperAdmin]
 final class MigrationSqlHandler implements AjaxHandlerInterface {
 
 	/**

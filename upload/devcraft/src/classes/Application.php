@@ -194,8 +194,8 @@ final class Application {
 	public function runAdmin(string $moduleDir, ?string $mod = NULL): void {
 		$this->boot();
 
-		// ?dc_debug=1 до страницы — иначе boot панели и сбор SQL не успевают.
-		if(isset($_GET['dc_debug']) && (string) $_GET['dc_debug'] === '1') {
+		// ?dc_debug=1 до страницы — иначе boot панели и сбор SQL не успевают. Только группа 1.
+		if(isset($_GET['dc_debug']) && (string) $_GET['dc_debug'] === '1' && AdminAccess::isSuperAdmin()) {
 			$_SESSION['dc_debug'] = true;
 		}
 

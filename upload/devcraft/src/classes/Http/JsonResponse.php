@@ -131,6 +131,17 @@ final class JsonResponse implements ResponseInterface {
 	}
 
 	/**
+	 * Копия ответа с ключами в корне JSON (например `_dc_debug`).
+	 *
+	 * @param   array<string, mixed>  $extra
+	 *
+	 * @since 200.4.3
+	 */
+	public function withRoot(array $extra): self {
+		return new self(array_merge($this->payload, $extra), $this->status_code);
+	}
+
+	/**
 	 * Формирует успешный ответ с toast-уведомлением.
 	 *
 	 * @since 200.4.0

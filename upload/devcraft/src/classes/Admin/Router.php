@@ -25,6 +25,7 @@ use DevCraft\Core\Logging\LogGenerator;
 use DevCraft\Core\Module\PluginContext;
 use DevCraft\Core\Config\DevCraftConfig;
 use DevCraft\Core\Debug\DebugHooks;
+use DevCraft\Core\Support\AdminAccess;
 use DevCraft\Core\Abstracts\AbstractPage;
 use DevCraft\Core\Twig\EnvironmentFactory;
 use DevCraft\Core\Interfaces\PageInterface;
@@ -71,7 +72,7 @@ final class Router {
 			throw new DevCraftException(__('Требуется сессия администратора.'));
 		}
 
-		if(isset($_GET['dc_debug']) && $_GET['dc_debug'] === '1') {
+		if(isset($_GET['dc_debug']) && (string) $_GET['dc_debug'] === '1' && AdminAccess::isSuperAdmin()) {
 			$_SESSION['dc_debug'] = true;
 		}
 
@@ -174,16 +175,19 @@ final class Router {
 		$data['mod']               = $mod;
 		$data['asset_base']        = Application::instance()->public_asset_url();
 		$devcraftJsPath            = Paths::templates() . '/core/assets/js/devcraft.js';
+		$debugJsPath               = Paths::templates() . '/core/assets/js/debug.js';
 		$filterJsPath              = Paths::templates() . '/core/assets/js/filter.js';
 		$composerJsPath            = Paths::templates() . '/core/assets/js/composer.js';
 		$devcraftCssPath           = Paths::templates() . '/core/assets/css/devcraft.css';
 		$devcraftMtime             = is_file($devcraftJsPath)? filemtime($devcraftJsPath) : 0;
+		$debugMtime                = is_file($debugJsPath)? filemtime($debugJsPath) : 0;
 		$filterMtime               = is_file($filterJsPath)? filemtime($filterJsPath) : 0;
 		$devcraftCssMtime          = is_file($devcraftCssPath)? filemtime($devcraftCssPath) : 0;
-		$data['asset_js_mtime']    = (string) max($devcraftMtime, $filterMtime, 0)? : (string) ($meta['version'] ?? '1.0.0');
+		$data['asset_js_mtime']    = (string) max($devcraftMtime, $filterMtime, $debugMtime, 0)? : (string) ($meta['version'] ?? '1.0.0');
 		$data['asset_css_mtime']   = $devcraftCssMtime > 0? (string) $devcraftCssMtime : $data['asset_js_mtime'];
 		$data['composer_js_mtime'] = is_file($composerJsPath)? (string) filemtime($composerJsPath) : $data['asset_js_mtime'];
 		$data['filter_js_mtime']   = $filterMtime > 0? (string) $filterMtime : $data['asset_js_mtime'];
+		$data['debug_js_mtime']    = $debugMtime > 0? (string) $debugMtime : $data['asset_js_mtime'];
 		$data['page_title']        = $data['page_title'] ?? (string) ($meta['name'] ?? 'DevCraft');
 		$data['brand_name']        = trim((string) ($meta['name'] ?? ''))? : 'DevCraft';
 		$data['dle_login_hash']    = $dle_login_hash ?? '';

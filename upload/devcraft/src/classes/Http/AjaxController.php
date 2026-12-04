@@ -17,6 +17,7 @@ use DevCraft\Core\Interfaces\ResponseInterface;
 use DevCraft\Core\Interfaces\AjaxHandlerInterface;
 use DevCraft\Core\Exception\JsonResponseException;
 use DevCraft\Core\Logging\LogGenerator;
+use DevCraft\Core\Debug\DebugHooks;
 use DevCraft\Core\Http\Attribute\RequiresSuperAdmin;
 use DevCraft\Core\Support\AdminAccess;
 use DevCraft\Core\Support\ExceptionDetailFormatter;
@@ -30,6 +31,8 @@ use ReflectionClass;
  * @subpackage Core.Http
  */
 final class AjaxController {
+
+	private ?AjaxRequest $currentRequest = NULL;
 
 	/**
 	 * Обрабатывает текущий AJAX-запрос и отправляет ответ (JSON или файл).
@@ -54,8 +57,9 @@ final class AjaxController {
 		Translation::setTranslator();
 		$mark('translator');
 
-		$request  = AjaxRequest::fromGlobals();
-		$isPublic = $request->controller === 'public';
+		$request              = AjaxRequest::fromGlobals();
+		$this->currentRequest = $request;
+		$isPublic             = $request->controller === 'public';
 
 		$plugin = Application::instance()->registry()->forMod($request->mod);
 
@@ -165,6 +169,12 @@ final class AjaxController {
 
 		$mark('access_ok');
 
+		// Сбор SQL/таймингов для `_dc_debug` (те же гейты, что у панели на странице).
+		if (!$isPublic) {
+			DebugHooks::boot('admin');
+			DebugHooks::mark('ajax_access_ok');
+		}
+
 		if ($isPublic && !$allowGuest && empty($is_logged)) {
 			$this->sendTimed(JsonResponse::fail(
 				__('Ошибка'),
@@ -270,20 +280,31 @@ final class AjaxController {
 	}
 
 	/**
-	 * При debug — добавляет pipeline_ms в JSON и отправляет ответ.
+	 * Добавляет `_dc_debug` / pipeline_ms при активной отладке и отправляет ответ.
 	 *
 	 * @param   callable(string): void  $mark
 	 */
 	private function sendTimed(ResponseInterface $response, callable $mark): void {
 		$mark('before_send');
 
-		if ($response instanceof JsonResponse && LogGenerator::isDebugEnabled()) {
-			$marks    = is_array($GLOBALS['__dc_ajax_marks'] ?? NULL)
+		if ($response instanceof JsonResponse) {
+			$marks   = is_array($GLOBALS['__dc_ajax_marks'] ?? NULL)
 				? $GLOBALS['__dc_ajax_marks']
 				: [];
-			$response = $response->withData([
-				'pipeline_ms' => $marks,
+			$request = $this->currentRequest;
+
+			$bag = DebugHooks::ajaxDebugBag($marks, [
+				'mod'        => $request?->mod ?? '',
+				'controller' => $request?->controller ?? '',
+				'method'     => $request?->method ?? '',
 			]);
+
+			if ($bag !== NULL) {
+				$response = $response->withRoot(['_dc_debug' => $bag]);
+			} elseif (LogGenerator::isDebugEnabled()) {
+				// Запасной канал, если панель выключена, а «Режим отладки» / dc_debug включён.
+				$response = $response->withData(['pipeline_ms' => $marks]);
+			}
 		}
 
 		$response->send();

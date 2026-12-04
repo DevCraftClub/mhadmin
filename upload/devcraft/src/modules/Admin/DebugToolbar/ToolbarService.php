@@ -55,6 +55,74 @@ final class ToolbarService
 	}
 
 	/**
+	 * Снимок панели для поля `_dc_debug` в JSON AJAX (тот же ответ, без второго HTTP).
+	 *
+	 * @param   array<string, float|int>  $pipelineMs  Метки AjaxController.
+	 * @param   array{mod?: string, controller?: string, method?: string}  $route
+	 *
+	 * @return array<string, mixed>|null
+	 */
+	public function exportAjaxBag(array $pipelineMs = [], array $route = []): ?array
+	{
+		if(!$this->booted || !$this->isActive($this->surface)) {
+			return null;
+		}
+
+		self::mark('ajax_export');
+		$vm = $this->viewModel();
+
+		if($vm === []) {
+			return null;
+		}
+
+		$mod        = (string) ($route['mod'] ?? '');
+		$controller = (string) ($route['controller'] ?? '');
+		$method     = (string) ($route['method'] ?? '');
+		$labelParts = array_filter([$mod, $controller, $method], static fn(string $p): bool => $p !== '');
+
+		$sectionsOut = [];
+
+		foreach(($vm['sections'] ?? []) as $key => $section) {
+			if(!is_array($section)) {
+				continue;
+			}
+
+			$items = [];
+
+			if(($section['kind'] ?? '') === 'sql' && isset($section['items']) && is_array($section['items'])) {
+				foreach(array_slice($section['items'], 0, 40) as $item) {
+					if(!is_array($item)) {
+						continue;
+					}
+
+					$items[] = [
+						'sql'    => (string) ($item['sql'] ?? $item['query'] ?? ''),
+						'ms'     => $item['time_ms'] ?? $item['ms'] ?? null,
+						'source' => (string) ($item['source'] ?? $key),
+					];
+				}
+			}
+
+			$sectionsOut[$key] = [
+				'label' => (string) ($section['label'] ?? $key),
+				'count' => (int) ($section['count'] ?? count($items)),
+				'kind'  => (string) ($section['kind'] ?? ''),
+				'items' => $items,
+			];
+		}
+
+		return [
+			'label'         => $labelParts !== [] ? ('AJAX ' . implode('/', $labelParts)) : 'AJAX',
+			'pipeline_ms'   => $pipelineMs,
+			'request_ms'    => $vm['request_ms'] ?? null,
+			'sql_ms'        => $vm['sql_ms'] ?? null,
+			'total_count'   => (int) ($vm['total_count'] ?? 0),
+			'sections'      => $sectionsOut,
+			'timing_stages' => $vm['timing_stages'] ?? ($vm['sections']['time'] ?? null),
+		];
+	}
+
+	/**
 	 * Запуск на любом `admin.php` (настройки DLE, чужие модули) — не только DevCraft.
 	 * Рендер в конце запроса; повтор на страницах DevCraft отсекается флагом rendered.
 	 */

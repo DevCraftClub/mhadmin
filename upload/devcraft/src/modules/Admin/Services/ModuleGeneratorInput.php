@@ -2,19 +2,15 @@
 //===============================================================
 // Файл: ModuleGeneratorInput.php                               =
 // Путь: devcraft/src/modules/Admin/Services/ModuleGeneratorInp…=
-// Последнее изменение: 2026-06-13 19:29:35                     =
 // ==============================================================
 // Автор: Maxim Harder <dev@devcraft.club> © 2024 - 2026        =
-// Сайт: https://devcraft.club                                  =
-// Телеграм: http://t.me/MaHarder                               =
-// ==============================================================
-// Менять на свой страх и риск!                                 =
-// Код распространяется по лицензии MIT                         =
 //===============================================================
 
 declare(strict_types=1);
 
 namespace DevCraft\Modules\Admin\Services;
+
+use InvalidArgumentException;
 
 /**
  * DTO входных данных формы генератора DevCraft-модулей.
@@ -25,24 +21,14 @@ namespace DevCraft\Modules\Admin\Services;
  */
 final class ModuleGeneratorInput {
 
+	private const string RE_TEXT    = '/^[\p{L}\p{N} .,:;!?()_\-]{1,120}$/u';
+	private const string RE_DESC    = '/^[\p{L}\p{N} .,:;!?()_\-\/]{0,500}$/u';
+	private const string RE_VERSION = '/^\d{1,4}(?:\.\d{1,4}){1,3}$/';
+	private const string RE_ICON    = '/^[a-z0-9\-]{1,64}$/';
+	private const string RE_FILE    = '/^[A-Za-z0-9_\-\/]{1,200}\.(?:png|jpe?g|gif|webp)$/';
+
 	/**
-	 * Создаёт объект входных данных генератора модулей.
-	 *
-	 * @since 200.4.0
-	 *
-	 * @param   string  $name         Отображаемое имя модуля.
-	 * @param   string  $translit     Латинский код модуля (пустой — транслитерация из имени).
-	 * @param   string  $description  Краткое описание модуля.
-	 * @param   string  $version      Версия модуля.
-	 * @param   string  $icon         Иконка Metro UI для меню.
-	 * @param   string  $pluginIcon   Путь к иконке плагина DLE.
-	 * @param   string  $link         Ссылка на страницу плагина.
-	 * @param   string  $docs         Ссылка на документацию.
-	 * @param   bool    $db           Регистрировать модуль как плагин DLE.
-	 * @param   bool    $override     Перезаписывать существующие файлы.
-	 *
-	 * @example
-	 *     $input = new ModuleGeneratorInput('Мой модуль', 'mymodule', 'Описание', '200.4.0', '', '', '', '', true, false);
+	 * @throws InvalidArgumentException При недопустимом значении поля.
 	 */
 	public function __construct(
 		public readonly string $name,
@@ -55,19 +41,27 @@ final class ModuleGeneratorInput {
 		public readonly string $docs,
 		public readonly bool   $db,
 		public readonly bool   $override,
-	) {}
+	) {
+		self::assertField(preg_match(self::RE_TEXT, $name) === 1, 'name');
+		self::assertField($translit === '' || preg_match('/^[a-z0-9_\-]{1,64}$/', $translit) === 1, 'translit');
+		self::assertField(preg_match(self::RE_DESC, $description) === 1, 'description');
+		self::assertField($version === '' || preg_match(self::RE_VERSION, $version) === 1, 'version');
+		self::assertField($icon === '' || preg_match(self::RE_ICON, $icon) === 1, 'icon');
+		self::assertField(
+			$pluginIcon === ''
+			|| (preg_match(self::RE_FILE, $pluginIcon) === 1 && !str_contains($pluginIcon, '..')),
+			'plugin_icon',
+		);
+		self::assertField($link === '' || self::isHttpsUrl($link), 'link');
+		self::assertField($docs === '' || self::isHttpsUrl($docs), 'docs');
+	}
 
 	/**
 	 * Создаёт DTO из массива данных AJAX-запроса или формы.
 	 *
-	 * @since 200.4.0
+	 * @param   array<string, mixed>  $data
 	 *
-	 * @param   array<string, mixed>  $data  Ассоциативный массив полей формы.
-	 *
-	 * @return self Нормализованный объект входных данных.
-	 *
-	 * @example
-	 *     $input = ModuleGeneratorInput::fromArray($request->data);
+	 * @throws InvalidArgumentException
 	 */
 	public static function fromArray(array $data): self {
 		return new self(
@@ -84,15 +78,20 @@ final class ModuleGeneratorInput {
 		);
 	}
 
-	/**
-	 * Приводит произвольное значение к логическому типу PHP.
-	 *
-	 * @since 200.4.0
-	 *
-	 * @param   mixed  $value  Значение из запроса (`bool`, `int`, строка).
-	 *
-	 * @return bool Результат приведения.
-	 */
+	private static function isHttpsUrl(string $url): bool {
+		return filter_var($url, FILTER_VALIDATE_URL) !== false
+			&& str_starts_with(strtolower($url), 'https://')
+			&& strpbrk($url, "'\"<>{}\\ ") === false;
+	}
+
+	private static function assertField(bool $ok, string $field): void {
+		if(!$ok) {
+			throw new InvalidArgumentException(
+				__('Недопустимое значение в поле «{field}»', ['{field}' => $field]),
+			);
+		}
+	}
+
 	private static function toBool(mixed $value): bool {
 		if(is_bool($value)) {
 			return $value;

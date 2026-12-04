@@ -264,7 +264,7 @@ if (is_file(ROOT_DIR . '/devcraft/init.php')) {
 					$end_pos = $sub_matches[0][1] + strlen($sub_matches[0][0]);
 				}
 
-				// A16: битый или незакрытый блок — пропуск, остальные [has] продолжают работать.
+				// Битый или незакрытый блок — пропуск, остальные [has] продолжают работать.
 				if ($depth > 0 || !$attrs_ok) {
 					$offset = $start_pos + strlen($full_open_tag);
 					continue;

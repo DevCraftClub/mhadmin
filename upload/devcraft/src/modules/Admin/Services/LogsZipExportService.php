@@ -31,8 +31,11 @@ final class LogsZipExportService {
 
 	private const string SEPARATOR = '==============================';
 
-	/** Верхняя граница числа записей в одном ZIP (A19). */
+	/** Верхняя граница числа записей в одном ZIP. */
 	private const int MAX_EXPORT_IDS = 1000;
+
+	/** Мягкий потолок длины текста одной записи в архиве (байты UTF-8). */
+	private const int MAX_MESSAGE_BYTES = 65536;
 
 	/**
 	 * @since 200.4.2
@@ -80,11 +83,17 @@ final class LogsZipExportService {
 		$files = [];
 
 		foreach($records as $record) {
-			$path           = $this->segment($record->plugin) . '/' . $this->segment($record->fn_name) . '/' . $this->segment($record->log_type) . '.log';
+			$path    = $this->segment($record->plugin) . '/' . $this->segment($record->fn_name) . '/' . $this->segment($record->log_type) . '.log';
+			$message = LogMessagePresenter::plainText($record->message);
+
+			if(strlen($message) > self::MAX_MESSAGE_BYTES) {
+				$message = substr($message, 0, self::MAX_MESSAGE_BYTES) . "\n…";
+			}
+
 			$files[$path][] = self::SEPARATOR . "\n"
 			                  . '#' . $record->id() . ":\t" . $record->time->format('Y-m-d H:i:s') . "\n"
 			                  . self::SEPARATOR . "\n"
-			                  . LogMessagePresenter::plainText($record->message);
+			                  . $message;
 		}
 
 		$zipPath = TempDownload::path('zip');

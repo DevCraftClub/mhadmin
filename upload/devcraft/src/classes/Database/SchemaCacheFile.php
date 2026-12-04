@@ -15,6 +15,8 @@ use DevCraft\Core\Config\Paths;
  */
 final class SchemaCacheFile {
 
+	private const int MAX_BYTES = 8_388_608;
+
 	/** @var array<string, mixed>|null */
 	private static ?array $payload = null;
 
@@ -36,9 +38,15 @@ final class SchemaCacheFile {
 			return null;
 		}
 
-		$raw = @file_get_contents($path);
+		$size = @filesize($path);
 
-		if($raw === false || $raw === '') {
+		if($size === false || $size <= 0 || $size > self::MAX_BYTES) {
+			return null;
+		}
+
+		$raw = @file_get_contents($path, false, null, 0, self::MAX_BYTES + 1);
+
+		if($raw === false || $raw === '' || strlen($raw) > self::MAX_BYTES) {
 			return null;
 		}
 

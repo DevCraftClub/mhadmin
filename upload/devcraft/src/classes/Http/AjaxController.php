@@ -55,24 +55,31 @@ final class AjaxController {
 		$request  = AjaxRequest::fromGlobals();
 		$isPublic = $request->controller === 'public';
 
-		$registry    = new AjaxRouteRegistry();
-		$adminPlugin = Application::instance()->registry()->forMod('devcraft');
-
-		if ($adminPlugin !== NULL) {
-			$registry->loadFromManifest($adminPlugin);
-		}
-
 		$plugin = Application::instance()->registry()->forMod($request->mod);
 
-		if ($plugin !== NULL && $plugin !== $adminPlugin) {
-			$registry->loadFromManifest($plugin);
+		if ($plugin === NULL) {
+			$this->sendTimed(JsonResponse::fail(
+				__('Ошибка'),
+				__('Неизвестный модуль'),
+				'unknown_module',
+				404,
+			),
+				$mark);
+
+			return;
 		}
 
+		$registry = new AjaxRouteRegistry();
+		$registry->loadFromManifest($plugin);
 		$mark('registry');
 
-		$handlerClass = $registry->resolve($request->controller, $request->method);
+		$handlerClass = $registry->resolve($request->mod, $request->controller, $request->method);
 
-		if ($handlerClass === NULL || !class_exists($handlerClass)) {
+		if (
+			$handlerClass === NULL
+			|| !class_exists($handlerClass)
+			|| !is_subclass_of($handlerClass, AjaxHandlerInterface::class)
+		) {
 			LogGenerator::for(AjaxController::class)->log([
 				'error'        => __('Неизвестный AJAX-метод: {method} (mod={mod}, controller={controller})', [
 					'{method}'     => $request->method,
@@ -98,7 +105,7 @@ final class AjaxController {
 			return;
 		}
 
-		$allowGuest  = $isPublic && $registry->allowsGuest($request->controller, $request->method);
+		$allowGuest  = $isPublic && $registry->allowsGuest($request->mod, $request->controller, $request->method);
 		$requestHash = (string) ($_REQUEST['user_hash'] ?? '');
 
 		if (!$allowGuest) {
@@ -171,20 +178,11 @@ final class AjaxController {
 		$handler = new $handlerClass();
 
 		try {
-			if ($handler instanceof AjaxHandlerInterface) {
-				$response = $handler->handle($request);
-				$mark('handler');
+			$response = $handler->handle($request);
+			$mark('handler');
 
-				if ($response instanceof ResponseInterface) {
-					$this->sendTimed($response, $mark);
-
-					return;
-				}
-			}
-
-			if (method_exists($handler, 'handle')) {
-				$handler->handle();
-				$mark('handler');
+			if ($response instanceof ResponseInterface) {
+				$this->sendTimed($response, $mark);
 
 				return;
 			}

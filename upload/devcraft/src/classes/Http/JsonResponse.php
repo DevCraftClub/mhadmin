@@ -391,6 +391,9 @@ final class JsonResponse implements ResponseInterface {
 		if(!headers_sent()) {
 			http_response_code($this->status_code);
 			header('Content-Type: application/json; charset=utf-8');
+			header('X-Content-Type-Options: nosniff');
+			header('Cross-Origin-Resource-Policy: same-origin');
+			header('Cache-Control: no-store');
 		}
 
 		echo json_encode($this->payload, JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);

@@ -95,7 +95,7 @@ if(check_login($username, $cmd5_password, $post, $check_log)) {
 	$is_loged_in = true;
 
 	if(!isset($_SESSION['dle_user_id']) && isset($_COOKIE['dle_user_id']) && $_COOKIE['dle_user_id']) {
-		session_regenerate_id();
+		session_regenerate_id(true);
 		$_SESSION['dle_user_id']  = $_COOKIE['dle_user_id'];
 		$_SESSION['dle_password'] = $_COOKIE['dle_password'];
 	}

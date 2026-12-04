@@ -122,18 +122,12 @@ final class AjaxController {
 					'expectHash'  => substr((string) $dle_login_hash, 0, 8),
 				]);
 				// Полный хеш только для вошедшего: клиент подтянет и повторит. Гостю токен не отдаём.
-				$failData = [];
-
-				if ((!empty($is_logged) || !empty($is_loged_in)) && (string) $dle_login_hash !== '') {
-					$failData['dle_login_hash'] = (string) $dle_login_hash;
-				}
-
+				// A12: полный dle_login_hash в 403 не отдаём — клиент обновляет страницу.
 				$this->sendTimed(JsonResponse::fail(
 					__('Ошибка'),
 					__('Недопустимый хеш сессии'),
 					'auth_failed',
 					403,
-					$failData === [] ? [] : ['data' => $failData],
 				),
 					$mark);
 

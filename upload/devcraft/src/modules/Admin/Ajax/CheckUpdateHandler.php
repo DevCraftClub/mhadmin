@@ -19,6 +19,7 @@ namespace DevCraft\Modules\Admin\Ajax;
 use DevCraft\Modules\Admin\AdminIdentity;
 
 use DevCraft\Core\Application;
+use DevCraft\Core\Config\DevCraftConfig;
 use DevCraft\Core\Http\AjaxRequest;
 use DevCraft\Core\Http\JsonResponse;
 use DevCraft\Core\Interfaces\AjaxHandlerInterface;
@@ -41,12 +42,11 @@ final class CheckUpdateHandler implements AjaxHandlerInterface {
 	private const API_URL = 'https://devcraft.club/api/resources/';
 
 	/**
-	 * Гостевой ключ API devcraft.club.
+	 * Гостевой ключ API по умолчанию (переопределяется настройкой `update_api_key`).
 	 *
 	 * @since 200.4.0
-	 * @var string
 	 */
-	private const API_KEY = '8uO1gW7Ge47co5Y0tTOEzZ1V0lclAvXy';
+	private const string API_KEY_DEFAULT = '8uO1gW7Ge47co5Y0tTOEzZ1V0lclAvXy';
 
 	/**
 	 * Запрашивает удалённую версию ресурса и сравнивает с локальной.
@@ -83,9 +83,21 @@ final class CheckUpdateHandler implements AjaxHandlerInterface {
 			$localVersion = (string) ($meta['version'] ?? '');
 		}
 
+		$apiKey = trim((string) DevCraftConfig::get('update_api_key', self::API_KEY_DEFAULT));
+
+		if($apiKey === '') {
+			$apiKey = self::API_KEY_DEFAULT;
+		}
+
 		$context = stream_context_create([
 			'http' => [
-				'header' => 'XF-Api-Key: ' . self::API_KEY . "\r\n",
+				'header'          => 'XF-Api-Key: ' . $apiKey . "\r\n",
+				'timeout'         => 10,
+				'follow_location' => 0,
+			],
+			'ssl'  => [
+				'verify_peer'      => true,
+				'verify_peer_name' => true,
 			],
 		]);
 

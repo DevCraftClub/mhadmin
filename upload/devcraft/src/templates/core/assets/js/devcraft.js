@@ -595,10 +595,21 @@
                 handleApiNotice(payload);
             }
 
+            emitDcDebug(payload);
+
             return payload;
         }).catch(function () {
             throw new Error(t('Не удалось разобрать JSON-ответ'));
         });
+    }
+
+    /**
+     * Печать `_dc_debug` в консоль (debug.js ставит window.DevCraftDebug).
+     */
+    function emitDcDebug(payload) {
+        if (window.DevCraftDebug && typeof window.DevCraftDebug.consume === 'function') {
+            window.DevCraftDebug.consume(payload);
+        }
     }
 
     function getUserHash() {
@@ -748,6 +759,8 @@
                     reject(new Error(t('Не удалось разобрать JSON-ответ')));
                     return;
                 }
+
+                emitDcDebug(payload);
 
                 if (xhr.status >= 200 && xhr.status < 300) {
                     dcLoaderHide();

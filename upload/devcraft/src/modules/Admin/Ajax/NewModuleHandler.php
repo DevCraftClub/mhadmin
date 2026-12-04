@@ -48,7 +48,17 @@ final class NewModuleHandler implements AjaxHandlerInterface {
 	 *     $response = (new NewModuleHandler())->handle($request);
 	 */
 	public function handle(AjaxRequest $request): JsonResponse {
-		$input  = ModuleGeneratorInput::fromArray($request->data);
+		try {
+			$input = ModuleGeneratorInput::fromArray($request->data);
+		} catch(\InvalidArgumentException $e) {
+			return JsonResponse::fail(
+				__('Ошибка'),
+				$e->getMessage(),
+				'validation',
+				400,
+			);
+		}
+
 		$report = (new ModuleGeneratorService())->generate($input);
 
 		if(!empty($report['invalid_fields'])) {

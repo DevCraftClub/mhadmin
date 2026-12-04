@@ -346,9 +346,34 @@ final class ModuleGeneratorService {
 
 		$replace['%path%'] = ltrim(str_replace('\\', '/', str_replace(ROOT_DIR, '', $targetFile)), '/');
 
+		$escape = match (true) {
+			str_ends_with($stubFile, '.php.stub') => static fn(string $v): string => str_replace(
+				['*/', "\r", "\n"],
+				['* /', ' ', ' '],
+				addcslashes($v, "'\\"),
+			),
+			str_ends_with($stubFile, '.twig.stub') => static fn(string $v): string => str_replace(
+				['\\', '"', '{{', '{%', '%}', '}}'],
+				['\\\\', '\\"', '{ {', '{ %', '% }', '} }'],
+				$v,
+			),
+			str_ends_with($stubFile, '.xliff.stub') => static fn(string $v): string => htmlspecialchars(
+				$v,
+				ENT_XML1 | ENT_QUOTES,
+				'UTF-8',
+			),
+			default => static fn(string $v): string => $v,
+		};
+
+		$safe = [];
+
+		foreach($replace as $key => $value) {
+			$safe[$key] = $escape((string) $value);
+		}
+
 		$content = str_replace(
-			array_keys($replace),
-			array_values($replace),
+			array_keys($safe),
+			array_values($safe),
 			(string) file_get_contents($stubPath),
 		);
 

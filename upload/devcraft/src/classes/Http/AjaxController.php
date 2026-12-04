@@ -115,7 +115,7 @@ final class AjaxController {
 		$requestHash = (string) ($_REQUEST['user_hash'] ?? '');
 
 		if (!$allowGuest) {
-			if ($requestHash === '' || !isset($dle_login_hash) || $requestHash !== $dle_login_hash) {
+			if ($requestHash === '' || !isset($dle_login_hash) || !hash_equals((string) $dle_login_hash, $requestHash)) {
 				LogGenerator::for(AjaxController::class)->log([
 					'error'       => __('Недопустимый хеш сессии'),
 					'requestHash' => $requestHash === '' ? '' : substr($requestHash, 0, 8),

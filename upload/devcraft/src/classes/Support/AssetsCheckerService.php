@@ -63,9 +63,9 @@ final class AssetsCheckerService {
 	 */
 	private const ALLOWED_EXTENSIONS = [
 		'css', 'js', 'mjs', 'map',
-		'png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'ico',
+		'png', 'jpg', 'jpeg', 'gif', 'webp', 'ico',
 		'woff', 'woff2', 'ttf', 'eot', 'otf',
-		'json', 'txt', 'md', 'html',
+		'json', 'txt', 'md',
 	];
 
 	/**
@@ -494,7 +494,7 @@ final class AssetsCheckerService {
 			],
 		]);
 
-		$body = @file_get_contents($url, false, $ctx);
+		$body = @file_get_contents($url, false, $ctx, 0, self::MAX_DOWNLOAD_BYTES + 1);
 
 		if($body === false || $body === '') {
 			return false;
@@ -610,7 +610,7 @@ final class AssetsCheckerService {
 	 * @return array<string, mixed>|null Манифест или null при ошибке.
 	 */
 	private function fetchRemoteManifest(string $remoteUrl): ?array {
-		$content = @file_get_contents($remoteUrl);
+		$content = $this->fetchUrlBody($remoteUrl);
 
 		if($content === false || $content === '') {
 			LogGenerator::for('AssetsCheckerService')->log(__("Удалённый манифест недоступен: {remoteUrl}", ['{remoteUrl}' => $remoteUrl]));

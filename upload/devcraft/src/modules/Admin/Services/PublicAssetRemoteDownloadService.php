@@ -31,11 +31,19 @@ final class PublicAssetRemoteDownloadService {
 			throw new RuntimeException(__('Некорректный URL'));
 		}
 
+		$host = strtolower((string) $parts['host']);
+		$ips  = @gethostbynamel($host) ?: [];
+
+		foreach($ips as $ip) {
+			if(filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
+				throw new RuntimeException(__('Запрещён адрес назначения'));
+			}
+		}
+
 		$ctx = stream_context_create([
 			'http' => [
 				'timeout'         => self::TIMEOUT_SEC,
-				'follow_location' => 1,
-				'max_redirects'   => 3,
+				'follow_location' => 0,
 				'user_agent'      => 'DevCraftPublicAssets/1.0',
 			],
 			'ssl'  => [
@@ -44,7 +52,7 @@ final class PublicAssetRemoteDownloadService {
 			],
 		]);
 
-		$body = @file_get_contents($url, false, $ctx);
+		$body = @file_get_contents($url, false, $ctx, 0, self::MAX_BYTES + 1);
 		if($body === false) {
 			throw new RuntimeException(__('Не удалось загрузить файл по URL'));
 		}

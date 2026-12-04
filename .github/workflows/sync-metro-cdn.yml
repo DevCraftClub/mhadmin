@@ -34,7 +34,7 @@ jobs:
           rm -rf "$TMP"
           mkdir -p "$TMP/css" "$TMP/js"
 
-          # A20: сначала current, затем та же версия с versioned URL (если отдаёт 200).
+          # Сначала current, затем та же версия с versioned URL (если отдаёт 200).
           curl -fsSL -o "$TMP/js/metro.js" "https://cdn.metroui.org.ua/current/metro.js"
 
           HEADER="$(head -n 40 "$TMP/js/metro.js")"

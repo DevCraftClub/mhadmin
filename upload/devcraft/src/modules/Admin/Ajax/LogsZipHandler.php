@@ -38,7 +38,7 @@ use Throwable;
  */
 final class LogsZipHandler implements AjaxHandlerInterface {
 
-	private const MAX_IDS = 10000;
+	private const int MAX_IDS = 1000;
 
 	/**
 	 * @since 200.4.2

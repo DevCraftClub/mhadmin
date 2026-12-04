@@ -24,7 +24,7 @@
 
 declare(strict_types=1);
 
-// A18: пишем в журнал сервера, на экран не отдаём (не глушим WARNING/NOTICE в reporting).
+// Пишем в журнал сервера, на экран не отдаём (не глушим WARNING/NOTICE в reporting).
 error_reporting(E_ALL);
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');

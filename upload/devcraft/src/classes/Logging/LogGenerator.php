@@ -158,13 +158,13 @@ final class LogGenerator {
 	 *     $debug = LogGenerator::isDebugEnabled();
 	 */
 	public static function isDebugEnabled(): bool {
-		if((bool) (DevCraftConfig::raw()['debug'] ?? false)) {
-			return true;
-		}
-
-		// ?dc_debug=1 / сессия — только для группы 1 (иначе гость включает DoS и флуд логов).
+		// ?dc_debug=1 / сессия / флаг debug — только группа 1 (иначе гость включает DoS и флуд логов).
 		if(!AdminAccess::isSuperAdmin()) {
 			return false;
+		}
+
+		if((bool) (DevCraftConfig::raw()['debug'] ?? false)) {
+			return true;
 		}
 
 		if(isset($_GET['dc_debug']) && (string) $_GET['dc_debug'] === '1') {

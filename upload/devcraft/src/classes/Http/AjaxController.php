@@ -94,7 +94,9 @@ final class AjaxController {
 				]),
 				'handlerClass' => $handlerClass,
 				'plugin'       => $plugin,
-				'request'      => $request,
+				'mod'          => $request->mod,
+				'controller'   => $request->controller,
+				'method'       => $request->method,
 			]);
 			$this->sendTimed(JsonResponse::fail(
 				__('Ошибка'),
@@ -117,12 +119,12 @@ final class AjaxController {
 		if (!$allowGuest) {
 			if ($requestHash === '' || !isset($dle_login_hash) || !hash_equals((string) $dle_login_hash, $requestHash)) {
 				LogGenerator::for(AjaxController::class)->log([
-					'error'       => __('Недопустимый хеш сессии'),
-					'requestHash' => $requestHash === '' ? '' : substr($requestHash, 0, 8),
-					'expectHash'  => substr((string) $dle_login_hash, 0, 8),
+					'error'      => __('Недопустимый хеш сессии'),
+					'mod'        => $request->mod,
+					'controller' => $request->controller,
+					'method'     => $request->method,
 				]);
 				// Полный хеш только для вошедшего: клиент подтянет и повторит. Гостю токен не отдаём.
-				// A12: полный dle_login_hash в 403 не отдаём — клиент обновляет страницу.
 				$this->sendTimed(JsonResponse::fail(
 					__('Ошибка'),
 					__('Недопустимый хеш сессии'),
@@ -223,11 +225,11 @@ final class AjaxController {
 			$mark('handler_fail');
 			LogGenerator::for(AjaxController::class)->log([
 				'error'        => $e->getMessage(),
-				'requestHash'  => $requestHash === '' ? '' : substr($requestHash, 0, 8),
-				'expectHash'   => substr((string) ($dle_login_hash ?? ''), 0, 8),
 				'handlerClass' => $handlerClass,
 				'plugin'       => $plugin,
-				'request'      => $request,
+				'mod'          => $request->mod,
+				'controller'   => $request->controller,
+				'method'       => $request->method,
 			]);
 			$this->sendTimed($e->response(), $mark);
 
@@ -236,11 +238,11 @@ final class AjaxController {
 			$mark('handler_fail');
 			LogGenerator::for(AjaxController::class)->log([
 				'error'        => $e->getMessage(),
-				'requestHash'  => $requestHash === '' ? '' : substr($requestHash, 0, 8),
-				'expectHash'   => substr((string) ($dle_login_hash ?? ''), 0, 8),
 				'handlerClass' => $handlerClass,
 				'plugin'       => $plugin,
-				'request'      => $request,
+				'mod'          => $request->mod,
+				'controller'   => $request->controller,
+				'method'       => $request->method,
 			]);
 			$this->sendInternalError($e);
 
@@ -253,11 +255,11 @@ final class AjaxController {
 				'{mod}'        => $request->mod,
 				'{controller}' => $request->controller,
 			]),
-			'requestHash'  => $requestHash === '' ? '' : substr($requestHash, 0, 8),
-			'expectHash'   => substr((string) ($dle_login_hash ?? ''), 0, 8),
 			'handlerClass' => $handlerClass,
 			'plugin'       => $plugin,
-			'request'      => $request,
+			'mod'          => $request->mod,
+			'controller'   => $request->controller,
+			'method'       => $request->method,
 		]);
 
 		$this->sendTimed(JsonResponse::fail(
@@ -295,8 +297,8 @@ final class AjaxController {
 
 			if ($bag !== NULL) {
 				$response = $response->withRoot(['_dc_debug' => $bag]);
-			} elseif (LogGenerator::isDebugEnabled()) {
-				// Запасной канал, если панель выключена, а «Режим отладки» / dc_debug включён.
+			} elseif (LogGenerator::isDebugEnabled() && AdminAccess::isSuperAdmin()) {
+				// Запасной канал только для группы 1 (не отдаём тайминги на public AJAX).
 				$response = $response->withData(['pipeline_ms' => $marks]);
 			}
 		}

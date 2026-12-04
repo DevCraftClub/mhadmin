@@ -48,6 +48,9 @@ final class CheckUpdateHandler implements AjaxHandlerInterface {
 	 */
 	private const string API_KEY_DEFAULT = '8uO1gW7Ge47co5Y0tTOEzZ1V0lclAvXy';
 
+	/** Потолок тела ответа API (байты). */
+	private const int MAX_BODY_BYTES = 262_144;
+
 	/**
 	 * Запрашивает удалённую версию ресурса и сравнивает с локальной.
 	 *
@@ -101,7 +104,13 @@ final class CheckUpdateHandler implements AjaxHandlerInterface {
 			],
 		]);
 
-		$response = @file_get_contents(self::API_URL . $resourceId . '/', false, $context);
+		$response = @file_get_contents(
+			self::API_URL . $resourceId . '/',
+			false,
+			$context,
+			0,
+			self::MAX_BODY_BYTES + 1,
+		);
 
 		if($response === false || $response === '') {
 			return JsonResponse::fail(
@@ -112,16 +121,29 @@ final class CheckUpdateHandler implements AjaxHandlerInterface {
 			);
 		}
 
+		if(strlen($response) > self::MAX_BODY_BYTES) {
+			return JsonResponse::fail(
+				__('Ошибка'),
+				__('Ответ API слишком большой'),
+				'remote_error',
+				502,
+			);
+		}
+
 		/** @var array<string, mixed> $decoded */
 		$decoded = json_decode($response, true);
 
 		if(!is_array($decoded) || isset($decoded['errors'])) {
+			$snippet = is_array($decoded)
+				? substr((string) json_encode($decoded['errors'] ?? $decoded, JSON_UNESCAPED_UNICODE), 0, 200)
+				: substr($response, 0, 200);
+
 			return JsonResponse::fail(
 				__('Ошибка'),
 				__('Некорректный ответ API'),
 				'remote_error',
 				502,
-				['detail' => $decoded ?? $response],
+				['detail' => $snippet],
 			);
 		}
 

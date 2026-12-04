@@ -19,6 +19,7 @@ namespace DevCraft\Core\Support;
 use Cycle\ORM\SchemaInterface;
 use DevCraft\Core\Config\Paths;
 use DevCraft\Core\Database\EntityPathResolver;
+use DevCraft\Core\Database\SchemaCacheFile;
 use DevCraft\Core\Module\Registry;
 use Throwable;
 
@@ -207,28 +208,15 @@ final class ExceptionDetailFormatter {
 	 * @return list<string>
 	 */
 	private function rolesFromCachedSchema(): array {
-		$path = rtrim(Paths::cache(), '/\\') . '/cycle_orm_schema.ser';
+		$payload = SchemaCacheFile::read();
 
-		if(!is_file($path)) {
-			return [];
-		}
-
-		$raw = @file_get_contents($path);
-
-		if($raw === false || $raw === '') {
-			return [];
-		}
-
-		/** @var mixed $payload */
-		$payload = @unserialize($raw);
-
-		if(!is_array($payload) || !is_array($payload['schema'] ?? null)) {
+		if($payload === null || !is_array($payload['schema'] ?? null)) {
 			return [];
 		}
 
 		/** @var array<string, mixed> $schema */
 		$schema = $payload['schema'];
-		$roles = [];
+		$roles  = [];
 
 		foreach($schema as $role => $def) {
 			if(is_string($role) && $role !== '' && is_array($def)) {
@@ -245,22 +233,9 @@ final class ExceptionDetailFormatter {
 	 * @param   list<string>  $roles
 	 */
 	private function findRoleForClass(string $class, array $roles): ?string {
-		$path = rtrim(Paths::cache(), '/\\') . '/cycle_orm_schema.ser';
+		$payload = SchemaCacheFile::read();
 
-		if(!is_file($path)) {
-			return null;
-		}
-
-		$raw = @file_get_contents($path);
-
-		if($raw === false) {
-			return null;
-		}
-
-		/** @var mixed $payload */
-		$payload = @unserialize($raw);
-
-		if(!is_array($payload) || !is_array($payload['schema'] ?? null)) {
+		if($payload === null || !is_array($payload['schema'] ?? null)) {
 			return null;
 		}
 

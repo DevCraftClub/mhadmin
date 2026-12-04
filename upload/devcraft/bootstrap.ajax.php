@@ -38,13 +38,20 @@ if(!defined('LOGGED_IN') || LOGGED_IN !== true) {
 	$dcBootstrapFail(403, 'Нужен вход в админку');
 }
 
-global $member_id, $user_group;
+if(($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+	$dcBootstrapFail(405, 'Только POST');
+}
 
-$groupId    = (int) ($member_id['user_group'] ?? 0);
-$allowAdmin = (int) ($user_group[$groupId]['allow_admin'] ?? 0);
+global $member_id, $dle_login_hash;
 
-if($allowAdmin !== 1) {
-	$dcBootstrapFail(403, 'Нет доступа к админке');
+if((int) ($member_id['user_group'] ?? 0) !== 1) {
+	$dcBootstrapFail(403, 'Нет доступа');
+}
+
+$hash = (string) ($_POST['user_hash'] ?? '');
+
+if($hash === '' || !is_string($dle_login_hash ?? null) || !hash_equals((string) $dle_login_hash, $hash)) {
+	$dcBootstrapFail(403, 'Недопустимый хеш сессии');
 }
 
 require_once DLEPlugins::Check(ROOT_DIR . '/devcraft/src/bootstrap/bootstrap-install.php');
@@ -58,11 +65,12 @@ if(!in_array($operation, ['start', 'status', 'retry', 'next'], true)) {
 try {
 	dc_bootstrap_send_json(dc_bootstrap_build_response($operation));
 } catch(Throwable $e) {
+	error_log('[DevCraft bootstrap] ' . $e->getMessage());
 	http_response_code(500);
 	dc_bootstrap_send_json([
 		'currentStep' => 'install_defaults',
 		'status'      => 'failed',
 		'message'     => 'Ошибка bootstrap',
-		'logExcerpt'  => $e->getMessage(),
+		'logExcerpt'  => '',
 	]);
 }

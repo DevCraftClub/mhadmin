@@ -30,6 +30,25 @@ use DevCraft\Types\Changelog;
  */
 
 return [
+	ChangelogBuilder::create('210.4.3')
+		->date('2026-12-04')
+			->added([
+				__('AJAX: поле `_dc_debug` в том же JSON-ответе и скрипт `debug.js` для консоли браузера.'),
+				__('Настройка «Аватар через Gravatar» (по умолчанию выкл.); локальный normalize.css без CDN.'),
+			])
+			->changed([
+				__('Версия пакета для линейки DLE 21: **210.4.3**.'),
+				__('Реестр AJAX: `[модуль][стадия][метод]` (`admin` / `public` / `mod`); чужой `mod` не подставляет чужой обработчик.'),
+				__('При установке/включении `allow_groups=1`; обновление не затирает список групп; проверка членства на странице раздела.'),
+				__('Страницы ошибок без Google Fonts; CI Actions на commit-SHA; Metro CDN предпочитает versioned URL + sha256 в логе.'),
+			])
+			->fixed([
+				__('Гостевой `dc_debug` ужесточён; опасные AJAX — группа 1 / `RequiresSuperAdmin`.'),
+				__('Проверка SHA `composer.phar`; безопасный кэш схемы ORM; таймауты загрузок и Telegram; CSRF через `hash_equals`.'),
+				__('Без утечки `dle_login_hash` в 403; заголовки `JsonResponse`; `session_regenerate_id(true)`; ключ обновлений через `DevCraftConfig`.'),
+				__('Шаблон `[has]`: битый блок не останавливает остальные; AJAX пишет ошибки в журнал сервера без вывода на экран; лимит ZIP журнала 1000 записей.'),
+			])
+		->build(),
 	ChangelogBuilder::create('200.4.2')
 		->date('2026-10-15')
 			->added([

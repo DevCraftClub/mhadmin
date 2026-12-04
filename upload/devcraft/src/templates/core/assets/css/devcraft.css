@@ -1,6 +1,6 @@
 /**
  * DevCraft-Admin-Basis-Assets (CSS)
- * Version: 200.4.2
+ * Version: 210.4.3
  * Build: 100
  */
 .navview-content {
@@ -315,7 +315,7 @@ html.dark-side .dc-topbar {
   line-height: 1;
   color: hsl(348, 88%, 46%) !important;
   display: inline-block;
-  font-family: "Oswald", sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   transition: color 0s 0.5s;
   font-size: 20em;
   font-weight: 700;

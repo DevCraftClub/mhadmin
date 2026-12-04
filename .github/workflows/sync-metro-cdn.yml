@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           token: ${{ secrets.DEVBOT_GITHUB_TOKEN }}
           # Полная история не нужна: ниже есть git fetch origin $DEFAULT_BRANCH.
@@ -34,9 +34,8 @@ jobs:
           rm -rf "$TMP"
           mkdir -p "$TMP/css" "$TMP/js"
 
-          curl -fsSL -o "$TMP/css/metro.css"  "https://cdn.metroui.org.ua/current/metro.css"
-          curl -fsSL -o "$TMP/css/icons.css"  "https://cdn.metroui.org.ua/current/icons.css"
-          curl -fsSL -o "$TMP/js/metro.js"    "https://cdn.metroui.org.ua/current/metro.js"
+          # A20: сначала current, затем та же версия с versioned URL (если отдаёт 200).
+          curl -fsSL -o "$TMP/js/metro.js" "https://cdn.metroui.org.ua/current/metro.js"
 
           HEADER="$(head -n 40 "$TMP/js/metro.js")"
           if ! echo "$HEADER" | grep -qE 'Metro UI v[0-9]+\.[0-9]+\.[0-9]+'; then
@@ -46,14 +45,30 @@ jobs:
           fi
           METRO_VERSION="$(echo "$HEADER" | sed -nE 's/.*Metro UI v([0-9]+\.[0-9]+\.[0-9]+).*/\1/p' | head -n1)"
           BUILD_LINE="$(echo "$HEADER" | grep -E '^\s*\* Build:' | head -n1 | sed 's/^[[:space:]]*\*[[:space:]]*//')"
+
+          BASE="https://cdn.metroui.org.ua/${METRO_VERSION}"
+          if curl -fsSL -o "$TMP/css/metro.css" "${BASE}/metro.css" \
+            && curl -fsSL -o "$TMP/css/icons.css" "${BASE}/icons.css" \
+            && curl -fsSL -o "$TMP/js/metro.js" "${BASE}/metro.js"; then
+            echo "Using versioned CDN ${BASE}"
+          else
+            echo "Versioned CDN unavailable — fallback to /current/"
+            curl -fsSL -o "$TMP/css/metro.css"  "https://cdn.metroui.org.ua/current/metro.css"
+            curl -fsSL -o "$TMP/css/icons.css"  "https://cdn.metroui.org.ua/current/icons.css"
+            curl -fsSL -o "$TMP/js/metro.js"    "https://cdn.metroui.org.ua/current/metro.js"
+          fi
+
           {
             echo "metro_version=${METRO_VERSION}"
+            echo "metro_sha256_js=$(sha256sum "$TMP/js/metro.js" | awk '{print $1}')"
+            echo "metro_sha256_css=$(sha256sum "$TMP/css/metro.css" | awk '{print $1}')"
             echo "build_line<<EOF"
             echo "${BUILD_LINE}"
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
           echo "Detected Metro UI v${METRO_VERSION}"
           echo "Build: ${BUILD_LINE}"
+          echo "sha256 metro.js=$(sha256sum "$TMP/js/metro.js" | awk '{print $1}')"
 
           REPO_METRO_CSS="upload/devcraft/src/templates/core/assets/css/metro.css"
           REPO_ICONS_CSS="upload/devcraft/src/templates/core/assets/css/icons.css"

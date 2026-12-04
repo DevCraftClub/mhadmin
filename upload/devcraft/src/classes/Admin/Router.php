@@ -387,9 +387,10 @@ final class Router {
 		$home = rtrim($home, '/') . '/';
 		$avatarUrl = '';
 
-		if($foto !== '' && substr_count($foto, '@') === 1) {
-			$avatarUrl = 'https://www.gravatar.com/avatar/' . md5($foto) . '?s=' . $maxFoto;
-		} elseif($foto !== '') {
+		// A15: Gravatar только при явном согласии в настройках (иначе e-mail уходит третьей стороне).
+		if($foto !== '' && substr_count($foto, '@') === 1 && (bool) DevCraftConfig::get('admin_gravatar', false)) {
+			$avatarUrl = 'https://www.gravatar.com/avatar/' . md5(strtolower($foto)) . '?s=' . $maxFoto;
+		} elseif($foto !== '' && substr_count($foto, '@') !== 1) {
 			$candidate = str_starts_with($foto, '//') ? 'http:' . $foto : $foto;
 			$parts     = parse_url($candidate);
 

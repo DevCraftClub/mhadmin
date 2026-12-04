@@ -17,7 +17,7 @@ $userHash = (string) ($dle_login_hash ?? '');
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>DevCraft Bootstrap</title>
-    <link rel="stylesheet" href="https://necolas.github.io/normalize.css/8.0.1/normalize.css">
+    <link rel="stylesheet" href="<?= htmlspecialchars($baseUrl . '/devcraft/src/templates/core/assets/css/normalize.css', ENT_QUOTES, 'UTF-8') ?>">
     <style>
         .dc-bootstrap-log-wrap { position: relative; }
         .dc-bootstrap-log-wrap.is-loading::after {

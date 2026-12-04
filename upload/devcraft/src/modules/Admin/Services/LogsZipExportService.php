@@ -29,7 +29,10 @@ use DevCraft\Modules\Admin\Repositories\LogRecordRepository;
  */
 final class LogsZipExportService {
 
-	private const SEPARATOR = '==============================';
+	private const string SEPARATOR = '==============================';
+
+	/** Верхняя граница числа записей в одном ZIP (A19). */
+	private const int MAX_EXPORT_IDS = 1000;
 
 	/**
 	 * @since 200.4.2
@@ -54,6 +57,17 @@ final class LogsZipExportService {
 	public function export(array $ids): string {
 		if(!class_exists(\ZipArchive::class)) {
 			throw new \RuntimeException(__('На сервере нет расширения PHP zip'));
+		}
+
+		$ids = array_values(array_unique(array_map(static fn (mixed $id): int => (int) $id, $ids)));
+		$ids = array_values(array_filter($ids, static fn (int $id): bool => $id > 0));
+
+		if($ids === []) {
+			throw new \RuntimeException(__('Выбранные записи не найдены'));
+		}
+
+		if(count($ids) > self::MAX_EXPORT_IDS) {
+			throw new \RuntimeException(__('За один раз можно скачать не больше {n} записей', ['{n}' => (string) self::MAX_EXPORT_IDS]));
 		}
 
 		/** @var list<LogRecord> $records */

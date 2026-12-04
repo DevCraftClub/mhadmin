@@ -8,7 +8,10 @@ declare(strict_types=1);
  * Вызывается из bootstrap.php, пока нет autoload.
  */
 
-error_reporting(E_ALL ^ E_WARNING ^ E_DEPRECATED ^ E_NOTICE);
+// A18: полный reporting, без вывода в ответ.
+error_reporting(E_ALL);
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
 
 define('DATALIFEENGINE', true);
 define('ROOT_DIR', dirname(__DIR__));

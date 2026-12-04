@@ -14,7 +14,9 @@ use DevCraft\Core\Logging\LogGenerator;
 use DevCraft\Core\Module\PluginContext;
 
 /**
- * Реестр AJAX-маршрутов controller/method → класс-обработчик.
+ * Реестр AJAX-маршрутов: mod → стадия (admin|public|mod) → method → обработчик.
+ *
+ * Стадии — уровень доступа, не имя модуля. Маршруты разных плагинов не смешиваются.
  *
  * @package    DevCraft
  * @since      200.4.0
@@ -23,42 +25,58 @@ use DevCraft\Core\Module\PluginContext;
 final class AjaxRouteRegistry {
 
 	/**
-	 * Карта маршрутов: controller → method → FQCN обработчика.
+	 * Допустимые стадии доступа (controller в запросе).
 	 *
-	 * @since 200.4.0
+	 * @since 200.4.3
+	 */
+	public const STAGES = ['admin', 'public', 'mod'];
+
+	/**
+	 * Карта: mod → controller → method → FQCN обработчика.
 	 *
-	 * @var array<string, array<string, class-string>>
+	 * @since 200.4.3
+	 *
+	 * @var array<string, array<string, array<string, class-string>>>
 	 */
 	private array $routes = [];
 
 	/**
-	 * Флаги allow_guest для публичных методов: controller → method → bool.
+	 * Флаги allow_guest: mod → controller → method → bool.
 	 *
-	 * @var array<string, array<string, bool>>
+	 * @var array<string, array<string, array<string, bool>>>
 	 */
 	private array $guestFlags = [];
 
 	/**
-	 * Регистрирует обработчик для пары controller/method.
+	 * Регистрирует обработчик для mod + стадия + method.
 	 *
-	 * @since 200.4.0
+	 * @since 200.4.3
 	 *
-	 * @param   string  $controller    Имя контроллера.
+	 * @param   string  $mod           Идентификатор плагина (как в URL `mod=`).
+	 * @param   string  $controller    Стадия доступа: admin|public|mod.
 	 * @param   string  $method        Имя метода.
 	 * @param   string  $handlerClass  FQCN класса-обработчика.
-	 * @param   bool    $allowGuest    Разрешить гостевой вызов (только public).
+	 * @param   bool    $allowGuest    Гостевой вызов (обычно только public).
 	 *
 	 * @example
-	 *     $registry->register('admin', 'saveSettings', SaveSettingsHandler::class);
+	 *     $registry->register('devcraft', 'admin', 'saveSettings', SaveSettingsHandler::class);
 	 */
-	public function register(string $controller, string $method, string $handlerClass, bool $allowGuest = false): void {
-		$this->routes[$controller][$method]     = $handlerClass;
-		$this->guestFlags[$controller][$method] = $allowGuest;
+	public function register(
+		string $mod,
+		string $controller,
+		string $method,
+		string $handlerClass,
+		bool $allowGuest = false,
+	): void {
+		$this->routes[$mod][$controller][$method]     = $handlerClass;
+		$this->guestFlags[$mod][$controller][$method] = $allowGuest;
 
-		LogGenerator::for(AjaxRouteRegistry::class)->debug(__('Регистрирую {method} для {controller}', [
+		LogGenerator::for(AjaxRouteRegistry::class)->debug(__('Регистрирую {method} для {mod}/{controller}', [
 			'{method}'     => $method,
+			'{mod}'        => $mod,
 			'{controller}' => $controller,
 		]), [
+			'mod'        => $mod,
 			'controller' => $controller,
 			'method'     => $method,
 			'handler'    => $handlerClass,
@@ -67,43 +85,46 @@ final class AjaxRouteRegistry {
 	}
 
 	/**
-	 * Возвращает FQCN обработчика для пары controller/method.
+	 * Возвращает FQCN обработчика для mod + стадия + method.
 	 *
-	 * @since 200.4.0
+	 * @since 200.4.3
 	 *
-	 * @param   string  $controller  Имя контроллера.
+	 * @param   string  $mod         Идентификатор плагина.
+	 * @param   string  $controller  Стадия доступа.
 	 * @param   string  $method      Имя метода.
 	 *
-	 * @return class-string|null FQCN обработчика или null, если маршрут не найден.
+	 * @return class-string|null FQCN или null, если маршрут не найден.
 	 *
 	 * @example
-	 *     $class = $registry->resolve('admin', 'saveSettings');
+	 *     $class = $registry->resolve('devcraft', 'admin', 'saveSettings');
 	 */
-	public function resolve(string $controller, string $method): ?string {
-		LogGenerator::for(AjaxRouteRegistry::class)->debug(__('Запрашиваю {method} у {controller}', [
+	public function resolve(string $mod, string $controller, string $method): ?string {
+		LogGenerator::for(AjaxRouteRegistry::class)->debug(__('Запрашиваю {method} у {mod}/{controller}', [
 			'{method}'     => $method,
+			'{mod}'        => $mod,
 			'{controller}' => $controller,
 		]), [
+			'mod'        => $mod,
 			'controller' => $controller,
 			'method'     => $method,
-			'routes'     => $this->routes,
 		]);
 
-		return $this->routes[$controller][$method] ?? NULL;
+		return $this->routes[$mod][$controller][$method] ?? NULL;
 	}
 
 	/**
 	 * Проверяет, разрешён ли гостевой вызов для маршрута.
 	 *
-	 * @param   string  $controller  Имя контроллера.
+	 * @param   string  $mod         Идентификатор плагина.
+	 * @param   string  $controller  Стадия доступа.
 	 * @param   string  $method      Имя метода.
 	 */
-	public function allowsGuest(string $controller, string $method): bool {
-		return $this->guestFlags[$controller][$method] ?? false;
+	public function allowsGuest(string $mod, string $controller, string $method): bool {
+		return $this->guestFlags[$mod][$controller][$method] ?? false;
 	}
 
 	/**
-	 * Загружает маршруты из manifest плагина.
+	 * Загружает маршруты одного плагина из manifest (только его `mod`).
 	 *
 	 * @since 200.4.0
 	 *
@@ -113,14 +134,15 @@ final class AjaxRouteRegistry {
 	 *     $registry->loadFromManifest($pluginContext);
 	 */
 	public function loadFromManifest(PluginContext $context): void {
+		$mod        = $context->mod();
 		$controller = $context->ajaxController();
 
 		foreach($context->ajaxMethods() as $method => $handler) {
-			$this->register($controller, $method, $handler);
+			$this->register($mod, $controller, $method, $handler);
 		}
 
 		foreach($context->ajaxPublicMethods() as $method => $meta) {
-			$this->register('public', $method, $meta['handler'], $meta['allow_guest']);
+			$this->register($mod, 'public', $method, $meta['handler'], (bool) $meta['allow_guest']);
 		}
 	}
 

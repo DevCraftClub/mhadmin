@@ -840,7 +840,18 @@ final class LogGenerator {
 			$tgMessageEncoded,
 		);
 
-		$response = @file_get_contents($url);
+		$ctx = stream_context_create([
+			'http' => [
+				'timeout'         => 5,
+				'follow_location' => 0,
+			],
+			'ssl'  => [
+				'verify_peer'      => true,
+				'verify_peer_name' => true,
+			],
+		]);
+
+		$response = @file_get_contents($url, false, $ctx);
 
 		if($response === false) {
 			$originalTelegramSendFlag = self::$telegram_send;

@@ -325,7 +325,12 @@ final class ToolbarService
 			}
 
 			return substr($html, 0, $position) . $chunk . substr($html, $position);
-		} catch(\Throwable) {
+		} catch(\Throwable $e) {
+			LogGenerator::for(AdminIdentity::name())->log(
+				__('Панель отладки: ошибка вставки HTML — {msg}', ['{msg}' => $e->getMessage()]),
+				'warn',
+			);
+
 			return $html;
 		}
 	}

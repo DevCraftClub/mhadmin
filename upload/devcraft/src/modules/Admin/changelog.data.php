@@ -55,6 +55,8 @@ return [
 				__('В журнале plugin больше не пишется как FQCN/`::class` на горячих путях ядра и Admin.'),
 				__('AccessRole: без атрибута на admin/mod — fail-closed admin; CSRF без сессии только на public+guest; разбор Group ID принимает пробелы multi.'),
 				__('Панель: `debug.js` из PHP-тега; surface public→admin на AJAX; guest-настройка пояснена.'),
+				__('AccessRole: allows(guest) только на public; описание настроек fail-closed; один Reflection на AJAX.'),
+				__('Composer: фильтр php/hhvm точный; sync при пустой таблице только без фильтра; маркер mtime с запасным путём и отсрочкой.'),
 			])
 		->build(),
 	ChangelogBuilder::create('200.4.2')

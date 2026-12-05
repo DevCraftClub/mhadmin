@@ -24,6 +24,9 @@ final class ComposerDbSyncService {
 
 	private const string MTIME_MARKER = 'composer_lock_mtime.txt';
 
+	/** Секунды: не повторять полный sync, если оба маркера не пишутся. */
+	private const int SYNC_FAIL_THROTTLE_SEC = 300;
+
 	public function __construct(
 		private readonly ComposerStateReader   $stateReader = new ComposerStateReader(),
 		private readonly ManifestPackageReader $manifestReader = new ManifestPackageReader(),
@@ -36,10 +39,13 @@ final class ComposerDbSyncService {
 	 */
 	public function syncIfLockChanged(): bool {
 		$lockMtime = $this->stateReader->lockMtime();
-		$marker    = $this->mtimeMarkerPath();
-		$known     = is_file($marker)? (int) trim((string) file_get_contents($marker)) : -1;
+		$known     = $this->readKnownLockMtime();
 
 		if($known === $lockMtime && $known >= 0) {
+			return false;
+		}
+
+		if($this->isSyncThrottled()) {
 			return false;
 		}
 
@@ -93,30 +99,84 @@ final class ComposerDbSyncService {
 		$this->writeMtimeMarker($this->stateReader->lockMtime());
 	}
 
-	private function mtimeMarkerPath(): string {
-		return rtrim(Paths::cache(), '/\\') . '/' . self::MTIME_MARKER;
+	/**
+	 * @return list<string>
+	 */
+	private function mtimeMarkerPaths(): array {
+		$primary = rtrim(Paths::cache(), '/\\') . '/' . self::MTIME_MARKER;
+		$fallback = rtrim(sys_get_temp_dir(), '/\\') . '/dc_' . md5(Paths::cache()) . '_' . self::MTIME_MARKER;
+
+		return [$primary, $fallback];
+	}
+
+	private function syncFailThrottlePath(): string {
+		return rtrim(sys_get_temp_dir(), '/\\') . '/dc_' . md5(Paths::cache()) . '_composer_sync_fail.txt';
+	}
+
+	private function readKnownLockMtime(): int {
+		foreach($this->mtimeMarkerPaths() as $path) {
+			if(!is_file($path)) {
+				continue;
+			}
+
+			$raw = @file_get_contents($path);
+
+			if($raw === false) {
+				continue;
+			}
+
+			return (int) trim($raw);
+		}
+
+		return -1;
+	}
+
+	private function isSyncThrottled(): bool {
+		$path = $this->syncFailThrottlePath();
+
+		if(!is_file($path)) {
+			return false;
+		}
+
+		$until = (int) trim((string) @file_get_contents($path));
+
+		return $until > time();
 	}
 
 	private function writeMtimeMarker(int $mtime): void {
-		$dir = Paths::cache();
+		$writtenAny = false;
 
-		if(!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) {
-			LogGenerator::for('Composer')->log(
-				__('Не удалось создать каталог кэша для маркера composer.lock'),
-				'warn',
-			);
+		foreach($this->mtimeMarkerPaths() as $i => $path) {
+			$dir = dirname($path);
+
+			if($i === 0 && !is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) {
+				LogGenerator::for('Composer')->log(
+					__('Не удалось создать каталог кэша для маркера composer.lock'),
+					'warn',
+				);
+
+				continue;
+			}
+
+			if(@file_put_contents($path, (string) $mtime) !== false) {
+				$writtenAny = true;
+			}
+		}
+
+		if($writtenAny) {
+			@unlink($this->syncFailThrottlePath());
 
 			return;
 		}
 
-		$written = @file_put_contents($this->mtimeMarkerPath(), (string) $mtime);
-
-		if($written === false) {
-			LogGenerator::for('Composer')->log(
-				__('Не удалось записать маркер mtime composer.lock — sync может повторяться на каждый запрос'),
-				'warn',
-			);
-		}
+		$until = time() + self::SYNC_FAIL_THROTTLE_SEC;
+		@file_put_contents($this->syncFailThrottlePath(), (string) $until);
+		LogGenerator::for('Composer')->log(
+			__('Не удалось записать маркер mtime composer.lock — повторный sync отложен на {sec} с', [
+				'{sec}' => (string) self::SYNC_FAIL_THROTTLE_SEC,
+			]),
+			'warn',
+		);
 	}
 
 	/**
@@ -183,7 +243,12 @@ final class ComposerDbSyncService {
 		$deps = [];
 		foreach($require as $name => $version) {
 			$package = (string) $name;
-			if($package === '' || str_starts_with($package, 'php') || str_starts_with($package, 'ext-')) {
+			if(
+				$package === ''
+				|| $package === 'php'
+				|| $package === 'hhvm'
+				|| str_starts_with($package, 'ext-')
+			) {
 				continue;
 			}
 

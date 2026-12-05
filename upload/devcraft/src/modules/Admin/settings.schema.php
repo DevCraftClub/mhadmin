@@ -218,7 +218,7 @@ return FormSchemaBuilder::create(AdminIdentity::code())
 	                        ->multi('access_role_admin', __('Роль admin'))
 		                        ->description(
 			                        __('Группы для внутренних методов DC AP. Иерархия: admin ⊃ mod ⊃ public ⊃ guest. ')
-			                        . __('Без AccessRole у обработчика — guest (в т.ч. без сессии). ')
+			                        . __('Без AccessRole у обработчика: admin/mod → admin; public → guest. ')
 			                        . __('Стадии URL — только маршрут. По умолчанию: группа 1.'),
 		                        )
 		                        ->options($accessRoleGroupOptions)

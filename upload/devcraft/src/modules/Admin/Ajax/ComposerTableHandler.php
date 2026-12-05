@@ -65,7 +65,8 @@ final class ComposerTableHandler implements AjaxHandlerInterface {
 				self::LIST_COLUMNS,
 			);
 
-			if((int) ($listResult['total'] ?? 0) === 0) {
+			// Пустой ответ при активном фильтре — не sync; только если таблица реально пуста.
+			if((int) ($listResult['total'] ?? 0) === 0 && $criteria === [] && $rules === []) {
 				$sync->syncFromRuntimeSnapshot();
 				$listResult = $repository->findFiltered(
 					$criteria,

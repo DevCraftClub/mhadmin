@@ -9,7 +9,8 @@ namespace DevCraft\Core\Http\Attribute;
  *
  * Иерархия (сверху вниз): admin ⊃ mod ⊃ public ⊃ guest.
  * Без атрибута: на стадии `admin`/`mod` — fail-closed как admin;
- * на `public` — guest (cron / вызовы без сессии). Явный `GUEST` на public для cron.
+ * на `public` — guest (cron / вызовы без сессии). Явный `GUEST` только на public;
+ * на admin/mod ошибочный `GUEST` трактуется как admin.
  *
  * @package    DevCraft
  * @since      210.4.3

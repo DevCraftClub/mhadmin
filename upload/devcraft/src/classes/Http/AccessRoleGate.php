@@ -30,12 +30,14 @@ final class AccessRoleGate {
 	 * Без атрибута: public → guest, иначе admin (fail-closed).
 	 * Неизвестная строка в атрибуте → admin (не guest).
 	 *
-	 * @param   class-string  $handlerClass
-	 * @param   string        $controller    Стадия URL: admin|public|mod
+	 * @param   class-string|ReflectionClass  $handler
+	 * @param   string                        $controller  Стадия URL: admin|public|mod
 	 */
-	public static function roleForHandler(string $handlerClass, string $controller = 'admin'): string {
-		$reflection = new ReflectionClass($handlerClass);
-		$attrs      = $reflection->getAttributes(AccessRole::class);
+	public static function roleForHandler(string|ReflectionClass $handler, string $controller = 'admin'): string {
+		$reflection = $handler instanceof ReflectionClass
+			? $handler
+			: new ReflectionClass($handler);
+		$attrs = $reflection->getAttributes(AccessRole::class);
 
 		if($attrs === []) {
 			return $controller === 'public'? AccessRole::GUEST : AccessRole::ADMIN;
@@ -90,16 +92,24 @@ final class AccessRoleGate {
 
 	/**
 	 * Текущий пользователь может вызвать метод с минимальной ролью $required.
-	 * Guest — всегда true (в т.ч. без сессии; карта access_role_guest не гейт).
+	 * Guest на стадии public — всегда true (в т.ч. без сессии; карта access_role_guest не гейт).
+	 * Guest на admin/mod — fail-closed как admin (карта групп).
 	 * Выше — группа должна входить в карту требуемой роли или любой роли сильнее неё.
+	 *
+	 * @param   string  $requiredRole  Минимальная роль
+	 * @param   string  $controller    Стадия URL: admin|public|mod
 	 */
-	public static function allows(string $requiredRole): bool {
+	public static function allows(string $requiredRole, string $controller = 'admin'): bool {
 		$requiredRole = in_array($requiredRole, AccessRole::ALL, true)
 			? $requiredRole
 			: AccessRole::ADMIN;
 
 		if($requiredRole === AccessRole::GUEST) {
-			return true;
+			if($controller === 'public') {
+				return true;
+			}
+
+			$requiredRole = AccessRole::ADMIN;
 		}
 
 		global $member_id;

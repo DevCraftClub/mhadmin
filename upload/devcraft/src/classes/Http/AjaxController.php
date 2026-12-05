@@ -117,7 +117,8 @@ final class AjaxController {
 		// AccessRole = ACL; стадии URL — маршрутизация.
 		// Без атрибута: public→guest, admin/mod→admin. CSRF/вход без сессии — только public+guest.
 		// allow_guest на public остаётся совместимостью на переходный срок.
-		$accessRole       = AccessRoleGate::roleForHandler($handlerClass, $request->controller);
+		$reflection       = new ReflectionClass($handlerClass);
+		$accessRole       = AccessRoleGate::roleForHandler($reflection, $request->controller);
 		$legacyAllowGuest = $isPublic && $registry->allowsGuest($request->mod, $request->controller, $request->method);
 		$allowGuest       = $isPublic && ($accessRole === AccessRole::GUEST || $legacyAllowGuest);
 		$requestHash      = (string) ($_REQUEST['user_hash'] ?? '');
@@ -205,8 +206,6 @@ final class AjaxController {
 			return;
 		}
 
-		$reflection = new ReflectionClass($handlerClass);
-
 		if ($reflection->getAttributes(RequiresSuperAdmin::class) !== [] && !AdminAccess::isSuperAdmin()) {
 			$this->sendTimed(JsonResponse::fail(
 				__('Ошибка'),
@@ -219,7 +218,7 @@ final class AjaxController {
 			return;
 		}
 
-		if (!AccessRoleGate::allows($accessRole)) {
+		if (!AccessRoleGate::allows($accessRole, $request->controller)) {
 			$this->sendTimed(JsonResponse::fail(
 				__('Ошибка'),
 				__('Недостаточно прав'),

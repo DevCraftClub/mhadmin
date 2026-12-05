@@ -811,9 +811,40 @@ final class DataManager {
 	 *     DataManager::updateConfig('app', ['flag' => true]);
 	 */
 	public static function updateConfig(string $codename, array $patch, ?string $configPath = NULL): bool {
-		$disk = self::getConfig($codename, $configPath);
+		$configPath   = $configPath ?? Paths::config();
+		$jsonFilePath = self::normalizePath($configPath . DIRECTORY_SEPARATOR . $codename . '.json');
+		$lockPath     = ($jsonFilePath !== ''? $jsonFilePath : ($configPath . DIRECTORY_SEPARATOR . $codename . '.json'))
+			. '.lock';
+		$lock         = @fopen($lockPath, 'c+');
 
-		return self::saveConfig($codename, array_merge($disk, $patch), $configPath);
+		if($lock === false || !flock($lock, LOCK_EX)) {
+			if(is_resource($lock)) {
+				fclose($lock);
+			}
+
+			@error_log('[DevCraft] DataManager::updateConfig: lock failed for ' . $codename);
+
+			return false;
+		}
+
+		try {
+			if($jsonFilePath !== '' && is_file($jsonFilePath)) {
+				try {
+					$disk = self::loadJsonConfig($jsonFilePath);
+				} catch(JsonException) {
+					@error_log('[DevCraft] DataManager::updateConfig: invalid JSON, refuse patch for ' . $codename);
+
+					return false;
+				}
+			} else {
+				$disk = self::getConfig($codename, $configPath);
+			}
+
+			return self::saveConfig($codename, array_merge($disk, $patch), $configPath);
+		} finally {
+			flock($lock, LOCK_UN);
+			fclose($lock);
+		}
 	}
 
 	/**

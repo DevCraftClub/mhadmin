@@ -1942,6 +1942,1394 @@
 				<source>Модуль Admin инициализирован</source>
 				<target>Модуль Admin инициализирован</target>
 			</trans-unit>
+			<trans-unit id="6cfff539a39a7ced31d046ca282675df">
+				<source>Панель</source>
+				<target>Панель</target>
+			</trans-unit>
+			<trans-unit id="6b961afd635bed9fc64045bd99367d9d">
+				<source>Включено</source>
+				<target>Включено</target>
+			</trans-unit>
+			<trans-unit id="65f433db41656ea6a36513660f4c1ddf">
+				<source>Установка всех пакетов из composer.json…</source>
+				<target>Установка всех пакетов из composer.json…</target>
+			</trans-unit>
+			<trans-unit id="659627d9f8e6e058239d74d1bc8f4516">
+				<source>Пожалуйста, подождите, идёт обработка…</source>
+				<target>Пожалуйста, подождите, идёт обработка…</target>
+			</trans-unit>
+			<trans-unit id="0b4bb442cf6cb1b69fd4a98388244173">
+				<source>Сохраняем изменения, пожалуйста подождите…</source>
+				<target>Сохраняем изменения, пожалуйста подождите…</target>
+			</trans-unit>
+			<trans-unit id="8632c8dc9f5894f26504166dbef2f8ca">
+				<source>Выполняем запрос, пожалуйста подождите…</source>
+				<target>Выполняем запрос, пожалуйста подождите…</target>
+			</trans-unit>
+			<trans-unit id="e9666d81e24a38994c5ffdc594673ce0">
+				<source>Загружаем данные, пожалуйста подождите…</source>
+				<target>Загружаем данные, пожалуйста подождите…</target>
+			</trans-unit>
+			<trans-unit id="3bfa3edd78fe0ed37287fbdabfd1f8c1">
+				<source>Установить все из composer.json</source>
+				<target>Установить все из composer.json</target>
+			</trans-unit>
+			<trans-unit id="3f43041a76b80ed9f9f297b3c3661ec9">
+				<source>Одна команда composer install — все зависимости из файла, не по одному пакету.</source>
+				<target>Одна команда composer install — все зависимости из файла, не по одному пакету.</target>
+			</trans-unit>
+			<trans-unit id="3b2097914379b13085e21ebad9157ae8">
+				<source>Все пакеты из composer.json</source>
+				<target>Все пакеты из composer.json</target>
+			</trans-unit>
+			<trans-unit id="bac5b4b04bde8aee5e5320bfee8bd3d7">
+				<source>Недостаточно прав</source>
+				<target>Недостаточно прав</target>
+			</trans-unit>
+			<trans-unit id="cb94f80662910b312ca50884ca9a3304">
+				<source>Неизвестное направление сортировки: {dir}</source>
+				<target>Неизвестное направление сортировки: {dir}</target>
+			</trans-unit>
+			<trans-unit id="e5fff5eda785d6b3e41d9091a7baac13">
+				<source>mod манифеста не может быть пустым</source>
+				<target>mod манифеста не может быть пустым</target>
+			</trans-unit>
+			<trans-unit id="a813022c24444e31b28ac7ca80fa9032">
+				<source>Некорректный manifest.php в «{dir}» — модуль пропущен</source>
+				<target>Некорректный manifest.php в «{dir}» — модуль пропущен</target>
+			</trans-unit>
+			<trans-unit id="a79785c9aaffb6d577c2729a924a0efe">
+				<source>Манифест без mod в каталоге «{dir}» пропущен</source>
+				<target>Манифест без mod в каталоге «{dir}» пропущен</target>
+			</trans-unit>
+			<trans-unit id="bd9d5fdfe0ff92cb8830921aa343cafa">
+				<source>Дубликат mod «{mod}»: каталог «{prev}» вытеснен «{next}» (побеждает последний)</source>
+				<target>Дубликат mod «{mod}»: каталог «{prev}» вытеснен «{next}» (побеждает последний)</target>
+			</trans-unit>
+			<trans-unit id="359250bef6d309bad58cf066c405970d">
+				<source>Ошибка манифеста «{dir}»: {msg}</source>
+				<target>Ошибка манифеста «{dir}»: {msg}</target>
+			</trans-unit>
+			<trans-unit id="2e699ea2b673d16f58ac9305ded3bfe9">
+				<source>Хеш не совпал: {manifestKey}</source>
+				<target>Хеш не совпал: {manifestKey}</target>
+			</trans-unit>
+			<trans-unit id="8ffe1fdaad15955a2ff7af46529fba13">
+				<source>Не удалось заменить файл: {targetPath}</source>
+				<target>Не удалось заменить файл: {targetPath}</target>
+			</trans-unit>
+			<trans-unit id="bc0207715adc4fba10e03bcad96b4e59">
+				<source>Пакет devcraftclub/dev-tools не установлен: файловый кэш отключён до composer install.</source>
+				<target>Пакет devcraftclub/dev-tools не установлен: файловый кэш отключён до composer install.</target>
+			</trans-unit>
+			<trans-unit id="ab7bdeb7cdfd483ccdd0123c509bccd5">
+				<source>Не удалось загрузить манифесты для PSR-4: {msg}</source>
+				<target>Не удалось загрузить манифесты для PSR-4: {msg}</target>
+			</trans-unit>
+			<trans-unit id="c7f318cce51e51718b46ad3fa6b6667c">
+				<source>PSR-4 модуля «{mod}»: {msg}</source>
+				<target>PSR-4 модуля «{mod}»: {msg}</target>
+			</trans-unit>
+			<trans-unit id="dfa776d62af86a62e39d98b7e95f68e7">
+				<source>PSR-4: каталог модуля «{mod}» недоступен: {path}</source>
+				<target>PSR-4: каталог модуля «{mod}» недоступен: {path}</target>
+			</trans-unit>
+			<trans-unit id="f0dda55bdf7ef293e66010ff78a4595d">
+				<source>Не удалось сохранить настройки</source>
+				<target>Не удалось сохранить настройки</target>
+			</trans-unit>
+			<trans-unit id="6a1fdb2ca3074d928589076e7b4b3147">
+				<source>Метод требует значение</source>
+				<target>Метод требует значение</target>
+			</trans-unit>
+			<trans-unit id="e6c35ebc336cd5a8b7589ca6e848decd">
+				<source>QueryBuilder поддерживает только равенства; несовместимые условия: {list}</source>
+				<target>QueryBuilder поддерживает только равенства; несовместимые условия: {list}</target>
+			</trans-unit>
+			<trans-unit id="532a374ce013064b90615757d6ca0ce5">
+				<source>TableQuery принимает только равенства; условие «{column}» составное</source>
+				<target>TableQuery принимает только равенства; условие «{column}» составное</target>
+			</trans-unit>
+			<trans-unit id="165ee5ca70cd893a01edf6f4bf478a87">
+				<source>Нельзя выполнить операцию: не задан первичный ключ.</source>
+				<target>Нельзя выполнить операцию: не задан первичный ключ.</target>
+			</trans-unit>
+			<trans-unit id="ec8f078b0e47ed20077dfba901420acd">
+				<source>Неизвестная колонка «{column}» для таблицы {table}</source>
+				<target>Неизвестная колонка «{column}» для таблицы {table}</target>
+			</trans-unit>
+			<trans-unit id="3058f2b572e0ec900ab2160688e8657f">
+				<source>Нет права «{action}» на таблицу «{table}»</source>
+				<target>Нет права «{action}» на таблицу «{table}»</target>
+			</trans-unit>
+			<trans-unit id="22a74e1be402b6eba8e760e918ca8769">
+				<source>Неизвестный метод</source>
+				<target>Неизвестный метод</target>
+			</trans-unit>
+			<trans-unit id="33c042517a0e43e7fa42ef0450ab55ca">
+				<source>Правка записи</source>
+				<target>Правка записи</target>
+			</trans-unit>
+			<trans-unit id="7a1120532aa97273a04050fa34e867ec">
+				<source>Источник</source>
+				<target>Источник</target>
+			</trans-unit>
+			<trans-unit id="d3ce1b51ae167809b50da863f1450be8">
+				<source>авто</source>
+				<target>авто</target>
+			</trans-unit>
+			<trans-unit id="937a2dd685f39edbdf869cbaca88cf5f">
+				<source>Назад к списку</source>
+				<target>Назад к списку</target>
+			</trans-unit>
+			<trans-unit id="987b33c664dce148f1d17f6eb9ab3e79">
+				<source>Отмена</source>
+				<target>Отмена</target>
+			</trans-unit>
+			<trans-unit id="660f855f65d26e82b32382ce7594686d">
+				<source>В таблице отображаются пакеты из composer.json и manifest модулей. Обязательные пакеты (hardRequired) помечены в колонке «Обязательный». Если чего-то не хватает — сверху строка «Установить все» (composer install).</source>
+				<target>В таблице отображаются пакеты из composer.json и manifest модулей. Обязательные пакеты (hardRequired) помечены в колонке «Обязательный». Если чего-то не хватает — сверху строка «Установить все» (composer install).</target>
+			</trans-unit>
+			<trans-unit id="5eba283b81890978e67f4aa96dde1724">
+				<source>Добавить</source>
+				<target>Добавить</target>
+			</trans-unit>
+			<trans-unit id="e7e466c4aca17e01d9b8c2efffb081f6">
+				<source>Meta name/content для head. Автозаписи нельзя удалить — только выключить. Порядок — за ручку слева.</source>
+				<target>Meta name/content для head. Автозаписи нельзя удалить — только выключить. Порядок — за ручку слева.</target>
+			</trans-unit>
+			<trans-unit id="4052a506d6d3d093770c628f47321839">
+				<source>При активном фильтре порядок не меняется — сначала снимите правила.</source>
+				<target>При активном фильтре порядок не меняется — сначала снимите правила.</target>
+			</trans-unit>
+			<trans-unit id="b1affa8c217f764378b64f16e7b002f5">
+				<source>Имя (name)</source>
+				<target>Имя (name)</target>
+			</trans-unit>
+			<trans-unit id="4340becc14dc4e969a3fd0c087af7b30">
+				<source>Содержимое</source>
+				<target>Содержимое</target>
+			</trans-unit>
+			<trans-unit id="318150c53b2ec43a3ffef0f443596df1">
+				<source>Активен</source>
+				<target>Активен</target>
+			</trans-unit>
+			<trans-unit id="fb3df31bf52df6c142a279ecdb6dd94c">
+				<source>Действия</source>
+				<target>Действия</target>
+			</trans-unit>
+			<trans-unit id="7df152e793f12927e74d67bb3f8e4286">
+				<source>Перетащить</source>
+				<target>Перетащить</target>
+			</trans-unit>
+			<trans-unit id="47e2436e5560837160a70c64466ea22b">
+				<source>Изменить</source>
+				<target>Изменить</target>
+			</trans-unit>
+			<trans-unit id="a8482fbc461eec86c430e3f0bf788d2e">
+				<source>Пока нет записей</source>
+				<target>Пока нет записей</target>
+			</trans-unit>
+			<trans-unit id="28dc2b45dd41e1f081788c0d3ccbce50">
+				<source>Перетащите строки за ручку слева. Автозаписи нельзя удалить — только выключить.</source>
+				<target>Перетащите строки за ручку слева. Автозаписи нельзя удалить — только выключить.</target>
+			</trans-unit>
+			<trans-unit id="d81fbd569d6b472f7409c1691c0cb9fc">
+				<source>Метка</source>
+				<target>Метка</target>
+			</trans-unit>
+			<trans-unit id="e06a5354f0dfac4ed207e1395c53d258">
+				<source>только выкл.</source>
+				<target>только выкл.</target>
+			</trans-unit>
+			<trans-unit id="330d05257aab70e6ba73974bc0bcdcce">
+				<source>Правка заголовка</source>
+				<target>Правка заголовка</target>
+			</trans-unit>
+			<trans-unit id="d1227a44b07d793ba8fafaf61c853e87">
+				<source>Обновлено</source>
+				<target>Обновлено</target>
+			</trans-unit>
+			<trans-unit id="9225d38a589d5a9009adda33154600c4">
+				<source>Порядок сохранён</source>
+				<target>Порядок сохранён</target>
+			</trans-unit>
+			<trans-unit id="f2c85e04f11bdaea5c5073a9271267e8">
+				<source>Желаемый порядок скорректирован из‑за зависимостей между записями</source>
+				<target>Желаемый порядок скорректирован из‑за зависимостей между записями</target>
+			</trans-unit>
+			<trans-unit id="a35b3c10fe0d20db5c971e119268d01e">
+				<source>Установить все</source>
+				<target>Установить все</target>
+			</trans-unit>
+			<trans-unit id="52238732be1d66d49178fd955bc406e4">
+				<source>Демо-раздел quickstart</source>
+				<target>Демо-раздел quickstart</target>
+			</trans-unit>
+			<trans-unit id="22d3aaccc5bd246d16175900133d0345">
+				<source>Некорректный тип ресурса</source>
+				<target>Некорректный тип ресурса</target>
+			</trans-unit>
+			<trans-unit id="69ef837668689b1d47bfdb0262967923">
+				<source>Автозапись нельзя редактировать как ручную</source>
+				<target>Автозапись нельзя редактировать как ручную</target>
+			</trans-unit>
+			<trans-unit id="61192ac6d34e3216c8293d41fb61d0fd">
+				<source>Укажите локальный путь или внешний URL</source>
+				<target>Укажите локальный путь или внешний URL</target>
+			</trans-unit>
+			<trans-unit id="920e6fa1eff8446e0ddb6bb9634d219b">
+				<source>Путь не должен содержать ..</source>
+				<target>Путь не должен содержать ..</target>
+			</trans-unit>
+			<trans-unit id="475be5f8f973a7f03c76810ed04f32c3">
+				<source>Активная запись с таким путём уже существует</source>
+				<target>Активная запись с таким путём уже существует</target>
+			</trans-unit>
+			<trans-unit id="26ad87a962598852a1544a919c213d3b">
+				<source>Автозапись нельзя удалить — только выключить</source>
+				<target>Автозапись нельзя удалить — только выключить</target>
+			</trans-unit>
+			<trans-unit id="1057e38d9cbda3c4c35fa91f9b19bfe6">
+				<source>Неизвестный режим удаления</source>
+				<target>Неизвестный режим удаления</target>
+			</trans-unit>
+			<trans-unit id="af2e35b75e311f5e7cac5d540822e1b2">
+				<source>Автозаписи при удалении вместе не удаляются — только отвязываются</source>
+				<target>Автозаписи при удалении вместе не удаляются — только отвязываются</target>
+			</trans-unit>
+			<trans-unit id="2bb0a69cb7bc48b29eeb53fb7653a1ca">
+				<source>Моя страница</source>
+				<target>Моя страница</target>
+			</trans-unit>
+			<trans-unit id="f02c02261662788bb90505e4777af605">
+				<source>Новости за дату</source>
+				<target>Новости за дату</target>
+			</trans-unit>
+			<trans-unit id="c95a1e2de00ee86634e177aecca00aed">
+				<source>Категория</source>
+				<target>Категория</target>
+			</trans-unit>
+			<trans-unit id="8590d1284469ca243496bfc039047171">
+				<source>Полная новость</source>
+				<target>Полная новость</target>
+			</trans-unit>
+			<trans-unit id="bfc95980634bf529e8a406db2c842b31">
+				<source>Поиск</source>
+				<target>Поиск</target>
+			</trans-unit>
+			<trans-unit id="603e7f5fb95e1ad573015a5a12c347d8">
+				<source>Поиск по доп. полю</source>
+				<target>Поиск по доп. полю</target>
+			</trans-unit>
+			<trans-unit id="10d660a5c0012887a5ba584eb0a4eead">
+				<source>Профиль пользователя</source>
+				<target>Профиль пользователя</target>
+			</trans-unit>
+			<trans-unit id="0b93f81293f084dbfa4dbe93a8280555">
+				<source>Регистрация</source>
+				<target>Регистрация</target>
+			</trans-unit>
+			<trans-unit id="5e3753ce80a1394ad160591140abb966">
+				<source>Статистика</source>
+				<target>Статистика</target>
+			</trans-unit>
+			<trans-unit id="4fd9ccbe36b8845c7c8d75e4e15586f2">
+				<source>Личные сообщения</source>
+				<target>Личные сообщения</target>
+			</trans-unit>
+			<trans-unit id="0e2e04bd2885cdc169471ea2a113a43f">
+				<source>Обратная связь</source>
+				<target>Обратная связь</target>
+			</trans-unit>
+			<trans-unit id="1e3fc78d38f5730e9cdc3d562fdc02ae">
+				<source>Закладки</source>
+				<target>Закладки</target>
+			</trans-unit>
+			<trans-unit id="50b0a4e6cd20cc3ea0c53102028509e7">
+				<source>Новые сообщения</source>
+				<target>Новые сообщения</target>
+			</trans-unit>
+			<trans-unit id="cfcb0926524089afa2cab76df57daf6c">
+				<source>Добавление новости</source>
+				<target>Добавление новости</target>
+			</trans-unit>
+			<trans-unit id="3d184219eab3c29303e21b120e8d14ff">
+				<source>Последние новости</source>
+				<target>Последние новости</target>
+			</trans-unit>
+			<trans-unit id="011d433689a8330fdbfbbfa9d76d228c">
+				<source>Последние комментарии</source>
+				<target>Последние комментарии</target>
+			</trans-unit>
+			<trans-unit id="f490b86156968b0c43cbf28feefacd33">
+				<source>Восстановление пароля</source>
+				<target>Восстановление пароля</target>
+			</trans-unit>
+			<trans-unit id="2c1f1e22a714429f66f2ad99c2684376">
+				<source>Статическая страница</source>
+				<target>Статическая страница</target>
+			</trans-unit>
+			<trans-unit id="7ae8d67b7acb8c40955e9e2145ec2ffd">
+				<source>Каталог страниц</source>
+				<target>Каталог страниц</target>
+			</trans-unit>
+			<trans-unit id="247b7f2096839122959890210d928770">
+				<source>Облако тегов</source>
+				<target>Облако тегов</target>
+			</trans-unit>
+			<trans-unit id="1bf029833c1cc606f9ab75617ac1133a">
+				<source>Новости по тегу</source>
+				<target>Новости по тегу</target>
+			</trans-unit>
+			<trans-unit id="03641635d3f4dc0ae19b7ba90887f3dd">
+				<source>Все новости</source>
+				<target>Все новости</target>
+			</trans-unit>
+			<trans-unit id="3276ac9e136c0f3e612f1c643c4ebd81">
+				<source>Разрешены только HTTPS URL</source>
+				<target>Разрешены только HTTPS URL</target>
+			</trans-unit>
+			<trans-unit id="328e5369fee9171b47a1fe7ecd348425">
+				<source>Некорректный URL</source>
+				<target>Некорректный URL</target>
+			</trans-unit>
+			<trans-unit id="7bb797e2c84a1fdbcfd76d48b727da0e">
+				<source>Не удалось загрузить файл по URL</source>
+				<target>Не удалось загрузить файл по URL</target>
+			</trans-unit>
+			<trans-unit id="4daec0c0705e7ae56570b0742e4bf35d">
+				<source>Файл превышает лимит 2 МиБ</source>
+				<target>Файл превышает лимит 2 МиБ</target>
+			</trans-unit>
+			<trans-unit id="37c15e21bcbe078475b52a1a15c29b62">
+				<source>Не удалось создать каталог для внешних ресурсов</source>
+				<target>Не удалось создать каталог для внешних ресурсов</target>
+			</trans-unit>
+			<trans-unit id="b074d06d3a042dc937506cdce96f7fae">
+				<source>Недопустимый Content-Type для ресурса</source>
+				<target>Недопустимый Content-Type для ресурса</target>
+			</trans-unit>
+			<trans-unit id="29e9f1ab7523e971e34d63c8e1c2d84a">
+				<source>Обнаружен цикл зависимостей — сохранение отменено</source>
+				<target>Обнаружен цикл зависимостей — сохранение отменено</target>
+			</trans-unit>
+			<trans-unit id="1f98428a82ecc8c11ab114b125903f66">
+				<source>Обнаружен цикл зависимостей</source>
+				<target>Обнаружен цикл зависимостей</target>
+			</trans-unit>
+			<trans-unit id="0e6acd127c05be3a521fee9dfa88545d">
+				<source>Имя и содержимое обязательны</source>
+				<target>Имя и содержимое обязательны</target>
+			</trans-unit>
+			<trans-unit id="19e9b14047f9ca8dd00ac1b20d8d55ce">
+				<source>Публичные стили</source>
+				<target>Публичные стили</target>
+			</trans-unit>
+			<trans-unit id="6cfdb4562bc280d1e5a8326bbe7f87ea">
+				<source>Публичные скрипты</source>
+				<target>Публичные скрипты</target>
+			</trans-unit>
+			<trans-unit id="df9e77744b3d7b77c1d2bed1e10862ff">
+				<source>Публичные заголовки</source>
+				<target>Публичные заголовки</target>
+			</trans-unit>
+			<trans-unit id="fa93931513adfe5e27d91f455bbf6050">
+				<source>На эту запись ссылаются другие:</source>
+				<target>На эту запись ссылаются другие:</target>
+			</trans-unit>
+			<trans-unit id="a8468df8e5b39ccab442d6c64c964c71">
+				<source>Удалить с зависимыми?</source>
+				<target>Удалить с зависимыми?</target>
+			</trans-unit>
+			<trans-unit id="29f0ceb69152671e0e3f4cc006cf282f">
+				<source>Отвязать и удалить</source>
+				<target>Отвязать и удалить</target>
+			</trans-unit>
+			<trans-unit id="65f3fe8c7a8f93d45a794cbd8f27aca1">
+				<source>Не удалось удалить</source>
+				<target>Не удалось удалить</target>
+			</trans-unit>
+			<trans-unit id="eb3cfc88279fb85fc6c12befd6ef8b5d">
+				<source>Каскадное удаление</source>
+				<target>Каскадное удаление</target>
+			</trans-unit>
+			<trans-unit id="4d86bed39cdb74ca3fb53fea10b7177f">
+				<source>Не удалось сохранить</source>
+				<target>Не удалось сохранить</target>
+			</trans-unit>
+			<trans-unit id="f539958e2fc7154fdd609bff56842759">
+				<source>Не удалось обновить</source>
+				<target>Не удалось обновить</target>
+			</trans-unit>
+			<trans-unit id="0cc1b3da9e7e67fd1f78ea9bdfb31236">
+				<source>Шаблон формы не найден</source>
+				<target>Шаблон формы не найден</target>
+			</trans-unit>
+			<trans-unit id="3091df2f4e7321b1d161b1c3d0f3f828">
+				<source>Добавить запись</source>
+				<target>Добавить запись</target>
+			</trans-unit>
+			<trans-unit id="42861708d33774cdb291f68425b67d9d">
+				<source>Копировать заголовок</source>
+				<target>Копировать заголовок</target>
+			</trans-unit>
+			<trans-unit id="2ee10b7ded17455d91070aef7b6ffefe">
+				<source>Добавить заголовок</source>
+				<target>Добавить заголовок</target>
+			</trans-unit>
+			<trans-unit id="78f6ab1edae1026ab3181ee393ea8bbe">
+				<source>Публичные ресурсы</source>
+				<target>Публичные ресурсы</target>
+			</trans-unit>
+			<trans-unit id="6045ca5042b3123f24b7fa5802004e37">
+				<source>Компрессия публичных стилей и скриптов</source>
+				<target>Компрессия публичных стилей и скриптов</target>
+			</trans-unit>
+			<trans-unit id="bbe043f8bfed35c68bada51813b3f2b3">
+				<source>При включении CSS и JS оболочки объединяются и минифицируются в кэш-файлы.</source>
+				<target>При включении CSS и JS оболочки объединяются и минифицируются в кэш-файлы.</target>
+			</trans-unit>
+			<trans-unit id="2b754ce5b464d9451478fe88d06abbbb">
+				<source>При выключении каждый файл подключается отдельным тегом.</source>
+				<target>При выключении каждый файл подключается отдельным тегом.</target>
+			</trans-unit>
+			<trans-unit id="201ba2cb6ccc741150c37a1e2f07a34c">
+				<source>Путь экспорта плагинов</source>
+				<target>Путь экспорта плагинов</target>
+			</trans-unit>
+			<trans-unit id="88d2c7bd3f61fb01081ec889b21670a8">
+				<source>Каталог для install.xml / ZIP при вызове SDK &lt;code&gt;PluginPresenter::export()&lt;/code&gt; без явного &lt;code&gt;$path&lt;/code&gt;.&lt;br&gt;По умолчанию: &lt;code&gt;{path}&lt;/code&gt;</source>
+				<target>Каталог для install.xml / ZIP при вызове SDK &lt;code&gt;PluginPresenter::export()&lt;/code&gt; без явного &lt;code&gt;$path&lt;/code&gt;.&lt;br&gt;По умолчанию: &lt;code&gt;{path}&lt;/code&gt;</target>
+			</trans-unit>
+			<trans-unit id="ae7ee588f6b02f194525b446b3cab607">
+				<source>JS оболочки сайта: авто из манифестов модулей и ручные записи. Порядок — перетаскиванием.</source>
+				<target>JS оболочки сайта: авто из манифестов модулей и ручные записи. Порядок — перетаскиванием.</target>
+			</trans-unit>
+			<trans-unit id="3d5b5fb588344d509483ca08d2beef5f">
+				<source>CSS оболочки сайта: авто из манифестов модулей и ручные записи. Порядок — перетаскиванием.</source>
+				<target>CSS оболочки сайта: авто из манифестов модулей и ручные записи. Порядок — перетаскиванием.</target>
+			</trans-unit>
+			<trans-unit id="8629c7d44b19060e398528861fe6f893">
+				<source>Meta name/content для head. Автозаписи только выключаются. Порядок — перетаскиванием.</source>
+				<target>Meta name/content для head. Автозаписи только выключаются. Порядок — перетаскиванием.</target>
+			</trans-unit>
+			<trans-unit id="00a48ae6687e9bdc0c20104754ea5d0b">
+				<source>Новая запись</source>
+				<target>Новая запись</target>
+			</trans-unit>
+			<trans-unit id="4effac7ca2406d6ee3e84d360f162432">
+				<source>Короткое имя для списка в админке.</source>
+				<target>Короткое имя для списка в админке.</target>
+			</trans-unit>
+			<trans-unit id="93d0531fdbd84c1dd34bd9998ff6d5d8">
+				<source>Локальный путь</source>
+				<target>Локальный путь</target>
+			</trans-unit>
+			<trans-unit id="1ae0159f469befe71c8731e8bb13f8e5">
+				<source>Путь от корня сайта, например &lt;code&gt;devcraft/src/...&lt;/code&gt;.</source>
+				<target>Путь от корня сайта, например &lt;code&gt;devcraft/src/...&lt;/code&gt;.</target>
+			</trans-unit>
+			<trans-unit id="02de5c3d4ce32221da4eba48c12aaac3">
+				<source>Или HTTPS URL</source>
+				<target>Или HTTPS URL</target>
+			</trans-unit>
+			<trans-unit id="1fd6098fd0cd87884d43fbec3aaae7c2">
+				<source>Внешний файл будет скачан в кэш (HTTPS, CSS/JS).</source>
+				<target>Внешний файл будет скачан в кэш (HTTPS, CSS/JS).</target>
+			</trans-unit>
+			<trans-unit id="2e9d7991efe99efaf9cf325b6f10d8a0">
+				<source>Заголовок</source>
+				<target>Заголовок</target>
+			</trans-unit>
+			<trans-unit id="c612c5fb9f35bfd83e25e7d7cb3258f6">
+				<source>Зависимости и показ</source>
+				<target>Зависимости и показ</target>
+			</trans-unit>
+			<trans-unit id="c2484f4cd91d1d20d8291e1dc719e161">
+				<source>Зависит от</source>
+				<target>Зависит от</target>
+			</trans-unit>
+			<trans-unit id="a32835d02e1f3f67c9d94e49e6a4c15a">
+				<source>Разделы показа</source>
+				<target>Разделы показа</target>
+			</trans-unit>
+			<trans-unit id="20e97618390aa1fd8107effdd67dab7e">
+				<source>Пустой список — на всех разделах сайта.</source>
+				<target>Пустой список — на всех разделах сайта.</target>
+			</trans-unit>
+			<trans-unit id="c805385747bd4f7d39242e4c53ce4ec3">
+				<source>Запись</source>
+				<target>Запись</target>
+			</trans-unit>
+			<trans-unit id="fd1d4ff723bbdd6aaceeb75be4246ebf">
+				<source>Путь от корня сайта.</source>
+				<target>Путь от корня сайта.</target>
+			</trans-unit>
+			<trans-unit id="6d37eef7f1d242f232ce7ee4dc7c4fcc">
+				<source>Записи той же категории, которые должны идти раньше.</source>
+				<target>Записи той же категории, которые должны идти раньше.</target>
+			</trans-unit>
+			<trans-unit id="d2cd736225ef0448e52a938d9b5e2a35">
+				<source>Новый заголовок</source>
+				<target>Новый заголовок</target>
+			</trans-unit>
+			<trans-unit id="f7aaa4bc012ef74c4d05e0f5e8f8105a">
+				<source>Атрибут &lt;code&gt;name&lt;/code&gt; тега meta.</source>
+				<target>Атрибут &lt;code&gt;name&lt;/code&gt; тега meta.</target>
+			</trans-unit>
+			<trans-unit id="8001df6864daeef3bedb70298aec8644">
+				<source>Атрибут &lt;code&gt;content&lt;/code&gt; тега meta.</source>
+				<target>Атрибут &lt;code&gt;content&lt;/code&gt; тега meta.</target>
+			</trans-unit>
+			<trans-unit id="15576e3cd83398ac3a4a2672e683e358">
+				<source>Пустой список — на всех разделах сайта (кроме исключений ниже).</source>
+				<target>Пустой список — на всех разделах сайта (кроме исключений ниже).</target>
+			</trans-unit>
+			<trans-unit id="0f8a28e5e50204a4c01128afb90878e0">
+				<source>Разделы-исключения</source>
+				<target>Разделы-исключения</target>
+			</trans-unit>
+			<trans-unit id="da442f0c167659a3d4d7d1ea56d6d1f8">
+				<source>На этих разделах запись не показывается, даже если они есть в «Разделы показа» или список показа пуст.</source>
+				<target>На этих разделах запись не показывается, даже если они есть в «Разделы показа» или список показа пуст.</target>
+			</trans-unit>
+			<trans-unit id="29d6fd98ff6a7ffbed34e26d5008ecd9">
+				<source>Порядок</source>
+				<target>Порядок</target>
+			</trans-unit>
+			<trans-unit id="d38d6d925c80a2267031f3f03d0a9070">
+				<source>Имя</source>
+				<target>Имя</target>
+			</trans-unit>
+			<trans-unit id="f433044b11578100f6d0f7163f8a1d57">
+				<source>Встроенный SDK для ядра DLE переехал в Admin: `devcraft/src/sdk/dle/` (`DcApi`, `DevCraft\Dle\Schema\*`, `DevCraft\Dle\Fluent\*`, `DevCraft\Dle\Xfield\*`). Сателлитам больше не нужен установленный пакет DLE API — фасады доступны сразу после `devcraft/init.php`.</source>
+				<target>Встроенный SDK для ядра DLE переехал в Admin: `devcraft/src/sdk/dle/` (`DcApi`, `DevCraft\Dle\Schema\*`, `DevCraft\Dle\Fluent\*`, `DevCraft\Dle\Xfield\*`). Сателлитам больше не нужен установленный пакет DLE API — фасады доступны сразу после `devcraft/init.php`.</target>
+			</trans-unit>
+			<trans-unit id="7cab5d823fcb3ce459087c6da33c2b86">
+				<source>Мост равенств между `TableQuery` и `QueryBuilder`: `toQueryBuilder()` / `fromQueryBuilder()` переносят колонки, равенства, сортировку и limit/offset; LIKE, отрицание, RelationMap и доп. поля не переносятся.</source>
+				<target>Мост равенств между `TableQuery` и `QueryBuilder`: `toQueryBuilder()` / `fromQueryBuilder()` переносят колонки, равенства, сортировку и limit/offset; LIKE, отрицание, RelationMap и доп. поля не переносятся.</target>
+			</trans-unit>
+			<trans-unit id="7990859d2716bb050ae37f191002fea9">
+				<source>`PluginPresenter::export(?path, bool $archivate = false)`: снимок install.xml из `plugins` / `plugins_files`; при `$archivate` — ZIP DLE-совместимый (XML + `filelist`). Каталог по умолчанию: настройка Admin `plugin_exports_path` / `Paths::pluginExports()` (`devcraft/cache/plugin_exports`).</source>
+				<target>`PluginPresenter::export(?path, bool $archivate = false)`: снимок install.xml из `plugins` / `plugins_files`; при `$archivate` — ZIP DLE-совместимый (XML + `filelist`). Каталог по умолчанию: настройка Admin `plugin_exports_path` / `Paths::pluginExports()` (`devcraft/cache/plugin_exports`).</target>
+			</trans-unit>
+			<trans-unit id="1062c246f287c0d7484852b7c9dee306">
+				<source>SDK Schema: `MailCampaignsSchema` / `MailCampaignUsersSchema` по DDL DLE 21 (`mail_campaigns`, `mail_campaign_users`); константы `SchemaTableNames`, связи в `RelationMap`, refs в `TableRowUnion`.</source>
+				<target>SDK Schema: `MailCampaignsSchema` / `MailCampaignUsersSchema` по DDL DLE 21 (`mail_campaigns`, `mail_campaign_users`); константы `SchemaTableNames`, связи в `RelationMap`, refs в `TableRowUnion`.</target>
+			</trans-unit>
+			<trans-unit id="2cf0421f03bafcd8641ab6e26e92c9ed">
+				<source>Канон сателлитов: публичный слой `Controller/`; патчи DLE через систему плагинов — маркеры `// DevCraft {Name}: start` / `end`.</source>
+				<target>Канон сателлитов: публичный слой `Controller/`; патчи DLE через систему плагинов — маркеры `// DevCraft {Name}: start` / `end`.</target>
+			</trans-unit>
+			<trans-unit id="801050fdacee83512a3e650efbd1a8d0">
+				<source>Публичный `dle_template`: у `[if]` — опциональный `[else]`; новый блок `[has value="…" condition="!=" comparison=""]` с `[else]` — только при `compile(..., true)`, патч `engine/classes/templates.class.php` (маркеры `// DevCraft Admin`) через `install.xml`.</source>
+				<target>Публичный `dle_template`: у `[if]` — опциональный `[else]`; новый блок `[has value="…" condition="!=" comparison=""]` с `[else]` — только при `compile(..., true)`, патч `engine/classes/templates.class.php` (маркеры `// DevCraft Admin`) через `install.xml`.</target>
+			</trans-unit>
+			<trans-unit id="ee441ae7f1f1fc5bdfd1de73a46e325b">
+				<source>Публичные ресурсы оболочки: зависимости между записями, список разделов показа и список исключений, отдельные страницы правки, справочник режимов страницы DLE (`$do`). Зависимости подтягиваются в оболочку даже если раздел не совпал; при удалении — отвязать ссылки или удалить зависимые ручные записи; при перетаскивании с нарушением порядка — предупреждение и исправленный порядок. В `siteAssets` те же поля задаются в `js()` / `css()` (`dependsOn`, `available`, `notAvailable`, `active`) и пишутся только если записи ещё нет в БД.</source>
+				<target>Публичные ресурсы оболочки: зависимости между записями, список разделов показа и список исключений, отдельные страницы правки, справочник режимов страницы DLE (`$do`). Зависимости подтягиваются в оболочку даже если раздел не совпал; при удалении — отвязать ссылки или удалить зависимые ручные записи; при перетаскивании с нарушением порядка — предупреждение и исправленный порядок. В `siteAssets` те же поля задаются в `js()` / `css()` (`dependsOn`, `available`, `notAvailable`, `active`) и пишутся только если записи ещё нет в БД.</target>
+			</trans-unit>
+			<trans-unit id="f8545c80d9a1b814886ee36a15a60fae">
+				<source>Namespace SDK переименован из `DleApi\{Schema,Fluent,Xfield,Sdk}` в `DevCraft\Dle\...`. Глобальный фасад `DcApi` и сигнатуры методов не изменились.</source>
+				<target>Namespace SDK переименован из `DleApi\{Schema,Fluent,Xfield,Sdk}` в `DevCraft\Dle\...`. Глобальный фасад `DcApi` и сигнатуры методов не изменились.</target>
+			</trans-unit>
+			<trans-unit id="7f810467b7a10c2e07a775fc345671c5">
+				<source>Поставка расширений условий шаблонов — в `install.xml` Admin (`plugins_files`), без отдельного DLE-плагина.</source>
+				<target>Поставка расширений условий шаблонов — в `install.xml` Admin (`plugins_files`), без отдельного DLE-плагина.</target>
+			</trans-unit>
+			<trans-unit id="5616f9b7af16e68f024abc00a352e6f9">
+				<source>Собранные публичные CSS/JS хранятся отдельно для каждого раздела сайта; в оболочке зависимости идут раньше зависимых записей.</source>
+				<target>Собранные публичные CSS/JS хранятся отдельно для каждого раздела сайта; в оболочке зависимости идут раньше зависимых записей.</target>
+			</trans-unit>
+			<trans-unit id="e085fdfdb562200c0993edf7ffb31265">
+				<source>Старые имена `DleApi\{Schema,Fluent,Xfield,Sdk}\*` работают через автоматические алиасы классов; алиасы будут удалены в следующем мажоре — переводите код на `DevCraft\Dle\*`.</source>
+				<target>Старые имена `DleApi\{Schema,Fluent,Xfield,Sdk}\*` работают через автоматические алиасы классов; алиасы будут удалены в следующем мажоре — переводите код на `DevCraft\Dle\*`.</target>
+			</trans-unit>
+			<trans-unit id="e47d9ee875daa23790f258257fd9e5b6">
+				<source>Синхронизация таблиц Cycle: индекс `kind` + `local_path` у `dc_public_assets` на utf8mb4 превышал лимит ключа MySQL (3072 байта). Индекс по длинному пути убран.</source>
+				<target>Синхронизация таблиц Cycle: индекс `kind` + `local_path` у `dc_public_assets` на utf8mb4 превышал лимит ключа MySQL (3072 байта). Индекс по длинному пути убран.</target>
+			</trans-unit>
+			<trans-unit id="9c29d3d731ba0207019e54d61e80b6a4">
+				<source>Cycle ORM: при пересборке схемы (нет или устарел `cycle_orm_schema.ser`) всегда включается GenerateMigrations — таблицы сателлитов (в т.ч. `api_*`) создаются после установки ядра Admin, а не только при первом bootstrap.</source>
+				<target>Cycle ORM: при пересборке схемы (нет или устарел `cycle_orm_schema.ser`) всегда включается GenerateMigrations — таблицы сателлитов (в т.ч. `api_*`) создаются после установки ядра Admin, а не только при первом bootstrap.</target>
+			</trans-unit>
+			<trans-unit id="ba31118856f6a458a64538e42bc7343c">
+				<source>SDK: `create()` любой Schema падал с «Table `PREFIX_PREFIX_*` doesn't exist» — INSERT шёл через builder Cycle, у которого префикс уже настроен. Теперь префикс не удваивается.</source>
+				<target>SDK: `create()` любой Schema падал с «Table `PREFIX_PREFIX_*` doesn't exist» — INSERT шёл через builder Cycle, у которого префикс уже настроен. Теперь префикс не удваивается.</target>
+			</trans-unit>
+			<trans-unit id="e35ea7941086f3e3de8f5789d00be607">
+				<source>SDK: пользовательские таблицы DLE (`admin_logs`, `banned`, `twofactor`, `conversations*`, `social_login`, `ignore_list`, `downloads_log`, `lostdb`, `mail_log`) читались и писались с PREFIX вместо USERPREFIX. На сайтах с разными префиксами это указывало на несуществующие таблицы.</source>
+				<target>SDK: пользовательские таблицы DLE (`admin_logs`, `banned`, `twofactor`, `conversations*`, `social_login`, `ignore_list`, `downloads_log`, `lostdb`, `mail_log`) читались и писались с PREFIX вместо USERPREFIX. На сайтах с разными префиксами это указывало на несуществующие таблицы.</target>
+			</trans-unit>
+			<trans-unit id="eb954f787dff4670cda73bec0f7c276a">
+				<source>SDK Schema типы по install/dump DLE 21: `category.schema_org` и `storage.name` / `vote.date` — string; `rss.category` — int.</source>
+				<target>SDK Schema типы по install/dump DLE 21: `category.schema_org` и `storage.name` / `vote.date` — string; `rss.category` — int.</target>
+			</trans-unit>
+			<trans-unit id="5926584bca2702026eea1ba1ea087d0e">
+				<source>Генератор модулей: latin/`toTranslit` сохраняет `_` и `-`; Identity `MODULE=%dir%`, `CODE=%latin%`; каталог модуля — PascalCase от имени; `engine/inc` — slug без префикса `dle_`.</source>
+				<target>Генератор модулей: latin/`toTranslit` сохраняет `_` и `-`; Identity `MODULE=%dir%`, `CODE=%latin%`; каталог модуля — PascalCase от имени; `engine/inc` — slug без префикса `dle_`.</target>
+			</trans-unit>
+			<trans-unit id="08d44a07e43e3e917cfaa517f4f5486e">
+				<source>Собранные публичные CSS/JS: в `cache/public_assets/` пишется `.htaccess` с доступом — иначе родительский `devcraft/.htaccess` отдаёт 403 на `bundle.css` / `bundle.js`.</source>
+				<target>Собранные публичные CSS/JS: в `cache/public_assets/` пишется `.htaccess` с доступом — иначе родительский `devcraft/.htaccess` отдаёт 403 на `bundle.css` / `bundle.js`.</target>
+			</trans-unit>
+			<trans-unit id="3c3dcc5cfeb2f82a03102d24ef304920">
+				<source>Подстановка файлов из `siteAssets` описания модуля: если файлов в описании больше нет (или список пуст), старые автозаписи модуля выключаются — на сайт не попадает лишний админский JS.</source>
+				<target>Подстановка файлов из `siteAssets` описания модуля: если файлов в описании больше нет (или список пуст), старые автозаписи модуля выключаются — на сайт не попадает лишний админский JS.</target>
+			</trans-unit>
+			<trans-unit id="67929fc4679b95e508aaac300e150aa8">
+				<source>Подстановка из `siteAssets` больше не включает снова автозаписи, которые выключили вручную в админке.</source>
+				<target>Подстановка из `siteAssets` больше не включает снова автозаписи, которые выключили вручную в админке.</target>
+			</trans-unit>
+			<trans-unit id="faa023fcc3efbfa4a3a9345e14ceec7e">
+				<source>`DevCraft.copyText` в ядре (`devcraft.js`): копирование в буфер на всех страницах админки, в т.ч. по HTTP (запасной `execCommand`).</source>
+				<target>`DevCraft.copyText` в ядре (`devcraft.js`): копирование в буфер на всех страницах админки, в т.ч. по HTTP (запасной `execCommand`).</target>
+			</trans-unit>
+			<trans-unit id="f49bbf8058ff4c602ce598bf15b846bb">
+				<source>Публичные стили/скрипты/заголовки: переключатель «Активен» брал id с обёртки Metro Switch (класс уехал с checkbox, data-id остался на input) — «Запись не найдена» и два запроса/уведомления. Id берётся из строки таблицы; повторный сигнал change сливается в один запрос.</source>
+				<target>Публичные стили/скрипты/заголовки: переключатель «Активен» брал id с обёртки Metro Switch (класс уехал с checkbox, data-id остался на input) — «Запись не найдена» и два запроса/уведомления. Id берётся из строки таблицы; повторный сигнал change сливается в один запрос.</target>
+			</trans-unit>
+			<trans-unit id="eb1c77a02953f41582e5207e74200021">
+				<source>Публичные списки: таблица Metro пересобирала строки (терялся `data-id`, ломалось перетаскивание) и искала колонки не по тем именам (поиск ничего не находил). Теперь штатная полоса фильтра и обычная таблица; перетаскивание по живым строкам, при фильтре порядок не пишется.</source>
+				<target>Публичные списки: таблица Metro пересобирала строки (терялся `data-id`, ломалось перетаскивание) и искала колонки не по тем именам (поиск ничего не находил). Теперь штатная полоса фильтра и обычная таблица; перетаскивание по живым строкам, при фильтре порядок не пишется.</target>
+			</trans-unit>
+			<trans-unit id="8e54f0002f8e28b62ec3d0ab2f3f47b0">
+				<source>История изменений: те же записи о выпуске, новый формат с группами «Добавлено», «Изменено» и т.д.</source>
+				<target>История изменений: те же записи о выпуске, новый формат с группами «Добавлено», «Изменено» и т.д.</target>
+			</trans-unit>
+			<trans-unit id="593c9576a2a5b74de0d875b0af564132">
+				<source>Журнал изменений</source>
+				<target>Журнал изменений</target>
+			</trans-unit>
+			<trans-unit id="4503b4c198cf558a4c2b28a1403ae225">
+				<source>%name%</source>
+				<target>%name%</target>
+			</trans-unit>
+			<trans-unit id="044fdf23a7a13702271ce5db73ccc416">
+				<source>%description%</source>
+				<target>%description%</target>
+			</trans-unit>
+			<trans-unit id="5310a8f9462d83a0f30c1e01aacd5e16">
+				<source>Записей журнала изменений пока нет.</source>
+				<target>Записей журнала изменений пока нет.</target>
+			</trans-unit>
+			<trans-unit id="c517d44a48f82c19fdad59f25772acde">
+				<source>Версия %version%</source>
+				<target>Версия %version%</target>
+			</trans-unit>
+			<trans-unit id="f57a57801816cda516533de4183a990a">
+				<source>Список</source>
+				<target>Список</target>
+			</trans-unit>
+			<trans-unit id="00a30759360a281000f15733ed29c1be">
+				<source>Обновляю данные…</source>
+				<target>Обновляю данные…</target>
+			</trans-unit>
+			<trans-unit id="960edf5e15b0328b4b7e3eba1f83b78f">
+				<source>Показано с</source>
+				<target>Показано с</target>
+			</trans-unit>
+			<trans-unit id="22d57c9399ca22ffbe414f057e8ff6dc">
+				<source>по</source>
+				<target>по</target>
+			</trans-unit>
+			<trans-unit id="b98ccbc2df79e6bfad769d3c9d65ca2e">
+				<source>из</source>
+				<target>из</target>
+			</trans-unit>
+			<trans-unit id="d263359d9ac3437a2ac4a7111c684a16">
+				<source>Модель базы не найдена. Проверьте миграции: возможно, таблица ещё не создана.</source>
+				<target>Модель базы не найдена. Проверьте миграции: возможно, таблица ещё не создана.</target>
+			</trans-unit>
+			<trans-unit id="7b0783145a5cf73b3c24a047922e8c38">
+				<source>Проверить миграции</source>
+				<target>Проверить миграции</target>
+			</trans-unit>
+			<trans-unit id="cdcd36e439f0bb28a44185ae9e2b195b">
+				<source>Сохраняем тему…</source>
+				<target>Сохраняем тему…</target>
+			</trans-unit>
+			<trans-unit id="2b6e4d3c2722e47c00d8ad4f5226b5f9">
+				<source>Не удалось сохранить тему</source>
+				<target>Не удалось сохранить тему</target>
+			</trans-unit>
+			<trans-unit id="77e47bf09fa3983f7a4f30a194e4d4fd">
+				<source>Сохраняем язык…</source>
+				<target>Сохраняем язык…</target>
+			</trans-unit>
+			<trans-unit id="11a8d96bb8870505f119f0bc0570191f">
+				<source>Не удалось сохранить язык</source>
+				<target>Не удалось сохранить язык</target>
+			</trans-unit>
+			<trans-unit id="af5a0ff6d97b08104db433877b912d34">
+				<source>Обновляем таблицы…</source>
+				<target>Обновляем таблицы…</target>
+			</trans-unit>
+			<trans-unit id="290a82ed241b62d581a2108ee32f19c6">
+				<source>Таблицы базы в актуальном состоянии</source>
+				<target>Таблицы базы в актуальном состоянии</target>
+			</trans-unit>
+			<trans-unit id="e0d86e6e4f47421ebb2249e27f84e5b2">
+				<source>Не удалось обновить таблицы</source>
+				<target>Не удалось обновить таблицы</target>
+			</trans-unit>
+			<trans-unit id="44ff677b61fa0e5c78bc8b3fafffe371">
+				<source>Очистить кеш</source>
+				<target>Очистить кеш</target>
+			</trans-unit>
+			<trans-unit id="a46c372347e02010f5ef45fe441e4349">
+				<source>Профиль</source>
+				<target>Профиль</target>
+			</trans-unit>
+			<trans-unit id="8ef2d61ae629c63b155ae66c3d2fc9fa">
+				<source>Выход</source>
+				<target>Выход</target>
+			</trans-unit>
+			<trans-unit id="19bc30a69a42ebee22b9219fe4476926">
+				<source>Разработчик</source>
+				<target>Разработчик</target>
+			</trans-unit>
+			<trans-unit id="8315a04bc1bf7a0f6d37ea1555d2f6fb">
+				<source>Финансовая поддержка</source>
+				<target>Финансовая поддержка</target>
+			</trans-unit>
+			<trans-unit id="593a439970f1dd03cfbf956b1bb9f250">
+				<source>перейти</source>
+				<target>перейти</target>
+			</trans-unit>
+			<trans-unit id="9ee2770f56339d2fdc2357f2a2abacd9">
+				<source>Контактная информация</source>
+				<target>Контактная информация</target>
+			</trans-unit>
+			<trans-unit id="bdeb8fb02326bd4bc9f1736e31218913">
+				<source>Пользовательское соглашение</source>
+				<target>Пользовательское соглашение</target>
+			</trans-unit>
+			<trans-unit id="492236833ede4a25b49badc1fe3498c9">
+				<source>База данных</source>
+				<target>База данных</target>
+			</trans-unit>
+			<trans-unit id="a7297905adb45fb76f3626e9a9460839">
+				<source>Создаёт недостающие таблицы ядра и модулей. Уже записанные строки не удаляет.</source>
+				<target>Создаёт недостающие таблицы ядра и модулей. Уже записанные строки не удаляет.</target>
+			</trans-unit>
+			<trans-unit id="7ec062e045c2be9b08ca7e74fe2b7d6a">
+				<source>Создать / обновить таблицы</source>
+				<target>Создать / обновить таблицы</target>
+			</trans-unit>
+			<trans-unit id="b6259c67a297711ece95f5e8a944d826">
+				<source>Регистрирую {method} для {controller}</source>
+				<target>Регистрирую {method} для {controller}</target>
+			</trans-unit>
+			<trans-unit id="44888d830b75c53a6f8129c526b600a5">
+				<source>Запрашиваю {method} у {controller}</source>
+				<target>Запрашиваю {method} у {controller}</target>
+			</trans-unit>
+			<trans-unit id="d9d57b0674dc68c76ab2cac60637a1f1">
+				<source>Ожидалась операция миграции</source>
+				<target>Ожидалась операция миграции</target>
+			</trans-unit>
+			<trans-unit id="3f5483301562736ae41b06e77e81a40e">
+				<source>Модели отличаются от базы, записаны миграции: {tables}</source>
+				<target>Модели отличаются от базы, записаны миграции: {tables}</target>
+			</trans-unit>
+			<trans-unit id="0ea1a89641c70ae09980ed4e158a2031">
+				<source>Не созданы таблицы: {list}</source>
+				<target>Не созданы таблицы: {list}</target>
+			</trans-unit>
+			<trans-unit id="93c7f382454c14246eb1fa15aa213ff7">
+				<source>Таблицы на месте: {count}</source>
+				<target>Таблицы на месте: {count}</target>
+			</trans-unit>
+			<trans-unit id="1d2d1a462ac6b42152b2121b119b525f">
+				<source>Сначала накатите ожидающие миграции</source>
+				<target>Сначала накатите ожидающие миграции</target>
+			</trans-unit>
+			<trans-unit id="378dc482a80495fe292af40eb269ec79">
+				<source>Статус миграции: {state}</source>
+				<target>Статус миграции: {state}</target>
+			</trans-unit>
+			<trans-unit id="4fcb9b93a08d698199ae18a9b6e4050b">
+				<source>Записей миграций удалено: {count}</source>
+				<target>Записей миграций удалено: {count}</target>
+			</trans-unit>
+			<trans-unit id="9fe10529e9a9392587f315c10f0194cc">
+				<source>Кеш скомпелированных схем удалён</source>
+				<target>Кеш скомпелированных схем удалён</target>
+			</trans-unit>
+			<trans-unit id="58a7b9980525af7bff35985bb5f8997b">
+				<source>Количество ожидающих миграций: {count}</source>
+				<target>Количество ожидающих миграций: {count}</target>
+			</trans-unit>
+			<trans-unit id="221afdeeb42669d692a66770c1e43b1a">
+				<source>Схема уже собирается в этом запросе</source>
+				<target>Схема уже собирается в этом запросе</target>
+			</trans-unit>
+			<trans-unit id="828cdca7b5cdf947e8d7a3e417fe4aba">
+				<source>Не загружена модель {file}</source>
+				<target>Не загружена модель {file}</target>
+			</trans-unit>
+			<trans-unit id="2b1c2bfef803ed71133e1fd170107dc3">
+				<source>Компиляция схем завершена</source>
+				<target>Компиляция схем завершена</target>
+			</trans-unit>
+			<trans-unit id="6c8321c8cb45489634cf23b5a4878e05">
+				<source>Не удалось прочитать конфигурацию драйвера</source>
+				<target>Не удалось прочитать конфигурацию драйвера</target>
+			</trans-unit>
+			<trans-unit id="4208feb0f1623a45f08adba7b0fdb17f">
+				<source>Не удалось получить информацию о модуле: {message}</source>
+				<target>Не удалось получить информацию о модуле: {message}</target>
+			</trans-unit>
+			<trans-unit id="1abbe849bd9b6f39ddfb9df9dde0b8f6">
+				<source>Идентификация плагина должна быть подклассом AbstractModuleIdentity</source>
+				<target>Идентификация плагина должна быть подклассом AbstractModuleIdentity</target>
+			</trans-unit>
+			<trans-unit id="31a1f1e5de52ea842f69732c753a7cb4">
+				<source>Ошибка при инициализации идентификации модуля: {error}</source>
+				<target>Ошибка при инициализации идентификации модуля: {error}</target>
+			</trans-unit>
+			<trans-unit id="a5ab25ad8cfb02a899eb86f8fefad8be">
+				<source>Недопустимое имя колонки: {name}</source>
+				<target>Недопустимое имя колонки: {name}</target>
+			</trans-unit>
+			<trans-unit id="91aca45dde7e521589f16bae3e32cc75">
+				<source>Нужен явный список колонок: нельзя выбирать все поля сразу.</source>
+				<target>Нужен явный список колонок: нельзя выбирать все поля сразу.</target>
+			</trans-unit>
+			<trans-unit id="dd72ffa910d2d2f9488bbf42ed3c0e48">
+				<source>Недопустимый хеш сессии. Обновите страницу и повторите.</source>
+				<target>Недопустимый хеш сессии. Обновите страницу и повторите.</target>
+			</trans-unit>
+			<trans-unit id="a31f6f5bee1444a220bb4dc66d4012b4">
+				<source>Не удалось загрузить карту PSR-4: {msg}</source>
+				<target>Не удалось загрузить карту PSR-4: {msg}</target>
+			</trans-unit>
+			<trans-unit id="7de2644f8f344e4797d0118245ee0698">
+				<source>Подмешиваем сателлиты модуля: {host}</source>
+				<target>Подмешиваем сателлиты модуля: {host}</target>
+			</trans-unit>
+			<trans-unit id="b8d5a17e217727cfb259a411400f836f">
+				<source>Настройки сохранены ({code})</source>
+				<target>Настройки сохранены ({code})</target>
+			</trans-unit>
+			<trans-unit id="41051500b9924df670ebcc3528e89ae0">
+				<source>Миграции</source>
+				<target>Миграции</target>
+			</trans-unit>
+			<trans-unit id="c665d401097529f7f09717764178123b">
+				<source>Выполнено</source>
+				<target>Выполнено</target>
+			</trans-unit>
+			<trans-unit id="10913d944c2d5db958dc661e6aa09105">
+				<source>ожидают</source>
+				<target>ожидают</target>
+			</trans-unit>
+			<trans-unit id="57e4262fc1e0352c5a886ca37653670f">
+				<source>учёт без файла</source>
+				<target>учёт без файла</target>
+			</trans-unit>
+			<trans-unit id="cebb4ac23b22aa040ec593f0f07dfe20">
+				<source>Создать из моделей</source>
+				<target>Создать из моделей</target>
+			</trans-unit>
+			<trans-unit id="cb94307e1333f8fd4ad26988ae70ca87">
+				<source>Накатить ожидающие</source>
+				<target>Накатить ожидающие</target>
+			</trans-unit>
+			<trans-unit id="ba40fba6e75798de7d5c766af158cc46">
+				<source>Откатить последнюю выполненную миграцию?</source>
+				<target>Откатить последнюю выполненную миграцию?</target>
+			</trans-unit>
+			<trans-unit id="8a3ee27330c4b517adb6559eb5b5d0a4">
+				<source>Откатить шаг</source>
+				<target>Откатить шаг</target>
+			</trans-unit>
+			<trans-unit id="95f03fa12fe071181a7cab7fdd1c489e">
+				<source>Удалить записи учёта, для которых нет файла? Таблицы данных не меняются.</source>
+				<target>Удалить записи учёта, для которых нет файла? Таблицы данных не меняются.</target>
+			</trans-unit>
+			<trans-unit id="03b7167024d1e1a096f35387e370294e">
+				<source>Удалить учёт без файлов</source>
+				<target>Удалить учёт без файлов</target>
+			</trans-unit>
+			<trans-unit id="5f861594ecc377e8f23932402e22f2c2">
+				<source>Миграция</source>
+				<target>Миграция</target>
+			</trans-unit>
+			<trans-unit id="437cacd5742317c30ce4fd888d377ab9">
+				<source>Создана</source>
+				<target>Создана</target>
+			</trans-unit>
+			<trans-unit id="7203f7a4ff564cb876e8db54c903dbfc">
+				<source>Статус</source>
+				<target>Статус</target>
+			</trans-unit>
+			<trans-unit id="7a99376002aafcc88053bfc21ac3db7f">
+				<source>Выполнена</source>
+				<target>Выполнена</target>
+			</trans-unit>
+			<trans-unit id="2eec59310ff6fb55968f36d7a38102a0">
+				<source>выполнена</source>
+				<target>выполнена</target>
+			</trans-unit>
+			<trans-unit id="e35bdf8d70567c75177a61c1237e188f">
+				<source>ожидает</source>
+				<target>ожидает</target>
+			</trans-unit>
+			<trans-unit id="49211ec8c36dafc205665c71bba1b684">
+				<source>Запись учёта есть, файла нет</source>
+				<target>Запись учёта есть, файла нет</target>
+			</trans-unit>
+			<trans-unit id="9778840a0100cb30c982876741b0b5a2">
+				<source>SQL</source>
+				<target>SQL</target>
+			</trans-unit>
+			<trans-unit id="d2c66006ee332474d62886bdcc14a93d">
+				<source>Пометить выполненной без запуска SQL?</source>
+				<target>Пометить выполненной без запуска SQL?</target>
+			</trans-unit>
+			<trans-unit id="ef77eeacbef0c3dae8fd4fa2cd7c0926">
+				<source>Файлов миграций пока нет</source>
+				<target>Файлов миграций пока нет</target>
+			</trans-unit>
+			<trans-unit id="5185b8ade88c2c4f09fed71a3d24250a">
+				<source>Скачать логи</source>
+				<target>Скачать логи</target>
+			</trans-unit>
+			<trans-unit id="5cc2198b0fc98b38b2abe640e289ff0f">
+				<source>Создано файлов миграций: {count}</source>
+				<target>Создано файлов миграций: {count}</target>
+			</trans-unit>
+			<trans-unit id="079711c06b1ac69ef62a7bcc79fbd8a2">
+				<source>Накачено миграций: {count}</source>
+				<target>Накачено миграций: {count}</target>
+			</trans-unit>
+			<trans-unit id="5768925b90d1c621503b3c0f370a7a4c">
+				<source>Нет выполненных миграций для отката</source>
+				<target>Нет выполненных миграций для отката</target>
+			</trans-unit>
+			<trans-unit id="fafcf213028698c2e3c29a158a0a6d19">
+				<source>Откачена миграция {name}</source>
+				<target>Откачена миграция {name}</target>
+			</trans-unit>
+			<trans-unit id="b94dcc42565acafad4e08860d15c4e0b">
+				<source>Удалено записей учёта: {count}</source>
+				<target>Удалено записей учёта: {count}</target>
+			</trans-unit>
+			<trans-unit id="fa575d1493d1de8a3cac52bb15da6f86">
+				<source>Неизвестное действие</source>
+				<target>Неизвестное действие</target>
+			</trans-unit>
+			<trans-unit id="080e563f868e892b2fc03f8e5abf24bd">
+				<source>Миграция помечена выполненной</source>
+				<target>Миграция помечена выполненной</target>
+			</trans-unit>
+			<trans-unit id="0d0a3d4b415fd3890dfa608bb6041006">
+				<source>Не удалось создать таблицы: {list}</source>
+				<target>Не удалось создать таблицы: {list}</target>
+			</trans-unit>
+			<trans-unit id="34d8df1345127063f5d1d21bae314117">
+				<source>Запись журнала удалена: {uuid}</source>
+				<target>Запись журнала удалена: {uuid}</target>
+			</trans-unit>
+			<trans-unit id="4dede4bb1709edf22c6298fe657fe1ff">
+				<source>Отметьте хотя бы одну строку</source>
+				<target>Отметьте хотя бы одну строку</target>
+			</trans-unit>
+			<trans-unit id="f7d0107ce13c897e9747d24e996092cb">
+				<source>Слишком много строк: не больше {max}</source>
+				<target>Слишком много строк: не больше {max}</target>
+			</trans-unit>
+			<trans-unit id="9e757c3bb5d49a14888465396a58ffd0">
+				<source>Скачан ZIP журнала: {count} записей</source>
+				<target>Скачан ZIP журнала: {count} записей</target>
+			</trans-unit>
+			<trans-unit id="961adb0a2db73de0b8396ec5521065fc">
+				<source>Политика пакетов: {message}</source>
+				<target>Политика пакетов: {message}</target>
+			</trans-unit>
+			<trans-unit id="da4aefc46e3505c3dd302edde53ca6e9">
+				<source>Composer {action} {package}: {message}</source>
+				<target>Composer {action} {package}: {message}</target>
+			</trans-unit>
+			<trans-unit id="f51cdaccbc1baef3dd86640c7bf1a37a">
+				<source>Composer {action} {package}</source>
+				<target>Composer {action} {package}</target>
+			</trans-unit>
+			<trans-unit id="d05cbcc47ba22cb55f54ea11336e23a7">
+				<source>Публичный заголовок {id}: {state}</source>
+				<target>Публичный заголовок {id}: {state}</target>
+			</trans-unit>
+			<trans-unit id="5f00e79ac66066de10c64d58071dd4a2">
+				<source>включён</source>
+				<target>включён</target>
+			</trans-unit>
+			<trans-unit id="345843dee6f2f31fe2d47bf8fb7752d2">
+				<source>выключен</source>
+				<target>выключен</target>
+			</trans-unit>
+			<trans-unit id="64b89f496d62a4f91fd83f6d97373902">
+				<source>Не указана миграция или направление</source>
+				<target>Не указана миграция или направление</target>
+			</trans-unit>
+			<trans-unit id="2ad46e25203b8034e7042e5ef1560714">
+				<source>Скачан SQL миграции {id} ({direction})</source>
+				<target>Скачан SQL миграции {id} ({direction})</target>
+			</trans-unit>
+			<trans-unit id="3f86c9d338252d47336c545b2ee1e237">
+				<source>Синхронизация ресурсов: {count}</source>
+				<target>Синхронизация ресурсов: {count}</target>
+			</trans-unit>
+			<trans-unit id="f105d36b637fab9d4d6cacc3bce085d2">
+				<source>Каркас модуля {dir} записан</source>
+				<target>Каркас модуля {dir} записан</target>
+			</trans-unit>
+			<trans-unit id="65ddf1e51625b59a5c450a86118df3f1">
+				<source>На сервере нет расширения PHP zip</source>
+				<target>На сервере нет расширения PHP zip</target>
+			</trans-unit>
+			<trans-unit id="d809da0e3d9a6e1aaf4573ff967940b5">
+				<source>Выбранные записи не найдены</source>
+				<target>Выбранные записи не найдены</target>
+			</trans-unit>
+			<trans-unit id="372b066f9e6dfa8c4fa0048bba39ca19">
+				<source>Не удалось создать архив</source>
+				<target>Не удалось создать архив</target>
+			</trans-unit>
+			<trans-unit id="934c8d13f6c7d44d65a2ab4f3085e90e">
+				<source>Не удалось записать архив</source>
+				<target>Не удалось записать архив</target>
+			</trans-unit>
+			<trans-unit id="82198a8d397b05b17dd362e5231979ff">
+				<source>Публичный ресурс сохранён: {path}</source>
+				<target>Публичный ресурс сохранён: {path}</target>
+			</trans-unit>
+			<trans-unit id="7dc7812e8980418ffd0b8f9bdca5f7b1">
+				<source>Публичный ресурс {id}: {state}</source>
+				<target>Публичный ресурс {id}: {state}</target>
+			</trans-unit>
+			<trans-unit id="71294ef954d92522ace888ec7a49c729">
+				<source>Публичный ресурс удалён: {id}</source>
+				<target>Публичный ресурс удалён: {id}</target>
+			</trans-unit>
+			<trans-unit id="8aca843a7663520325141df56bef94e6">
+				<source>Порядок публичных ресурсов {kind} изменён</source>
+				<target>Порядок публичных ресурсов {kind} изменён</target>
+			</trans-unit>
+			<trans-unit id="514542a67f344d8468baa2aa69b1feda">
+				<source>Публичный ресурс сохранён: {id}</source>
+				<target>Публичный ресурс сохранён: {id}</target>
+			</trans-unit>
+			<trans-unit id="e049e8f326c82a7d3bfd69f6bd28522e">
+				<source>Драйвер базы не поддерживает выгрузку SQL</source>
+				<target>Драйвер базы не поддерживает выгрузку SQL</target>
+			</trans-unit>
+			<trans-unit id="4fad5b07b652d1be028ec4970721e5a2">
+				<source>Миграция: {name}</source>
+				<target>Миграция: {name}</target>
+			</trans-unit>
+			<trans-unit id="f693ac1865eaf4f4f35433917c56e79c">
+				<source>Не удалось собрать SQL для {step}</source>
+				<target>Не удалось собрать SQL для {step}</target>
+			</trans-unit>
+			<trans-unit id="115b183c1091e2fcd36efae0ebaebdec">
+				<source>Не удалось собрать SQL: {error}</source>
+				<target>Не удалось собрать SQL: {error}</target>
+			</trans-unit>
+			<trans-unit id="fa90a9b70acebe470dd84a957832639b">
+				<source>Миграция не найдена</source>
+				<target>Миграция не найдена</target>
+			</trans-unit>
+			<trans-unit id="653713594d0de901098761bd122bba91">
+				<source>Каталог кэша недоступен для записи</source>
+				<target>Каталог кэша недоступен для записи</target>
+			</trans-unit>
+			<trans-unit id="4b2d42d53025aad5e9da138577a49ea4">
+				<source>Не удалось записать временный файл</source>
+				<target>Не удалось записать временный файл</target>
+			</trans-unit>
+			<trans-unit id="6fa190872c419d705b463fe19ea30344">
+				<source>Сервер не ответил</source>
+				<target>Сервер не ответил</target>
+			</trans-unit>
+			<trans-unit id="c82b4016f3b55b65d727fff8b4f3aa1d">
+				<source>Ключ не найден</source>
+				<target>Ключ не найден</target>
+			</trans-unit>
+			<trans-unit id="36d19559f6c94474a2d9e6bfdeec1e79">
+				<source>Адрес сайта пустой</source>
+				<target>Адрес сайта пустой</target>
+			</trans-unit>
+			<trans-unit id="9b499fc1e00567415ee16544fe9de625">
+				<source>Помощь по этой лицензии уже кончилась</source>
+				<target>Помощь по этой лицензии уже кончилась</target>
+			</trans-unit>
+			<trans-unit id="80f0cfa704aa483e7b1c0aaeae0db434">
+				<source>Публичный заголовок удалён: {id}</source>
+				<target>Публичный заголовок удалён: {id}</target>
+			</trans-unit>
+			<trans-unit id="c9084eeb7f88482bd49653d251df2c18">
+				<source>Порядок публичных заголовков изменён</source>
+				<target>Порядок публичных заголовков изменён</target>
+			</trans-unit>
+			<trans-unit id="dfe5841f302a1ce2095bb514e7131039">
+				<source>Публичный заголовок сохранён: {name}</source>
+				<target>Публичный заголовок сохранён: {name}</target>
+			</trans-unit>
+			<trans-unit id="84998325451483386d5501d712f828d4">
+				<source>Подтверждение</source>
+				<target>Подтверждение</target>
+			</trans-unit>
+			<trans-unit id="734867fbdda53ce867c945d19ec8f5b3">
+				<source>Работаем с миграциями…</source>
+				<target>Работаем с миграциями…</target>
+			</trans-unit>
+			<trans-unit id="864777f63b4a70691acb5c425791f89e">
+				<source>Готовим файл…</source>
+				<target>Готовим файл…</target>
+			</trans-unit>
+			<trans-unit id="638c57fd0a7168a4649a8f346be6de1f">
+				<source>Не удалось скачать файл</source>
+				<target>Не удалось скачать файл</target>
+			</trans-unit>
+			<trans-unit id="0af0724c4989ee3d83f7c2975ee86a63">
+				<source>Скачать SQL миграции</source>
+				<target>Скачать SQL миграции</target>
+			</trans-unit>
+			<trans-unit id="4ee858e657b1d01b682533ca08a9ec77">
+				<source>У миграции есть откат. Какой SQL скачать?</source>
+				<target>У миграции есть откат. Какой SQL скачать?</target>
+			</trans-unit>
+			<trans-unit id="f472ecd00914ebf271150aa450b7b306">
+				<source>Вперёд (up)</source>
+				<target>Вперёд (up)</target>
+			</trans-unit>
+			<trans-unit id="4568108d3272e4f8db6dfa7020179844">
+				<source>Назад (down)</source>
+				<target>Назад (down)</target>
+			</trans-unit>
+			<trans-unit id="1c49cfbe24781cce6ae8acca2f4552ac">
+				<source>Оба</source>
+				<target>Оба</target>
+			</trans-unit>
+			<trans-unit id="d0dcfe17276881a38fa711552c7082ff">
+				<source>Понятно</source>
+				<target>Понятно</target>
+			</trans-unit>
+			<trans-unit id="779bd91770a952ae9d5b427728326552">
+				<source>Администраторы</source>
+				<target>Администраторы</target>
+			</trans-unit>
+			<trans-unit id="be5fecb776ba79ac5ad0830b47b7793c">
+				<source>Показывать панель отладки</source>
+				<target>Показывать панель отладки</target>
+			</trans-unit>
+			<trans-unit id="cbfb6df00a2aa9810be4f738fd4e8546">
+				<source>Нижняя панель с SQL-запросами ($db, Cycle и прочие). Не зависит от «Режим отладки» и &lt;code&gt;?dc_debug=1&lt;/code&gt; — достаточно этой настройки, группы и места показа. По умолчанию выключено.</source>
+				<target>Нижняя панель с SQL-запросами ($db, Cycle и прочие). Не зависит от «Режим отладки» и &lt;code&gt;?dc_debug=1&lt;/code&gt; — достаточно этой настройки, группы и места показа. По умолчанию выключено.</target>
+			</trans-unit>
+			<trans-unit id="7ba79aafb3b4a97e0a6733b138172078">
+				<source>Панель в админке</source>
+				<target>Панель в админке</target>
+			</trans-unit>
+			<trans-unit id="1e6d6f53184d2354cbfacd3e4f9d7a36">
+				<source>Показывать панель на всех страницах admin.php: настройки DLE, чужие модули и DevCraft.</source>
+				<target>Показывать панель на всех страницах admin.php: настройки DLE, чужие модули и DevCraft.</target>
+			</trans-unit>
+			<trans-unit id="169ac6917ad0ad72819bd27e6e79359d">
+				<source>Панель на сайте</source>
+				<target>Панель на сайте</target>
+			</trans-unit>
+			<trans-unit id="4c1cf748589c6f8ed23c956a4cfac72e">
+				<source>Показывать панель на публичных страницах сайта. Сбор SQL только у разрешённых групп.</source>
+				<target>Показывать панель на публичных страницах сайта. Сбор SQL только у разрешённых групп.</target>
+			</trans-unit>
+			<trans-unit id="a033e462847d8309b52fbbf764cfe578">
+				<source>Группы с доступом к панели</source>
+				<target>Группы с доступом к панели</target>
+			</trans-unit>
+			<trans-unit id="c8f5573f1511df10d84cf3a40a549cf1">
+				<source>Панель видна только выбранным группам. По умолчанию — администраторы.</source>
+				<target>Панель видна только выбранным группам. По умолчанию — администраторы.</target>
+			</trans-unit>
+			<trans-unit id="9eaf288a3031ca25bb796c8aea005226">
+				<source>Если не выбрано ни одной группы, панель скрыта для всех.</source>
+				<target>Если не выбрано ни одной группы, панель скрыта для всех.</target>
+			</trans-unit>
+			<trans-unit id="1f33d2f4260c9c4c9700a53d90974d95">
+				<source>В списке только группы с доступом в админку: панель показывает SQL-запросы.</source>
+				<target>В списке только группы с доступом в админку: панель показывает SQL-запросы.</target>
+			</trans-unit>
+			<trans-unit id="bf815f027fd603076331d216aa9cf296">
+				<source>Источники SQL в панели</source>
+				<target>Источники SQL в панели</target>
+			</trans-unit>
+			<trans-unit id="1cadb675e47c9a1a2d0a148c559babbe">
+				<source>Какие вкладки показывать в панели. Вкладка All собирает выбранные источники.</source>
+				<target>Какие вкладки показывать в панели. Вкладка All собирает выбранные источники.</target>
+			</trans-unit>
+			<trans-unit id="e137d6881d6d197591c74dd781267b8f">
+				<source>Если ничего не выбрано — SQL-вкладки пустые, остаётся только время запроса.</source>
+				<target>Если ничего не выбрано — SQL-вкладки пустые, остаётся только время запроса.</target>
+			</trans-unit>
+			<trans-unit id="e8636bc7826bba616c294481d2752750">
+				<source>$db (DLE)</source>
+				<target>$db (DLE)</target>
+			</trans-unit>
+			<trans-unit id="7797d9b09d6bf003e96815adf279fb50">
+				<source>Cycle ORM</source>
+				<target>Cycle ORM</target>
+			</trans-unit>
+			<trans-unit id="0ffe722bca4921a22484918551d22d36">
+				<source>Прочие</source>
+				<target>Прочие</target>
+			</trans-unit>
+			<trans-unit id="79cf407efa1bc947eaeeb68891a895e6">
+				<source>DevCraft: Админ панель</source>
+				<target>DevCraft: Админ панель</target>
+			</trans-unit>
+			<trans-unit id="03091d02fa612dff08787b28aa76bddb">
+				<source>Настройки → Отладка: показ панели SQL (админка / сайт), группы с доступом и выбор источников ($db, Cycle, прочие) — по тому же принципу, что у DLEToolbar.</source>
+				<target>Настройки → Отладка: показ панели SQL (админка / сайт), группы с доступом и выбор источников ($db, Cycle, прочие) — по тому же принципу, что у DLEToolbar.</target>
+			</trans-unit>
+			<trans-unit id="14eb8795f2235ea4ea67c2bfd87cec6c">
+				<source>Проверка ключа лицензии: админка умеет спросить сервер, настоящий ли ключ, и получить ответ для окна платного плагина.</source>
+				<target>Проверка ключа лицензии: админка умеет спросить сервер, настоящий ли ключ, и получить ответ для окна платного плагина.</target>
+			</trans-unit>
+			<trans-unit id="f97d8217b6193ebeeb1d9bcff831a0c6">
+				<source>Добавлена возможность расширить плагин при помощи метода extends в манифесте плагина</source>
+				<target>Добавлена возможность расширить плагин при помощи метода extends в манифесте плагина</target>
+			</trans-unit>
+			<trans-unit id="c2dec54a4c66f83d9c34dee3e7579d6a">
+				<source>Верхняя панель: язык, тема, имя и картинка пользователя. В меню — профиль на сайте и выход. Смена языка и темы пишется в настройки и обновляет страницу. Текущий язык в списке подсвечен.</source>
+				<target>Верхняя панель: язык, тема, имя и картинка пользователя. В меню — профиль на сайте и выход. Смена языка и темы пишется в настройки и обновляет страницу. Текущий язык в списке подсвечен.</target>
+			</trans-unit>
+			<trans-unit id="ce67a0a1cae9c2001097a3965ea1497e">
+				<source>В верхней панели кнопка «Очистить кеш»: чистит кэш DLE и DevCraft и возвращает в тот же раздел.</source>
+				<target>В верхней панели кнопка «Очистить кеш»: чистит кэш DLE и DevCraft и возвращает в тот же раздел.</target>
+			</trans-unit>
+			<trans-unit id="3ecdb20bf569084b8022ca07217ebe9a">
+				<source>На главной панели кнопка «Создать / обновить таблицы»: создаёт недостающие таблицы моделей, не удаляя уже записанные строки.</source>
+				<target>На главной панели кнопка «Создать / обновить таблицы»: создаёт недостающие таблицы моделей, не удаляя уже записанные строки.</target>
+			</trans-unit>
+			<trans-unit id="ee18e76e6b8cfaa6b5a14a5e4caaa22f">
+				<source>Раздел «Миграции»: список миграций всех модулей со статусами, кнопки «Создать из моделей», «Накатить ожидающие», «Откатить шаг», «Пометить выполненной» и скачивание SQL (вперёд, назад или оба) без изменения базы.</source>
+				<target>Раздел «Миграции»: список миграций всех модулей со статусами, кнопки «Создать из моделей», «Накатить ожидающие», «Откатить шаг», «Пометить выполненной» и скачивание SQL (вперёд, назад или оба) без изменения базы.</target>
+			</trans-unit>
+			<trans-unit id="79d3164e008b65a2fd9318e8c87a750d">
+				<source>Миграции лежат в каталоге модуля-владельца модели: modules/{Name}/Migrations. Генератор новых модулей создаёт этот каталог.</source>
+				<target>Миграции лежат в каталоге модуля-владельца модели: modules/{Name}/Migrations. Генератор новых модулей создаёт этот каталог.</target>
+			</trans-unit>
+			<trans-unit id="6e48dde1b64978a3ee814437b99a2f2e">
+				<source>На странице 500 кнопка «Проверить миграции» рядом с «Очистить кеш»; при ошибке «Undefined schema» в AJAX открывается окно со ссылкой на миграции.</source>
+				<target>На странице 500 кнопка «Проверить миграции» рядом с «Очистить кеш»; при ошибке «Undefined schema» в AJAX открывается окно со ссылкой на миграции.</target>
+			</trans-unit>
+			<trans-unit id="315a0734c20b072d332c44a90013dd4a">
+				<source>В «Выводе логов» кнопка «Скачать логи»: отмеченные строки уходят в ZIP по пути плагин/функция/тип.log.</source>
+				<target>В «Выводе логов» кнопка «Скачать логи»: отмеченные строки уходят в ZIP по пути плагин/функция/тип.log.</target>
+			</trans-unit>
+			<trans-unit id="c4a0bb14ec40dca39847c7f45121d191">
+				<source>Идентификация плагина была переработана и расширена</source>
+				<target>Идентификация плагина была переработана и расширена</target>
+			</trans-unit>
+			<trans-unit id="234c4e45b326daa6b45323a64ddb8865">
+				<source>Общий каталог src/database/migrations удалён. Записи учёта без файлов удаляются сами; таблицы с данными не трогаются.</source>
+				<target>Общий каталог src/database/migrations удалён. Записи учёта без файлов удаляются сами; таблицы с данными не трогаются.</target>
+			</trans-unit>
+			<trans-unit id="d070b59a7b8451d8450a30c29e5a805a">
+				<source>Списки публичных CSS/JS/meta (`dc_public_assets` / `dc_public_headers`) читаются через CacheControl (TTL = cache_timer); после правки в админке или sync манифестов пул сбрасывается. При включённом debug в настройках чтение кэша отключено — как у остального CacheControl.</source>
+				<target>Списки публичных CSS/JS/meta (`dc_public_assets` / `dc_public_headers`) читаются через CacheControl (TTL = cache_timer); после правки в админке или sync манифестов пул сбрасывается. При включённом debug в настройках чтение кэша отключено — как у остального CacheControl.</target>
+			</trans-unit>
+			<trans-unit id="6c57781b923601862c3dc76e9e1c1b76">
+				<source>Панель отладки (SQL) включается настройкой «Показывать панель отладки» и не требует «Режим отладки» / &lt;code&gt;?dc_debug=1&lt;/code&gt;. По умолчанию выключена; сбор SQL только у разрешённых групп (не у гостей).</source>
+				<target>Панель отладки (SQL) включается настройкой «Показывать панель отладки» и не требует «Режим отладки» / &lt;code&gt;?dc_debug=1&lt;/code&gt;. По умолчанию выключена; сбор SQL только у разрешённых групп (не у гостей).</target>
+			</trans-unit>
+			<trans-unit id="227e80fd81a1fea49a27ee63dac94a9c">
+				<source>Ядро не тянет Admin DebugToolbar напрямую: мост `DebugHooks`; Cycle SQL-логгер только при запущенной панели; карта PSR-4 из `module_psr4.php` без scandir на каждый hit.</source>
+				<target>Ядро не тянет Admin DebugToolbar напрямую: мост `DebugHooks`; Cycle SQL-логгер только при запущенной панели; карта PSR-4 из `module_psr4.php` без scandir на каждый hit.</target>
+			</trans-unit>
+			<trans-unit id="f4b774a3e25309158604434c0b2762f2">
+				<source>Схемы настроек модулей грузятся лениво; контексты модулей кэшируются на запрос — обход extends больше не дергает settings.schema.php (и SQL в нём) по три раза.</source>
+				<target>Схемы настроек модулей грузятся лениво; контексты модулей кэшируются на запрос — обход extends больше не дергает settings.schema.php (и SQL в нём) по три раза.</target>
+			</trans-unit>
+			<trans-unit id="a6f615bd72a518c07e8ead3e92b86d73">
+				<source>Список манифестов: только каталоги верхнего уровня + кэш на запрос (раньше полный обход дерева modules съедал сотни мс на старте DevCraft).</source>
+				<target>Список манифестов: только каталоги верхнего уровня + кэш на запрос (раньше полный обход дерева modules съедал сотни мс на старте DevCraft).</target>
+			</trans-unit>
+			<trans-unit id="d6f86065a6eb003417065a9138de4b07">
+				<source>PSR-4 при boot: лёгкая карта namespace/path с файловым кэшем (`module_psr4.php`) — публичный hit не `require` все manifest.php.</source>
+				<target>PSR-4 при boot: лёгкая карта namespace/path с файловым кэшем (`module_psr4.php`) — публичный hit не `require` все manifest.php.</target>
+			</trans-unit>
+			<trans-unit id="20afff6d3c15ecaf72e1f496b54acda5">
+				<source>Публичный hit: автозагрузчик DevCraft больше не вызывает findFile на каждый класс DLE/темы (только `DevCraft\\*` и PhpStorm) — иначе «генерация страницы» раздувалась сотнями мс при включённом Admin.</source>
+				<target>Публичный hit: автозагрузчик DevCraft больше не вызывает findFile на каждый класс DLE/темы (только `DevCraft\\*` и PhpStorm) — иначе «генерация страницы» раздувалась сотнями мс при включённом Admin.</target>
+			</trans-unit>
+			<trans-unit id="1f4a0bd7b16cfc95a8e96f5f27d5b6e9">
+				<source>Фильтр по диапазону: границы колонки считаются через MIN/MAX в SQL, а не загрузкой всех строк. Страница «Вывод логов» больше не падает по памяти на больших журналах.</source>
+				<target>Фильтр по диапазону: границы колонки считаются через MIN/MAX в SQL, а не загрузкой всех строк. Страница «Вывод логов» больше не падает по памяти на больших журналах.</target>
+			</trans-unit>
+			<trans-unit id="fab11e640eea7735f4e69aaccbe67bc7">
+				<source>Исправлена проверка вспомогательных / дополнительных файлов (стили и скрипты) плагина</source>
+				<target>Исправлена проверка вспомогательных / дополнительных файлов (стили и скрипты) плагина</target>
+			</trans-unit>
+			<trans-unit id="c87eb308cb807a70403bc77595e05285">
+				<source>В тёмной теме плоские и контурные кнопки (язык, тема, имя, ссылки на панели) больше не рисуют чёрный текст на тёмном фоне.</source>
+				<target>В тёмной теме плоские и контурные кнопки (язык, тема, имя, ссылки на панели) больше не рисуют чёрный текст на тёмном фоне.</target>
+			</trans-unit>
+			<trans-unit id="e57dfd7923d6340cb679116ce50221a8">
+				<source>Если миграция говорит, что таблица или колонка уже есть, очередь не останавливается: эта запись помечается выполненной, остальные накатываются. Новые таблицы и правки колонок по-прежнему пишет сам Cycle.</source>
+				<target>Если миграция говорит, что таблица или колонка уже есть, очередь не останавливается: эта запись помечается выполненной, остальные накатываются. Новые таблицы и правки колонок по-прежнему пишет сам Cycle.</target>
+			</trans-unit>
+			<trans-unit id="6dd2230f9c4e376d1957ee0063d8158f">
+				<source>Сборка схемы Cycle: модели подключаются через DLEPlugins::Check — колонки из патчей сателлитов попадают в схему и миграции. Кэш схемы сбрасывает сам сателлит при включении (файл cycle_orm_schema.ser).</source>
+				<target>Сборка схемы Cycle: модели подключаются через DLEPlugins::Check — колонки из патчей сателлитов попадают в схему и миграции. Кэш схемы сбрасывает сам сателлит при включении (файл cycle_orm_schema.ser).</target>
+			</trans-unit>
+			<trans-unit id="3957c4ac3eb0381e31d27864875fa0e5">
+				<source>Отличия моделей от базы ловит отдельный сервис SchemaMigrationService: на каждую изменившуюся таблицу пишется файл миграции (виден в разделе «Миграции») и сразу накатывается. Если таблица совпадает с моделью — ни файла, ни запроса к базе. Миграция модели с патчем плагина ложится в каталог её модуля, а не в Admin.</source>
+				<target>Отличия моделей от базы ловит отдельный сервис SchemaMigrationService: на каждую изменившуюся таблицу пишется файл миграции (виден в разделе «Миграции») и сразу накатывается. Если таблица совпадает с моделью — ни файла, ни запроса к базе. Миграция модели с патчем плагина ложится в каталог её модуля, а не в Admin.</target>
+			</trans-unit>
+			<trans-unit id="d777589970f4bcf1a5ff66c62a1090b6">
+				<source>Сайт больше не зависает при сборке схемы: запись журнала в базу во время сборки снова запрашивала схему, и запрос ждал сам себя, а за ним вставали все остальные. Теперь на время сборки журнал пишется только в файл, а повторный запрос схемы в том же запросе даёт ошибку, а не вечное ожидание.</source>
+				<target>Сайт больше не зависает при сборке схемы: запись журнала в базу во время сборки снова запрашивала схему, и запрос ждал сам себя, а за ним вставали все остальные. Теперь на время сборки журнал пишется только в файл, а повторный запрос схемы в том же запросе даёт ошибку, а не вечное ожидание.</target>
+			</trans-unit>
+			<trans-unit id="0bb92db32250c30df8b4b2de679ed79a">
+				<source>На странице 500 и в ответе AJAX при «Undefined schema» видно: класс, файл, цепочку причин, роли в сохранённой схеме и каталоги Models. Старая неполная схема сбрасывается один раз; классы моделей подгружаются до сборки ORM.</source>
+				<target>На странице 500 и в ответе AJAX при «Undefined schema» видно: класс, файл, цепочку причин, роли в сохранённой схеме и каталоги Models. Старая неполная схема сбрасывается один раз; классы моделей подгружаются до сборки ORM.</target>
+			</trans-unit>
+			<trans-unit id="6a83aec5185d376f7719f0ee3498bbc5">
+				<source>Скачивание логов в ZIP отдаёт исходный текст сообщения, а не экранированный HTML из базы.</source>
+				<target>Скачивание логов в ZIP отдаёт исходный текст сообщения, а не экранированный HTML из базы.</target>
+			</trans-unit>
+			<trans-unit id="daef11d7a93855a59f9a0edfead28509">
+				<source>Скачивание SQL миграции отдаёт CREATE/ALTER, а не исходник PHP, даже если таблица уже есть в базе. В откате перед DROP TABLE пишутся DROP INDEX.</source>
+				<target>Скачивание SQL миграции отдаёт CREATE/ALTER, а не исходник PHP, даже если таблица уже есть в базе. В откате перед DROP TABLE пишутся DROP INDEX.</target>
+			</trans-unit>
+			<trans-unit id="f4211cf00e95ef0491ad63f75a74ec5d">
+				<source>В таблице Composer больше нет строки «Все пакеты»: установка всех зависимостей — только кнопкой сверху.</source>
+				<target>В таблице Composer больше нет строки «Все пакеты»: установка всех зависимостей — только кнопкой сверху.</target>
+			</trans-unit>
+			<trans-unit id="7b30db221f55017cf430240083659012">
+				<source>Действия админки и сбои ядра (AJAX, схема, Composer, настройки) пишутся в журнал.</source>
+				<target>Действия админки и сбои ядра (AJAX, схема, Composer, настройки) пишутся в журнал.</target>
+			</trans-unit>
+			<trans-unit id="b3c2e48ba7543a4aabffba1ee3498f65">
+				<source>Генератор модулей: latin/`toTranslit` сохраняет `_` и `-`; NotificationsPushIdentity `MODULE=%dir%`, `CODE=%latin%`; каталог модуля — PascalCase от имени; `engine/inc` — slug без префикса `dle_`.</source>
+				<target>Генератор модулей: latin/`toTranslit` сохраняет `_` и `-`; NotificationsPushIdentity `MODULE=%dir%`, `CODE=%latin%`; каталог модуля — PascalCase от имени; `engine/inc` — slug без префикса `dle_`.</target>
+			</trans-unit>
+			<trans-unit id="71e7c964ed39097ac96c9b5a080d5d50">
+				<source>Режим отладки: замер времени AJAX (`pipeline_ms`) больше не попадает в таблицу журнала отдельной строкой из одних чисел. Для ответа-таблицы (список строк) замер пишется рядом с `data`, не внутрь списка.</source>
+				<target>Режим отладки: замер времени AJAX (`pipeline_ms`) больше не попадает в таблицу журнала отдельной строкой из одних чисел. Для ответа-таблицы (список строк) замер пишется рядом с `data`, не внутрь списка.</target>
+			</trans-unit>
+			<trans-unit id="624a648a168c09e02d2685d950cbb237">
+				<source>Общая форма настроек: после сохранения поля соседнего модуля (`{code}__поле`) снова читаются из его файла. Раньше запись шла в `devcraft/config/{code}.json`, а экран брал только файл основного модуля — переключатель вроде «Включить доставку» выглядел несохранённым.</source>
+				<target>Общая форма настроек: после сохранения поля соседнего модуля (`{code}__поле`) снова читаются из его файла. Раньше запись шла в `devcraft/config/{code}.json`, а экран брал только файл основного модуля — переключатель вроде «Включить доставку» выглядел несохранённым.</target>
+			</trans-unit>
+			<trans-unit id="e1fdd5a0f65a8c3a91ba9fa2c7273274">
+				<source>Страница соседнего модуля (`action=push` и подобные) больше не показывает всю форму основного модуля. На экране только поля этого модуля; общая форма по-прежнему на `action=settings`.</source>
+				<target>Страница соседнего модуля (`action=push` и подобные) больше не показывает всю форму основного модуля. На экране только поля этого модуля; общая форма по-прежнему на `action=settings`.</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

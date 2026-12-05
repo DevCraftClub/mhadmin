@@ -1698,905 +1698,1637 @@
         <source>Яблоко</source>
         <target state="final">Яблуко</target>
       </trans-unit>
-      <trans-unit id="f22e965c29ef73a6804e2e7b6d8b59fb">
+      <trans-unit id="f22e965c29ef73a6804e2e7b6d8b59fb" approved="yes">
         <source>сюда переводимый текст</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-tm">сюди перекладений текст</target>
+        <target state="final">сюди перекладений текст</target>
       </trans-unit>
-      <trans-unit id="f6e158418c2e52a336a53395342e0f92">
+      <trans-unit id="f6e158418c2e52a336a53395342e0f92" approved="yes">
         <source>here is the text to be translated</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">ось текст, який потрібно перекласти</target>
+        <target state="final">ось текст, який потрібно перекласти</target>
       </trans-unit>
-      <trans-unit id="0234cbc8e4e2a67bcd8aa0202448684f">
+      <trans-unit id="0234cbc8e4e2a67bcd8aa0202448684f" approved="yes">
         <source>сюди перекладений текст</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">тут текст перекладу</target>
+        <target state="final">тут текст перекладу</target>
       </trans-unit>
-      <trans-unit id="701d36a0efd6fa23819da3a0df3c8c59">
+      <trans-unit id="701d36a0efd6fa23819da3a0df3c8c59" approved="yes">
         <source>hier Text übersetzen</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">перекласти цей текст</target>
+        <target state="final">перекласти цей текст</target>
       </trans-unit>
-      <trans-unit id="45c0f93d630438c045c460c395ce7038">
+      <trans-unit id="45c0f93d630438c045c460c395ce7038" approved="yes">
         <source>Нет доступных значений для этого поля.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Для цього поля немає доступних значень.</target>
+        <target state="final">Для цього поля немає доступних значень.</target>
       </trans-unit>
-      <trans-unit id="1a07204125aa8c3a122a3003e59cc9ca">
+      <trans-unit id="1a07204125aa8c3a122a3003e59cc9ca" approved="yes">
         <source>Metro UI или #dc-filter-dialog недоступен</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Metro UI або #dc-filter-dialog недоступний</target>
+        <target state="final">Metro UI або #dc-filter-dialog недоступний</target>
       </trans-unit>
-      <trans-unit id="520614eaf2509907682b2eb74b0c8ff3">
+      <trans-unit id="520614eaf2509907682b2eb74b0c8ff3" approved="yes">
         <source>Укажите корректный диапазон дат (от и до)</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Вкажіть правильний діапазон дат (від і до)</target>
+        <target state="final">Вкажіть правильний діапазон дат (від і до)</target>
       </trans-unit>
-      <trans-unit id="bc992db9125d6e96130525f6d624f20f">
+      <trans-unit id="bc992db9125d6e96130525f6d624f20f" approved="yes">
         <source>Выберите значение для правила фильтра</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Виберіть значення для правила фільтрації</target>
+        <target state="final">Виберіть значення для правила фільтрації</target>
       </trans-unit>
-      <trans-unit id="0be52474e750f80b63fb8a2d82c2b335">
+      <trans-unit id="0be52474e750f80b63fb8a2d82c2b335" approved="yes">
         <source>Плагин dialog не инициализирован</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Плагін dialog не ініціалізовано</target>
+        <target state="final">Плагін dialog не ініціалізовано</target>
       </trans-unit>
-      <trans-unit id="51bb8f5dd1cd86235055011872139940">
+      <trans-unit id="51bb8f5dd1cd86235055011872139940" approved="yes">
         <source>Правило фильтра</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Правило фільтра</target>
+        <target state="final">Правило фільтра</target>
       </trans-unit>
-      <trans-unit id="19a33cea9317b482f4ff86f2c3982713">
+      <trans-unit id="19a33cea9317b482f4ff86f2c3982713" approved="yes">
         <source>Панель фильтра не найдена</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Панель фільтра не знайдено</target>
+        <target state="final">Панель фільтра не знайдено</target>
       </trans-unit>
-      <trans-unit id="a4d84fc3bc9e742f4c02d13593371cbe">
+      <trans-unit id="a4d84fc3bc9e742f4c02d13593371cbe" approved="yes">
         <source>Установка пакета…</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Встановлення пакета «… »</target>
+        <target state="final">Встановлення пакета «… »</target>
       </trans-unit>
-      <trans-unit id="17fb87bbe6242b97b4784347b9131842">
+      <trans-unit id="17fb87bbe6242b97b4784347b9131842" approved="yes">
         <source>Обновление пакета…</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Оновлення пакета «… »</target>
+        <target state="final">Оновлення пакета «… »</target>
       </trans-unit>
-      <trans-unit id="76a23e98b8725f11f8835b10c571827a">
+      <trans-unit id="76a23e98b8725f11f8835b10c571827a" approved="yes">
         <source>Удаление пакета…</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Видалення пакета «… »</target>
+        <target state="final">Видалення пакета «… »</target>
       </trans-unit>
-      <trans-unit id="1f42f7d417a24787fa24ac097f581020">
+      <trans-unit id="1f42f7d417a24787fa24ac097f581020" approved="yes">
         <source>Выполнение Composer…</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Виконання Composer…</target>
+        <target state="final">Виконання Composer…</target>
       </trans-unit>
-      <trans-unit id="b914bbbdaa648da254438d014a74349d">
+      <trans-unit id="b914bbbdaa648da254438d014a74349d" approved="yes">
         <source>Повторить</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Повторити</target>
+        <target state="final">Повторити</target>
       </trans-unit>
-      <trans-unit id="dd9463bd5d0c650b468fc5d6cfa1073c">
+      <trans-unit id="dd9463bd5d0c650b468fc5d6cfa1073c" approved="yes">
         <source>Закрыть</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Закрити</target>
+        <target state="final">Закрити</target>
       </trans-unit>
-      <trans-unit id="6c21b0c36105b65fe06438fca7a8caa8">
+      <trans-unit id="6c21b0c36105b65fe06438fca7a8caa8" approved="yes">
         <source>Не удалось выполнить Composer-действие</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Не вдалося виконати дію Composer</target>
+        <target state="final">Не вдалося виконати дію Composer</target>
       </trans-unit>
-      <trans-unit id="d3319c14f43f4be23a109610eca40cb4">
+      <trans-unit id="d3319c14f43f4be23a109610eca40cb4" approved="yes">
         <source>Выполнение dump-autoload…</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Виконання команди dump-autoload…</target>
+        <target state="final">Виконання команди dump-autoload…</target>
       </trans-unit>
-      <trans-unit id="7fb1beef1320a88b22061ae45ad1fc0e">
+      <trans-unit id="7fb1beef1320a88b22061ae45ad1fc0e" approved="yes">
         <source>Не удалось выполнить dump-autoload</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Не вдалося виконати dump-autoload</target>
+        <target state="final">Не вдалося виконати dump-autoload</target>
       </trans-unit>
-      <trans-unit id="782f99cef267396297f309826350cedd">
+      <trans-unit id="782f99cef267396297f309826350cedd" approved="yes">
         <source>Metro UI недоступен</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Metro UI недоступний</target>
+        <target state="final">Metro UI недоступний</target>
       </trans-unit>
-      <trans-unit id="35248488a3784ff504af411cca7c08dc">
+      <trans-unit id="35248488a3784ff504af411cca7c08dc" approved="yes">
         <source>Не удалось открыть диалог</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Не вдалося відкрити діалогове вікно</target>
+        <target state="final">Не вдалося відкрити діалогове вікно</target>
       </trans-unit>
-      <trans-unit id="56fe50fcb17c93e9b59e8bed5e1c2d0f">
+      <trans-unit id="56fe50fcb17c93e9b59e8bed5e1c2d0f" approved="yes">
         <source>Сеть или сервер недоступен</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Мережа або сервер недоступні</target>
+        <target state="final">Мережа або сервер недоступні</target>
       </trans-unit>
-      <trans-unit id="36b91b4161cbc171a5c6dd97e782cb36">
+      <trans-unit id="36b91b4161cbc171a5c6dd97e782cb36" approved="yes">
         <source>Сервер вернул не-JSON ответ</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Сервер повернув відповідь у форматі, відмінному від JSON</target>
+        <target state="final">Сервер повернув відповідь у форматі, відмінному від JSON</target>
       </trans-unit>
-      <trans-unit id="4375f421fb9a9e20f9e0f947b914de8a">
+      <trans-unit id="4375f421fb9a9e20f9e0f947b914de8a" approved="yes">
         <source>Не удалось разобрать JSON-ответ</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Не вдалося розібрати відповідь у форматі JSON</target>
+        <target state="final">Не вдалося розібрати відповідь у форматі JSON</target>
       </trans-unit>
-      <trans-unit id="2a0870ed61058c4836a50ef7422a2560">
+      <trans-unit id="2a0870ed61058c4836a50ef7422a2560" approved="yes">
         <source>Ожидался FormData</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Очікувався FormData</target>
+        <target state="final">Очікувався FormData</target>
       </trans-unit>
-      <trans-unit id="cb519198416d2e54588cd852c3a79c6b">
+      <trans-unit id="cb519198416d2e54588cd852c3a79c6b" approved="yes">
         <source>Сетевая ошибка</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Мережева помилка</target>
+        <target state="final">Мережева помилка</target>
       </trans-unit>
-      <trans-unit id="07a1962e89665f29033d9874339f8a2a">
+      <trans-unit id="07a1962e89665f29033d9874339f8a2a" approved="yes">
         <source>Файл {file} создан</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-tm">Файл {file} створено</target>
+        <target state="final">Файл {file} створено</target>
       </trans-unit>
-      <trans-unit id="861b48f1f3978ee321ec45c1192ca940">
+      <trans-unit id="861b48f1f3978ee321ec45c1192ca940" approved="yes">
         <source>Открыть на сайте</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-tm">Відкрити на сайті</target>
+        <target state="final">Відкрити на сайті</target>
       </trans-unit>
-      <trans-unit id="4bfc89372e33e86e0decd6b612ac04e3">
+      <trans-unit id="4bfc89372e33e86e0decd6b612ac04e3" approved="yes">
         <source>Плагин «{name}» был создан</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Плагін «{name}» було створено</target>
+        <target state="final">Плагін «{name}» було створено</target>
       </trans-unit>
-      <trans-unit id="27059278a7af90ca2004a9f8a1be9212">
+      <trans-unit id="27059278a7af90ca2004a9f8a1be9212" approved="yes">
         <source>Плагин не был создан!</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-tm">Плагін не був створений!</target>
+        <target state="final">Плагін не був створений!</target>
       </trans-unit>
-      <trans-unit id="365552bb70b76fe898fc974d8c5884a5">
+      <trans-unit id="365552bb70b76fe898fc974d8c5884a5" approved="yes">
         <source>Проверка ресурсов…</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Перевірка ресурсів…</target>
+        <target state="final">Перевірка ресурсів…</target>
       </trans-unit>
-      <trans-unit id="9a53302738e7a371d8f3f48e4d7fc17c">
+      <trans-unit id="9a53302738e7a371d8f3f48e4d7fc17c" approved="yes">
         <source>Сравнение локальных файлов с сервером разработчика</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Порівняння локальних файлів із сервером розробника</target>
+        <target state="final">Порівняння локальних файлів із сервером розробника</target>
       </trans-unit>
-      <trans-unit id="33e361ca74c6a9ed9db541c1175beefc">
+      <trans-unit id="33e361ca74c6a9ed9db541c1175beefc" approved="yes">
         <source>Не удалось проверить ресурсы</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Не вдалося перевірити ресурси</target>
+        <target state="final">Не вдалося перевірити ресурси</target>
       </trans-unit>
-      <trans-unit id="876621a234a5cac345245e1a33c16db6">
+      <trans-unit id="876621a234a5cac345245e1a33c16db6" approved="yes">
         <source>Повторите попытку позже</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Спробуйте ще раз пізніше</target>
+        <target state="final">Спробуйте ще раз пізніше</target>
       </trans-unit>
-      <trans-unit id="43d5186d2dedf9d1f12f6f1758b66a88">
+      <trans-unit id="43d5186d2dedf9d1f12f6f1758b66a88" approved="yes">
         <source>Все ресурсы актуальны</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Усі ресурси є актуальними</target>
+        <target state="final">Усі ресурси є актуальними</target>
       </trans-unit>
-      <trans-unit id="5b07d4f5203503d2082e38820221d7e6">
+      <trans-unit id="5b07d4f5203503d2082e38820221d7e6" approved="yes">
         <source>На сервере: {remote}, локально: {local}</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">На сервері: {remote}, локально: {local}</target>
+        <target state="final">На сервері: {remote}, локально: {local}</target>
       </trans-unit>
-      <trans-unit id="0caaff865c32af5d96b02ca685c1dd0b">
+      <trans-unit id="0caaff865c32af5d96b02ca685c1dd0b" approved="yes">
         <source>Обнаружены расхождения ресурсов</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Виявлено розбіжності у використанні ресурсів</target>
+        <target state="final">Виявлено розбіжності у використанні ресурсів</target>
       </trans-unit>
-      <trans-unit id="d7279895ac16f823d5e6fb37a45f2624">
+      <trans-unit id="d7279895ac16f823d5e6fb37a45f2624" approved="yes">
         <source>Отличается файлов: {count} (на сервере: {remote}, локально: {local})</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Різниця у файлах: {count} (на сервері: {remote}, локально: {local})</target>
+        <target state="final">Різниця у файлах: {count} (на сервері: {remote}, локально: {local})</target>
       </trans-unit>
-      <trans-unit id="db5f55c14912a071887b91510eb9f39c">
+      <trans-unit id="db5f55c14912a071887b91510eb9f39c" approved="yes">
         <source>Подробнее</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Детальніше</target>
+        <target state="final">Детальніше</target>
       </trans-unit>
-      <trans-unit id="19f66e8e3e5b3ab87deff28b9005c0d3">
+      <trans-unit id="19f66e8e3e5b3ab87deff28b9005c0d3" approved="yes">
         <source>Ресурсы</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Ресурси</target>
+        <target state="final">Ресурси</target>
       </trans-unit>
-      <trans-unit id="766ac4bfdb5bc1104672c7028bd171f5">
+      <trans-unit id="766ac4bfdb5bc1104672c7028bd171f5" approved="yes">
         <source>Отличается файлов: {count}</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Кількість файлів: {count}</target>
+        <target state="final">Кількість файлів: {count}</target>
       </trans-unit>
-      <trans-unit id="ecec2c0ddf48adc1e55e56c84cabdd79">
+      <trans-unit id="ecec2c0ddf48adc1e55e56c84cabdd79" approved="yes">
         <source>Все файлы ресурсов совпадают с сервером разработчика.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Усі файли ресурсів збігаються з сервером розробника.</target>
+        <target state="final">Усі файли ресурсів збігаються з сервером розробника.</target>
       </trans-unit>
-      <trans-unit id="11de90b8bd3c5ec77367e62c6c250de5">
+      <trans-unit id="11de90b8bd3c5ec77367e62c6c250de5" approved="yes">
         <source>Требуют установки</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-tm">Потребують встановлення</target>
+        <target state="final">Потребують встановлення</target>
       </trans-unit>
-      <trans-unit id="947a01e04969876af12db78482a0102d">
+      <trans-unit id="947a01e04969876af12db78482a0102d" approved="yes">
         <source>Требуют обновления</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-tm">Потребують оновлення</target>
+        <target state="final">Потребують оновлення</target>
       </trans-unit>
-      <trans-unit id="0c827e8033147a197b7e8d0fdbbffb4c">
+      <trans-unit id="0c827e8033147a197b7e8d0fdbbffb4c" approved="yes">
         <source>Заменить все</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Замінити всі</target>
+        <target state="final">Замінити всі</target>
       </trans-unit>
-      <trans-unit id="cba368aa4e4d54e0e2fc9e53136c3216">
+      <trans-unit id="cba368aa4e4d54e0e2fc9e53136c3216" approved="yes">
         <source>Заменить изменённые</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Замінити змінені</target>
+        <target state="final">Замінити змінені</target>
       </trans-unit>
-      <trans-unit id="77a209d6357fb19e7312a1ee8e9e8cc0">
+      <trans-unit id="77a209d6357fb19e7312a1ee8e9e8cc0" approved="yes">
         <source>Расхождения ресурсов</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Розбіжності у ресурсах</target>
+        <target state="final">Розбіжності у ресурсах</target>
       </trans-unit>
-      <trans-unit id="4c7ec82198facb9847c90f4b4b0a24b4">
+      <trans-unit id="4c7ec82198facb9847c90f4b4b0a24b4" approved="yes">
         <source>Проверка ресурсов</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Перевірка ресурсів</target>
+        <target state="final">Перевірка ресурсів</target>
       </trans-unit>
-      <trans-unit id="96f0f927a5f0c6a88640eab13f8687a2">
+      <trans-unit id="96f0f927a5f0c6a88640eab13f8687a2" approved="yes">
         <source>Синхронизация</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Синхронізація</target>
+        <target state="final">Синхронізація</target>
       </trans-unit>
-      <trans-unit id="dc6b492e62f66eb9eccebb4e3f5b4402">
+      <trans-unit id="dc6b492e62f66eb9eccebb4e3f5b4402" approved="yes">
         <source>Загрузка файлов ресурсов…</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Завантаження файлів ресурсів…</target>
+        <target state="final">Завантаження файлів ресурсів…</target>
       </trans-unit>
-      <trans-unit id="911a987de5d843c7d1e122b3e73abde4">
+      <trans-unit id="911a987de5d843c7d1e122b3e73abde4" approved="yes">
         <source>Текущая версия: v{version}</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Поточна версія: v{version}</target>
+        <target state="final">Поточна версія: v{version}</target>
       </trans-unit>
-      <trans-unit id="8ac5d56f3ac89de9f11852ce94731b2b">
+      <trans-unit id="8ac5d56f3ac89de9f11852ce94731b2b" approved="yes">
         <source>Обновлено: {date}</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Оновлено: {date}</target>
+        <target state="final">Оновлено: {date}</target>
       </trans-unit>
-      <trans-unit id="559e725e9699aeca8c191d20b5f1ef60">
+      <trans-unit id="559e725e9699aeca8c191d20b5f1ef60" approved="yes">
         <source>Доступна новая версия</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Доступна нова версія</target>
+        <target state="final">Доступна нова версія</target>
       </trans-unit>
-      <trans-unit id="5dad7b0a025be1b1dd97ed9bae68e48b">
+      <trans-unit id="5dad7b0a025be1b1dd97ed9bae68e48b" approved="yes">
         <source>Скачать</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-tm">Завантажити</target>
+        <target state="final">Завантажити</target>
       </trans-unit>
-      <trans-unit id="2af0fc0910f1b139829ecf56b0274f11">
+      <trans-unit id="2af0fc0910f1b139829ecf56b0274f11" approved="yes">
         <source>Не удалось проверить версию</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Не вдалося перевірити версію</target>
+        <target state="final">Не вдалося перевірити версію</target>
       </trans-unit>
-      <trans-unit id="71d8f10f78db5722acbfb8c4d0a0d4e7">
+      <trans-unit id="71d8f10f78db5722acbfb8c4d0a0d4e7" approved="yes">
         <source>Не удалось синхронизировать пакеты с БД</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Не вдалося синхронізувати пакети з БД</target>
+        <target state="final">Не вдалося синхронізувати пакети з БД</target>
       </trans-unit>
-      <trans-unit id="494ae75f14e03467159934e085c69eba">
+      <trans-unit id="494ae75f14e03467159934e085c69eba" approved="yes">
         <source>Текст скопирован в буфер обмена</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Текст скопійовано до буфера обміну</target>
+        <target state="final">Текст скопійовано до буфера обміну</target>
       </trans-unit>
-      <trans-unit id="05ff06965fe69fe596819c30e3422f72">
+      <trans-unit id="05ff06965fe69fe596819c30e3422f72" approved="yes">
         <source>Текст выделен — используйте Ctrl+C</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Текст виділено — скористайтеся комбінацією клавіш Ctrl+C</target>
+        <target state="final">Текст виділено — скористайтеся комбінацією клавіш Ctrl+C</target>
       </trans-unit>
-      <trans-unit id="54f3a404e75a886c4b44101403de4206">
+      <trans-unit id="54f3a404e75a886c4b44101403de4206" approved="yes">
         <source>Не удалось удалить запись</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Не вдалося видалити запис</target>
+        <target state="final">Не вдалося видалити запис</target>
       </trans-unit>
-      <trans-unit id="29b2d9e4f5dc76f5b0288896055e7833">
+      <trans-unit id="29b2d9e4f5dc76f5b0288896055e7833" approved="yes">
         <source>Модуль Admin инициализирован</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Модуль Admin ініціалізовано</target>
+        <target state="final">Модуль Admin ініціалізовано</target>
       </trans-unit>
-      <trans-unit id="6cfff539a39a7ced31d046ca282675df">
+      <trans-unit id="6cfff539a39a7ced31d046ca282675df" approved="yes">
         <source>Панель</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Панель</target>
+        <target state="final">Панель</target>
       </trans-unit>
-      <trans-unit id="6b961afd635bed9fc64045bd99367d9d">
+      <trans-unit id="6b961afd635bed9fc64045bd99367d9d" approved="yes">
         <source>Включено</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Увімкнено</target>
+        <target state="final">Увімкнено</target>
       </trans-unit>
-      <trans-unit id="65f433db41656ea6a36513660f4c1ddf">
+      <trans-unit id="65f433db41656ea6a36513660f4c1ddf" approved="yes">
         <source>Установка всех пакетов из composer.json…</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Встановлення всіх пакетів із composer.json…</target>
+        <target state="final">Встановлення всіх пакетів із composer.json…</target>
       </trans-unit>
-      <trans-unit id="659627d9f8e6e058239d74d1bc8f4516">
+      <trans-unit id="659627d9f8e6e058239d74d1bc8f4516" approved="yes">
         <source>Пожалуйста, подождите, идёт обработка…</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Будь ласка, зачекайте, триває обробка…</target>
+        <target state="final">Будь ласка, зачекайте, триває обробка…</target>
       </trans-unit>
-      <trans-unit id="0b4bb442cf6cb1b69fd4a98388244173">
+      <trans-unit id="0b4bb442cf6cb1b69fd4a98388244173" approved="yes">
         <source>Сохраняем изменения, пожалуйста подождите…</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Зберігаємо зміни, будь ласка, зачекайте…</target>
+        <target state="final">Зберігаємо зміни, будь ласка, зачекайте…</target>
       </trans-unit>
-      <trans-unit id="8632c8dc9f5894f26504166dbef2f8ca">
+      <trans-unit id="8632c8dc9f5894f26504166dbef2f8ca" approved="yes">
         <source>Выполняем запрос, пожалуйста подождите…</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Виконуємо запит, будь ласка, зачекайте…</target>
+        <target state="final">Виконуємо запит, будь ласка, зачекайте…</target>
       </trans-unit>
-      <trans-unit id="e9666d81e24a38994c5ffdc594673ce0">
+      <trans-unit id="e9666d81e24a38994c5ffdc594673ce0" approved="yes">
         <source>Загружаем данные, пожалуйста подождите…</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Завантажуємо дані, будь ласка, зачекайте…</target>
+        <target state="final">Завантажуємо дані, будь ласка, зачекайте…</target>
       </trans-unit>
-      <trans-unit id="3bfa3edd78fe0ed37287fbdabfd1f8c1">
+      <trans-unit id="3bfa3edd78fe0ed37287fbdabfd1f8c1" approved="yes">
         <source>Установить все из composer.json</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Встановити все з файлу composer.json</target>
+        <target state="final">Встановити все з файлу composer.json</target>
       </trans-unit>
-      <trans-unit id="3f43041a76b80ed9f9f297b3c3661ec9">
+      <trans-unit id="3f43041a76b80ed9f9f297b3c3661ec9" approved="yes">
         <source>Одна команда composer install — все зависимости из файла, не по одному пакету.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Один наказ composer install — усі залежності з файлу, а не по одному пакету.</target>
+        <target state="final">Один наказ composer install — усі залежності з файлу, а не по одному пакету.</target>
       </trans-unit>
-      <trans-unit id="3b2097914379b13085e21ebad9157ae8">
+      <trans-unit id="3b2097914379b13085e21ebad9157ae8" approved="yes">
         <source>Все пакеты из composer.json</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Усі пакети з composer.json</target>
+        <target state="final">Усі пакети з composer.json</target>
       </trans-unit>
-      <trans-unit id="bac5b4b04bde8aee5e5320bfee8bd3d7">
+      <trans-unit id="bac5b4b04bde8aee5e5320bfee8bd3d7" approved="yes">
         <source>Недостаточно прав</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Недостатньо прав</target>
+        <target state="final">Недостатньо прав</target>
       </trans-unit>
-      <trans-unit id="cb94f80662910b312ca50884ca9a3304">
+      <trans-unit id="cb94f80662910b312ca50884ca9a3304" approved="yes">
         <source>Неизвестное направление сортировки: {dir}</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Невідомий напрямок сортування: {dir}</target>
+        <target state="final">Невідомий напрямок сортування: {dir}</target>
       </trans-unit>
-      <trans-unit id="e5fff5eda785d6b3e41d9091a7baac13">
+      <trans-unit id="e5fff5eda785d6b3e41d9091a7baac13" approved="yes">
         <source>mod манифеста не может быть пустым</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Параметр manifest не може бути порожнім</target>
+        <target state="final">Параметр manifest не може бути порожнім</target>
       </trans-unit>
-      <trans-unit id="a813022c24444e31b28ac7ca80fa9032">
+      <trans-unit id="a813022c24444e31b28ac7ca80fa9032" approved="yes">
         <source>Некорректный manifest.php в «{dir}» — модуль пропущен</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Неправильний файл manifest.php у «{dir}» — модуль пропущено</target>
+        <target state="final">Неправильний файл manifest.php у «{dir}» — модуль пропущено</target>
       </trans-unit>
-      <trans-unit id="a79785c9aaffb6d577c2729a924a0efe">
+      <trans-unit id="a79785c9aaffb6d577c2729a924a0efe" approved="yes">
         <source>Манифест без mod в каталоге «{dir}» пропущен</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Маніфест без mod у каталозі «{dir}» пропущено</target>
+        <target state="final">Маніфест без mod у каталозі «{dir}» пропущено</target>
       </trans-unit>
-      <trans-unit id="bd9d5fdfe0ff92cb8830921aa343cafa">
+      <trans-unit id="bd9d5fdfe0ff92cb8830921aa343cafa" approved="yes">
         <source>Дубликат mod «{mod}»: каталог «{prev}» вытеснен «{next}» (побеждает последний)</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Дублікат модифікації «{mod}»: каталог «{prev}» замінено на «{next}» (перевагу має останній)</target>
+        <target state="final">Дублікат модифікації «{mod}»: каталог «{prev}» замінено на «{next}» (перевагу має останній)</target>
       </trans-unit>
-      <trans-unit id="359250bef6d309bad58cf066c405970d">
+      <trans-unit id="359250bef6d309bad58cf066c405970d" approved="yes">
         <source>Ошибка манифеста «{dir}»: {msg}</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Помилка маніфесту «{dir}»: {msg}</target>
+        <target state="final">Помилка маніфесту «{dir}»: {msg}</target>
       </trans-unit>
-      <trans-unit id="2e699ea2b673d16f58ac9305ded3bfe9">
+      <trans-unit id="2e699ea2b673d16f58ac9305ded3bfe9" approved="yes">
         <source>Хеш не совпал: {manifestKey}</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Хеш не збігся: {manifestKey}</target>
+        <target state="final">Хеш не збігся: {manifestKey}</target>
       </trans-unit>
-      <trans-unit id="8ffe1fdaad15955a2ff7af46529fba13">
+      <trans-unit id="8ffe1fdaad15955a2ff7af46529fba13" approved="yes">
         <source>Не удалось заменить файл: {targetPath}</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Не вдалося замінити файл: {targetPath}</target>
+        <target state="final">Не вдалося замінити файл: {targetPath}</target>
       </trans-unit>
-      <trans-unit id="bc0207715adc4fba10e03bcad96b4e59">
+      <trans-unit id="bc0207715adc4fba10e03bcad96b4e59" approved="yes">
         <source>Пакет devcraftclub/dev-tools не установлен: файловый кэш отключён до composer install.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Пакет devcraftclub/dev-tools не встановлено: файловий кеш вимкнено до виконання команди composer install.</target>
+        <target state="final">Пакет devcraftclub/dev-tools не встановлено: файловий кеш вимкнено до виконання команди composer install.</target>
       </trans-unit>
-      <trans-unit id="ab7bdeb7cdfd483ccdd0123c509bccd5">
+      <trans-unit id="ab7bdeb7cdfd483ccdd0123c509bccd5" approved="yes">
         <source>Не удалось загрузить манифесты для PSR-4: {msg}</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Не вдалося завантажити маніфести для PSR-4: {msg}</target>
+        <target state="final">Не вдалося завантажити маніфести для PSR-4: {msg}</target>
       </trans-unit>
-      <trans-unit id="c7f318cce51e51718b46ad3fa6b6667c">
+      <trans-unit id="c7f318cce51e51718b46ad3fa6b6667c" approved="yes">
         <source>PSR-4 модуля «{mod}»: {msg}</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">PSR-4 модуля «{mod}»: {msg}</target>
+        <target state="final">PSR-4 модуля «{mod}»: {msg}</target>
       </trans-unit>
-      <trans-unit id="dfa776d62af86a62e39d98b7e95f68e7">
+      <trans-unit id="dfa776d62af86a62e39d98b7e95f68e7" approved="yes">
         <source>PSR-4: каталог модуля «{mod}» недоступен: {path}</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">PSR-4: каталог модуля «{mod}» недоступний: {path}</target>
+        <target state="final">PSR-4: каталог модуля «{mod}» недоступний: {path}</target>
       </trans-unit>
-      <trans-unit id="f0dda55bdf7ef293e66010ff78a4595d">
+      <trans-unit id="f0dda55bdf7ef293e66010ff78a4595d" approved="yes">
         <source>Не удалось сохранить настройки</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Не вдалося зберегти налаштування</target>
+        <target state="final">Не вдалося зберегти налаштування</target>
       </trans-unit>
-      <trans-unit id="6a1fdb2ca3074d928589076e7b4b3147">
+      <trans-unit id="6a1fdb2ca3074d928589076e7b4b3147" approved="yes">
         <source>Метод требует значение</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Метод вимагає значення</target>
+        <target state="final">Метод вимагає значення</target>
       </trans-unit>
-      <trans-unit id="e6c35ebc336cd5a8b7589ca6e848decd">
+      <trans-unit id="e6c35ebc336cd5a8b7589ca6e848decd" approved="yes">
         <source>QueryBuilder поддерживает только равенства; несовместимые условия: {list}</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">QueryBuilder підтримує лише оператори рівності; несумісні умови: {list}</target>
+        <target state="final">QueryBuilder підтримує лише оператори рівності; несумісні умови: {list}</target>
       </trans-unit>
-      <trans-unit id="532a374ce013064b90615757d6ca0ce5">
+      <trans-unit id="532a374ce013064b90615757d6ca0ce5" approved="yes">
         <source>TableQuery принимает только равенства; условие «{column}» составное</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">TableQuery приймає лише рівності; умова «{column}» є складеною</target>
+        <target state="final">TableQuery приймає лише рівності; умова «{column}» є складеною</target>
       </trans-unit>
-      <trans-unit id="165ee5ca70cd893a01edf6f4bf478a87">
+      <trans-unit id="165ee5ca70cd893a01edf6f4bf478a87" approved="yes">
         <source>Нельзя выполнить операцию: не задан первичный ключ.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Неможливо виконати операцію: не вказано первинний ключ.</target>
+        <target state="final">Неможливо виконати операцію: не вказано первинний ключ.</target>
       </trans-unit>
-      <trans-unit id="ec8f078b0e47ed20077dfba901420acd">
+      <trans-unit id="ec8f078b0e47ed20077dfba901420acd" approved="yes">
         <source>Неизвестная колонка «{column}» для таблицы {table}</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Невідома колонка «{column}» для таблиці {table}</target>
+        <target state="final">Невідома колонка «{column}» для таблиці {table}</target>
       </trans-unit>
-      <trans-unit id="3058f2b572e0ec900ab2160688e8657f">
+      <trans-unit id="3058f2b572e0ec900ab2160688e8657f" approved="yes">
         <source>Нет права «{action}» на таблицу «{table}»</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Немає права «{action}» на таблицю «{table}»</target>
+        <target state="final">Немає права «{action}» на таблицю «{table}»</target>
       </trans-unit>
-      <trans-unit id="22a74e1be402b6eba8e760e918ca8769">
+      <trans-unit id="22a74e1be402b6eba8e760e918ca8769" approved="yes">
         <source>Неизвестный метод</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Невідомий метод</target>
+        <target state="final">Невідомий метод</target>
       </trans-unit>
-      <trans-unit id="33c042517a0e43e7fa42ef0450ab55ca">
+      <trans-unit id="33c042517a0e43e7fa42ef0450ab55ca" approved="yes">
         <source>Правка записи</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Редагування запису</target>
+        <target state="final">Редагування запису</target>
       </trans-unit>
-      <trans-unit id="7a1120532aa97273a04050fa34e867ec">
+      <trans-unit id="7a1120532aa97273a04050fa34e867ec" approved="yes">
         <source>Источник</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Джерело</target>
+        <target state="final">Джерело</target>
       </trans-unit>
-      <trans-unit id="d3ce1b51ae167809b50da863f1450be8">
+      <trans-unit id="d3ce1b51ae167809b50da863f1450be8" approved="yes">
         <source>авто</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">авто</target>
+        <target state="final">авто</target>
       </trans-unit>
-      <trans-unit id="937a2dd685f39edbdf869cbaca88cf5f">
+      <trans-unit id="937a2dd685f39edbdf869cbaca88cf5f" approved="yes">
         <source>Назад к списку</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Назад до списку</target>
+        <target state="final">Назад до списку</target>
       </trans-unit>
-      <trans-unit id="987b33c664dce148f1d17f6eb9ab3e79">
+      <trans-unit id="987b33c664dce148f1d17f6eb9ab3e79" approved="yes">
         <source>Отмена</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-tm">Скасувати</target>
+        <target state="final">Скасувати</target>
       </trans-unit>
-      <trans-unit id="660f855f65d26e82b32382ce7594686d">
+      <trans-unit id="660f855f65d26e82b32382ce7594686d" approved="yes">
         <source>В таблице отображаются пакеты из composer.json и manifest модулей. Обязательные пакеты (hardRequired) помечены в колонке «Обязательный». Если чего-то не хватает — сверху строка «Установить все» (composer install).</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">У таблиці відображаються пакети з файлів composer.json та manifest модулів. Обов’язкові пакети (hardRequired) позначені у стовпці «Обов’язковий». Якщо чогось бракує — зверху є рядок «Встановити все» (composer install).</target>
+        <target state="final">У таблиці відображаються пакети з файлів composer.json та manifest модулів. Обов’язкові пакети (hardRequired) позначені у стовпці «Обов’язковий». Якщо чогось бракує — зверху є рядок «Встановити все» (composer install).</target>
       </trans-unit>
-      <trans-unit id="5eba283b81890978e67f4aa96dde1724">
+      <trans-unit id="5eba283b81890978e67f4aa96dde1724" approved="yes">
         <source>Добавить</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Додати</target>
+        <target state="final">Додати</target>
       </trans-unit>
-      <trans-unit id="e7e466c4aca17e01d9b8c2efffb081f6">
+      <trans-unit id="e7e466c4aca17e01d9b8c2efffb081f6" approved="yes">
         <source>Meta name/content для head. Автозаписи нельзя удалить — только выключить. Порядок — за ручку слева.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Meta name/content для head. Автозаписи не можна видалити — лише вимкнути. Порядок — за ручку зліва.</target>
+        <target state="final">Meta name/content для head. Автозаписи не можна видалити — лише вимкнути. Порядок — за ручку зліва.</target>
       </trans-unit>
-      <trans-unit id="4052a506d6d3d093770c628f47321839">
+      <trans-unit id="4052a506d6d3d093770c628f47321839" approved="yes">
         <source>При активном фильтре порядок не меняется — сначала снимите правила.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">При активному фільтрі порядок не змінюється — спочатку видаліть правила.</target>
+        <target state="final">При активному фільтрі порядок не змінюється — спочатку видаліть правила.</target>
       </trans-unit>
-      <trans-unit id="b1affa8c217f764378b64f16e7b002f5">
+      <trans-unit id="b1affa8c217f764378b64f16e7b002f5" approved="yes">
         <source>Имя (name)</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Ім'я (name)</target>
+        <target state="final">Ім'я (name)</target>
       </trans-unit>
-      <trans-unit id="4340becc14dc4e969a3fd0c087af7b30">
+      <trans-unit id="4340becc14dc4e969a3fd0c087af7b30" approved="yes">
         <source>Содержимое</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Зміст</target>
+        <target state="final">Зміст</target>
       </trans-unit>
-      <trans-unit id="318150c53b2ec43a3ffef0f443596df1">
+      <trans-unit id="318150c53b2ec43a3ffef0f443596df1" approved="yes">
         <source>Активен</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Активний</target>
+        <target state="final">Активний</target>
       </trans-unit>
-      <trans-unit id="fb3df31bf52df6c142a279ecdb6dd94c">
+      <trans-unit id="fb3df31bf52df6c142a279ecdb6dd94c" approved="yes">
         <source>Действия</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Дії</target>
+        <target state="final">Дії</target>
       </trans-unit>
-      <trans-unit id="7df152e793f12927e74d67bb3f8e4286">
+      <trans-unit id="7df152e793f12927e74d67bb3f8e4286" approved="yes">
         <source>Перетащить</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Перетягнути</target>
+        <target state="final">Перетягнути</target>
       </trans-unit>
-      <trans-unit id="47e2436e5560837160a70c64466ea22b">
+      <trans-unit id="47e2436e5560837160a70c64466ea22b" approved="yes">
         <source>Изменить</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-tm">Изменить</target>
+        <target state="final">Изменить</target>
       </trans-unit>
-      <trans-unit id="a8482fbc461eec86c430e3f0bf788d2e">
+      <trans-unit id="a8482fbc461eec86c430e3f0bf788d2e" approved="yes">
         <source>Пока нет записей</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Поки що немає записів</target>
+        <target state="final">Поки що немає записів</target>
       </trans-unit>
-      <trans-unit id="28dc2b45dd41e1f081788c0d3ccbce50">
+      <trans-unit id="28dc2b45dd41e1f081788c0d3ccbce50" approved="yes">
         <source>Перетащите строки за ручку слева. Автозаписи нельзя удалить — только выключить.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Перетягніть рядки за ручку зліва. Автозаписи не можна видалити — лише вимкнути.</target>
+        <target state="final">Перетягніть рядки за ручку зліва. Автозаписи не можна видалити — лише вимкнути.</target>
       </trans-unit>
-      <trans-unit id="d81fbd569d6b472f7409c1691c0cb9fc">
+      <trans-unit id="d81fbd569d6b472f7409c1691c0cb9fc" approved="yes">
         <source>Метка</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Мітка</target>
+        <target state="final">Мітка</target>
       </trans-unit>
-      <trans-unit id="e06a5354f0dfac4ed207e1395c53d258">
+      <trans-unit id="e06a5354f0dfac4ed207e1395c53d258" approved="yes">
         <source>только выкл.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">лише вимк.</target>
+        <target state="final">лише вимк.</target>
       </trans-unit>
-      <trans-unit id="330d05257aab70e6ba73974bc0bcdcce">
+      <trans-unit id="330d05257aab70e6ba73974bc0bcdcce" approved="yes">
         <source>Правка заголовка</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Редагування заголовка</target>
+        <target state="final">Редагування заголовка</target>
       </trans-unit>
-      <trans-unit id="d1227a44b07d793ba8fafaf61c853e87">
+      <trans-unit id="d1227a44b07d793ba8fafaf61c853e87" approved="yes">
         <source>Обновлено</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Оновлено</target>
+        <target state="final">Оновлено</target>
       </trans-unit>
-      <trans-unit id="9225d38a589d5a9009adda33154600c4">
+      <trans-unit id="9225d38a589d5a9009adda33154600c4" approved="yes">
         <source>Порядок сохранён</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Порядок збережено</target>
+        <target state="final">Порядок збережено</target>
       </trans-unit>
-      <trans-unit id="f2c85e04f11bdaea5c5073a9271267e8">
+      <trans-unit id="f2c85e04f11bdaea5c5073a9271267e8" approved="yes">
         <source>Желаемый порядок скорректирован из‑за зависимостей между записями</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Бажаний порядок було скориговано через взаємозалежності між записами</target>
+        <target state="final">Бажаний порядок було скориговано через взаємозалежності між записами</target>
       </trans-unit>
-      <trans-unit id="a35b3c10fe0d20db5c971e119268d01e">
+      <trans-unit id="a35b3c10fe0d20db5c971e119268d01e" approved="yes">
         <source>Установить все</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Встановити все</target>
+        <target state="final">Встановити все</target>
       </trans-unit>
-      <trans-unit id="52238732be1d66d49178fd955bc406e4">
+      <trans-unit id="52238732be1d66d49178fd955bc406e4" approved="yes">
         <source>Демо-раздел quickstart</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Демо-розділ quickstart</target>
+        <target state="final">Демо-розділ quickstart</target>
       </trans-unit>
-      <trans-unit id="22d3aaccc5bd246d16175900133d0345">
+      <trans-unit id="22d3aaccc5bd246d16175900133d0345" approved="yes">
         <source>Некорректный тип ресурса</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Неправильний тип ресурсу</target>
+        <target state="final">Неправильний тип ресурсу</target>
       </trans-unit>
-      <trans-unit id="69ef837668689b1d47bfdb0262967923">
+      <trans-unit id="69ef837668689b1d47bfdb0262967923" approved="yes">
         <source>Автозапись нельзя редактировать как ручную</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Автозапис не можна редагувати як ручний</target>
+        <target state="final">Автозапис не можна редагувати як ручний</target>
       </trans-unit>
-      <trans-unit id="61192ac6d34e3216c8293d41fb61d0fd">
+      <trans-unit id="61192ac6d34e3216c8293d41fb61d0fd" approved="yes">
         <source>Укажите локальный путь или внешний URL</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Вкажіть локальний шлях або зовнішню URL-адресу</target>
+        <target state="final">Вкажіть локальний шлях або зовнішню URL-адресу</target>
       </trans-unit>
-      <trans-unit id="920e6fa1eff8446e0ddb6bb9634d219b">
+      <trans-unit id="920e6fa1eff8446e0ddb6bb9634d219b" approved="yes">
         <source>Путь не должен содержать ..</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Шлях не повинен містити ..</target>
+        <target state="final">Шлях не повинен містити ..</target>
       </trans-unit>
-      <trans-unit id="475be5f8f973a7f03c76810ed04f32c3">
+      <trans-unit id="475be5f8f973a7f03c76810ed04f32c3" approved="yes">
         <source>Активная запись с таким путём уже существует</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Активний запис із таким шляхом уже існує</target>
+        <target state="final">Активний запис із таким шляхом уже існує</target>
       </trans-unit>
-      <trans-unit id="26ad87a962598852a1544a919c213d3b">
+      <trans-unit id="26ad87a962598852a1544a919c213d3b" approved="yes">
         <source>Автозапись нельзя удалить — только выключить</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Автозапис не можна видалити — лише вимкнути</target>
+        <target state="final">Автозапис не можна видалити — лише вимкнути</target>
       </trans-unit>
-      <trans-unit id="1057e38d9cbda3c4c35fa91f9b19bfe6">
+      <trans-unit id="1057e38d9cbda3c4c35fa91f9b19bfe6" approved="yes">
         <source>Неизвестный режим удаления</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Невідомий режим видалення</target>
+        <target state="final">Невідомий режим видалення</target>
       </trans-unit>
-      <trans-unit id="af2e35b75e311f5e7cac5d540822e1b2">
+      <trans-unit id="af2e35b75e311f5e7cac5d540822e1b2" approved="yes">
         <source>Автозаписи при удалении вместе не удаляются — только отвязываются</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Автозаписи під час видалення не видаляються разом — вони лише відв’язуються</target>
+        <target state="final">Автозаписи під час видалення не видаляються разом — вони лише відв’язуються</target>
       </trans-unit>
-      <trans-unit id="2bb0a69cb7bc48b29eeb53fb7653a1ca">
+      <trans-unit id="2bb0a69cb7bc48b29eeb53fb7653a1ca" approved="yes">
         <source>Моя страница</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Моя сторінка</target>
+        <target state="final">Моя сторінка</target>
       </trans-unit>
-      <trans-unit id="f02c02261662788bb90505e4777af605">
+      <trans-unit id="f02c02261662788bb90505e4777af605" approved="yes">
         <source>Новости за дату</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Новини за дату</target>
+        <target state="final">Новини за дату</target>
       </trans-unit>
-      <trans-unit id="c95a1e2de00ee86634e177aecca00aed">
+      <trans-unit id="c95a1e2de00ee86634e177aecca00aed" approved="yes">
         <source>Категория</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Категорія</target>
+        <target state="final">Категорія</target>
       </trans-unit>
-      <trans-unit id="8590d1284469ca243496bfc039047171">
+      <trans-unit id="8590d1284469ca243496bfc039047171" approved="yes">
         <source>Полная новость</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Повна новина</target>
+        <target state="final">Повна новина</target>
       </trans-unit>
-      <trans-unit id="bfc95980634bf529e8a406db2c842b31">
+      <trans-unit id="bfc95980634bf529e8a406db2c842b31" approved="yes">
         <source>Поиск</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-tm">Пошук</target>
+        <target state="final">Пошук</target>
       </trans-unit>
-      <trans-unit id="603e7f5fb95e1ad573015a5a12c347d8">
+      <trans-unit id="603e7f5fb95e1ad573015a5a12c347d8" approved="yes">
         <source>Поиск по доп. полю</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Пошук за додатковим полем</target>
+        <target state="final">Пошук за додатковим полем</target>
       </trans-unit>
-      <trans-unit id="10d660a5c0012887a5ba584eb0a4eead">
+      <trans-unit id="10d660a5c0012887a5ba584eb0a4eead" approved="yes">
         <source>Профиль пользователя</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Профіль користувача</target>
+        <target state="final">Профіль користувача</target>
       </trans-unit>
-      <trans-unit id="0b93f81293f084dbfa4dbe93a8280555">
+      <trans-unit id="0b93f81293f084dbfa4dbe93a8280555" approved="yes">
         <source>Регистрация</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Реєстрація</target>
+        <target state="final">Реєстрація</target>
       </trans-unit>
-      <trans-unit id="5e3753ce80a1394ad160591140abb966">
+      <trans-unit id="5e3753ce80a1394ad160591140abb966" approved="yes">
         <source>Статистика</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Статистика</target>
+        <target state="final">Статистика</target>
       </trans-unit>
-      <trans-unit id="4fd9ccbe36b8845c7c8d75e4e15586f2">
+      <trans-unit id="4fd9ccbe36b8845c7c8d75e4e15586f2" approved="yes">
         <source>Личные сообщения</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Особисті повідомлення</target>
+        <target state="final">Особисті повідомлення</target>
       </trans-unit>
-      <trans-unit id="0e2e04bd2885cdc169471ea2a113a43f">
+      <trans-unit id="0e2e04bd2885cdc169471ea2a113a43f" approved="yes">
         <source>Обратная связь</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Зворотний зв'язок</target>
+        <target state="final">Зворотний зв'язок</target>
       </trans-unit>
-      <trans-unit id="1e3fc78d38f5730e9cdc3d562fdc02ae">
+      <trans-unit id="1e3fc78d38f5730e9cdc3d562fdc02ae" approved="yes">
         <source>Закладки</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Закладки</target>
+        <target state="final">Закладки</target>
       </trans-unit>
-      <trans-unit id="50b0a4e6cd20cc3ea0c53102028509e7">
+      <trans-unit id="50b0a4e6cd20cc3ea0c53102028509e7" approved="yes">
         <source>Новые сообщения</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Нові повідомлення</target>
+        <target state="final">Нові повідомлення</target>
       </trans-unit>
-      <trans-unit id="cfcb0926524089afa2cab76df57daf6c">
+      <trans-unit id="cfcb0926524089afa2cab76df57daf6c" approved="yes">
         <source>Добавление новости</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Додати новину</target>
+        <target state="final">Додати новину</target>
       </trans-unit>
-      <trans-unit id="3d184219eab3c29303e21b120e8d14ff">
+      <trans-unit id="3d184219eab3c29303e21b120e8d14ff" approved="yes">
         <source>Последние новости</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Останні новини</target>
+        <target state="final">Останні новини</target>
       </trans-unit>
-      <trans-unit id="011d433689a8330fdbfbbfa9d76d228c">
+      <trans-unit id="011d433689a8330fdbfbbfa9d76d228c" approved="yes">
         <source>Последние комментарии</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Останні коментарі</target>
+        <target state="final">Останні коментарі</target>
       </trans-unit>
-      <trans-unit id="f490b86156968b0c43cbf28feefacd33">
+      <trans-unit id="f490b86156968b0c43cbf28feefacd33" approved="yes">
         <source>Восстановление пароля</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Відновлення пароля</target>
+        <target state="final">Відновлення пароля</target>
       </trans-unit>
-      <trans-unit id="2c1f1e22a714429f66f2ad99c2684376">
+      <trans-unit id="2c1f1e22a714429f66f2ad99c2684376" approved="yes">
         <source>Статическая страница</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Статична сторінка</target>
+        <target state="final">Статична сторінка</target>
       </trans-unit>
-      <trans-unit id="7ae8d67b7acb8c40955e9e2145ec2ffd">
+      <trans-unit id="7ae8d67b7acb8c40955e9e2145ec2ffd" approved="yes">
         <source>Каталог страниц</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Каталог сторінок</target>
+        <target state="final">Каталог сторінок</target>
       </trans-unit>
-      <trans-unit id="247b7f2096839122959890210d928770">
+      <trans-unit id="247b7f2096839122959890210d928770" approved="yes">
         <source>Облако тегов</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Хмара тегів</target>
+        <target state="final">Хмара тегів</target>
       </trans-unit>
-      <trans-unit id="1bf029833c1cc606f9ab75617ac1133a">
+      <trans-unit id="1bf029833c1cc606f9ab75617ac1133a" approved="yes">
         <source>Новости по тегу</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Новини за тегом</target>
+        <target state="final">Новини за тегом</target>
       </trans-unit>
-      <trans-unit id="03641635d3f4dc0ae19b7ba90887f3dd">
+      <trans-unit id="03641635d3f4dc0ae19b7ba90887f3dd" approved="yes">
         <source>Все новости</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Усі новини</target>
+        <target state="final">Усі новини</target>
       </trans-unit>
-      <trans-unit id="3276ac9e136c0f3e612f1c643c4ebd81">
+      <trans-unit id="3276ac9e136c0f3e612f1c643c4ebd81" approved="yes">
         <source>Разрешены только HTTPS URL</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Дозволено лише URL-адреси у форматі HTTPS</target>
+        <target state="final">Дозволено лише URL-адреси у форматі HTTPS</target>
       </trans-unit>
-      <trans-unit id="328e5369fee9171b47a1fe7ecd348425">
+      <trans-unit id="328e5369fee9171b47a1fe7ecd348425" approved="yes">
         <source>Некорректный URL</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Неправильний URL-адреса</target>
+        <target state="final">Неправильний URL-адреса</target>
       </trans-unit>
-      <trans-unit id="7bb797e2c84a1fdbcfd76d48b727da0e">
+      <trans-unit id="7bb797e2c84a1fdbcfd76d48b727da0e" approved="yes">
         <source>Не удалось загрузить файл по URL</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Не вдалося завантажити файл за посиланням</target>
+        <target state="final">Не вдалося завантажити файл за посиланням</target>
       </trans-unit>
-      <trans-unit id="4daec0c0705e7ae56570b0742e4bf35d">
+      <trans-unit id="4daec0c0705e7ae56570b0742e4bf35d" approved="yes">
         <source>Файл превышает лимит 2 МиБ</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Розмір файлу перевищує обмеження у 2 МБ</target>
+        <target state="final">Розмір файлу перевищує обмеження у 2 МБ</target>
       </trans-unit>
-      <trans-unit id="37c15e21bcbe078475b52a1a15c29b62">
+      <trans-unit id="37c15e21bcbe078475b52a1a15c29b62" approved="yes">
         <source>Не удалось создать каталог для внешних ресурсов</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Не вдалося створити каталог для зовнішніх ресурсів</target>
+        <target state="final">Не вдалося створити каталог для зовнішніх ресурсів</target>
       </trans-unit>
-      <trans-unit id="b074d06d3a042dc937506cdce96f7fae">
+      <trans-unit id="b074d06d3a042dc937506cdce96f7fae" approved="yes">
         <source>Недопустимый Content-Type для ресурса</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Недопустимий тип вмісту (Content-Type) для ресурсу</target>
+        <target state="final">Недопустимий тип вмісту (Content-Type) для ресурсу</target>
       </trans-unit>
-      <trans-unit id="29e9f1ab7523e971e34d63c8e1c2d84a">
+      <trans-unit id="29e9f1ab7523e971e34d63c8e1c2d84a" approved="yes">
         <source>Обнаружен цикл зависимостей — сохранение отменено</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Виявлено цикл залежностей — збереження скасовано</target>
+        <target state="final">Виявлено цикл залежностей — збереження скасовано</target>
       </trans-unit>
-      <trans-unit id="1f98428a82ecc8c11ab114b125903f66">
+      <trans-unit id="1f98428a82ecc8c11ab114b125903f66" approved="yes">
         <source>Обнаружен цикл зависимостей</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Виявлено цикл залежностей</target>
+        <target state="final">Виявлено цикл залежностей</target>
       </trans-unit>
-      <trans-unit id="0e6acd127c05be3a521fee9dfa88545d">
+      <trans-unit id="0e6acd127c05be3a521fee9dfa88545d" approved="yes">
         <source>Имя и содержимое обязательны</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Ім'я та зміст є обов'язковими</target>
+        <target state="final">Ім'я та зміст є обов'язковими</target>
       </trans-unit>
-      <trans-unit id="19e9b14047f9ca8dd00ac1b20d8d55ce">
+      <trans-unit id="19e9b14047f9ca8dd00ac1b20d8d55ce" approved="yes">
         <source>Публичные стили</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Публічні стилі</target>
+        <target state="final">Публічні стилі</target>
       </trans-unit>
-      <trans-unit id="6cfdb4562bc280d1e5a8326bbe7f87ea">
+      <trans-unit id="6cfdb4562bc280d1e5a8326bbe7f87ea" approved="yes">
         <source>Публичные скрипты</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Публічні скрипти</target>
+        <target state="final">Публічні скрипти</target>
       </trans-unit>
-      <trans-unit id="df9e77744b3d7b77c1d2bed1e10862ff">
+      <trans-unit id="df9e77744b3d7b77c1d2bed1e10862ff" approved="yes">
         <source>Публичные заголовки</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Публічні заголовки</target>
+        <target state="final">Публічні заголовки</target>
       </trans-unit>
-      <trans-unit id="fa93931513adfe5e27d91f455bbf6050">
+      <trans-unit id="fa93931513adfe5e27d91f455bbf6050" approved="yes">
         <source>На эту запись ссылаются другие:</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">На цей запис посилаються інші:</target>
+        <target state="final">На цей запис посилаються інші:</target>
       </trans-unit>
-      <trans-unit id="a8468df8e5b39ccab442d6c64c964c71">
+      <trans-unit id="a8468df8e5b39ccab442d6c64c964c71" approved="yes">
         <source>Удалить с зависимыми?</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Видалити разом із залежними?</target>
+        <target state="final">Видалити разом із залежними?</target>
       </trans-unit>
-      <trans-unit id="29f0ceb69152671e0e3f4cc006cf282f">
+      <trans-unit id="29f0ceb69152671e0e3f4cc006cf282f" approved="yes">
         <source>Отвязать и удалить</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Відв'язати та видалити</target>
+        <target state="final">Відв'язати та видалити</target>
       </trans-unit>
-      <trans-unit id="65f3fe8c7a8f93d45a794cbd8f27aca1">
+      <trans-unit id="65f3fe8c7a8f93d45a794cbd8f27aca1" approved="yes">
         <source>Не удалось удалить</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Не вдалося видалити</target>
+        <target state="final">Не вдалося видалити</target>
       </trans-unit>
-      <trans-unit id="eb3cfc88279fb85fc6c12befd6ef8b5d">
+      <trans-unit id="eb3cfc88279fb85fc6c12befd6ef8b5d" approved="yes">
         <source>Каскадное удаление</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Каскадне видалення</target>
+        <target state="final">Каскадне видалення</target>
       </trans-unit>
-      <trans-unit id="4d86bed39cdb74ca3fb53fea10b7177f">
+      <trans-unit id="4d86bed39cdb74ca3fb53fea10b7177f" approved="yes">
         <source>Не удалось сохранить</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Не вдалося зберегти</target>
+        <target state="final">Не вдалося зберегти</target>
       </trans-unit>
-      <trans-unit id="f539958e2fc7154fdd609bff56842759">
+      <trans-unit id="f539958e2fc7154fdd609bff56842759" approved="yes">
         <source>Не удалось обновить</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Не вдалося оновити</target>
+        <target state="final">Не вдалося оновити</target>
       </trans-unit>
-      <trans-unit id="0cc1b3da9e7e67fd1f78ea9bdfb31236">
+      <trans-unit id="0cc1b3da9e7e67fd1f78ea9bdfb31236" approved="yes">
         <source>Шаблон формы не найден</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Шаблон форми не знайдено</target>
+        <target state="final">Шаблон форми не знайдено</target>
       </trans-unit>
-      <trans-unit id="3091df2f4e7321b1d161b1c3d0f3f828">
+      <trans-unit id="3091df2f4e7321b1d161b1c3d0f3f828" approved="yes">
         <source>Добавить запись</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Додати запис</target>
+        <target state="final">Додати запис</target>
       </trans-unit>
-      <trans-unit id="42861708d33774cdb291f68425b67d9d">
+      <trans-unit id="42861708d33774cdb291f68425b67d9d" approved="yes">
         <source>Копировать заголовок</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Скопіювати заголовок</target>
+        <target state="final">Скопіювати заголовок</target>
       </trans-unit>
-      <trans-unit id="2ee10b7ded17455d91070aef7b6ffefe">
+      <trans-unit id="2ee10b7ded17455d91070aef7b6ffefe" approved="yes">
         <source>Добавить заголовок</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Додати заголовок</target>
+        <target state="final">Додати заголовок</target>
       </trans-unit>
-      <trans-unit id="78f6ab1edae1026ab3181ee393ea8bbe">
+      <trans-unit id="78f6ab1edae1026ab3181ee393ea8bbe" approved="yes">
         <source>Публичные ресурсы</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Публічні ресурси</target>
+        <target state="final">Публічні ресурси</target>
       </trans-unit>
-      <trans-unit id="6045ca5042b3123f24b7fa5802004e37">
+      <trans-unit id="6045ca5042b3123f24b7fa5802004e37" approved="yes">
         <source>Компрессия публичных стилей и скриптов</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Компресія публічних стилів та скриптів</target>
+        <target state="final">Компресія публічних стилів та скриптів</target>
       </trans-unit>
-      <trans-unit id="bbe043f8bfed35c68bada51813b3f2b3">
+      <trans-unit id="bbe043f8bfed35c68bada51813b3f2b3" approved="yes">
         <source>При включении CSS и JS оболочки объединяются и минифицируются в кэш-файлы.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">При увімкненні CSS та JS оболонки об’єднуються та мініфікуються у кеш-файли.</target>
+        <target state="final">При увімкненні CSS та JS оболонки об’єднуються та мініфікуються у кеш-файли.</target>
       </trans-unit>
-      <trans-unit id="2b754ce5b464d9451478fe88d06abbbb">
+      <trans-unit id="2b754ce5b464d9451478fe88d06abbbb" approved="yes">
         <source>При выключении каждый файл подключается отдельным тегом.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Під час вимкнення кожен файл підключається окремим тегом.</target>
+        <target state="final">Під час вимкнення кожен файл підключається окремим тегом.</target>
       </trans-unit>
-      <trans-unit id="201ba2cb6ccc741150c37a1e2f07a34c">
+      <trans-unit id="201ba2cb6ccc741150c37a1e2f07a34c" approved="yes">
         <source>Путь экспорта плагинов</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Шлях до файлів плагінів</target>
+        <target state="final">Шлях до файлів плагінів</target>
       </trans-unit>
-      <trans-unit id="88d2c7bd3f61fb01081ec889b21670a8">
+      <trans-unit id="88d2c7bd3f61fb01081ec889b21670a8" approved="yes">
         <source>Каталог для install.xml / ZIP при вызове SDK &lt;code&gt;PluginPresenter::export()&lt;/code&gt; без явного &lt;code&gt;$path&lt;/code&gt;.&lt;br&gt;По умолчанию: &lt;code&gt;{path}&lt;/code&gt;</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Каталог для install.xml / ZIP під час виклику SDK &lt;code&gt;PluginPresenter::export()&lt;/code&gt; без явного &lt;code&gt;$path&lt;/code&gt;.&lt;br&gt;За замовчуванням: &lt;code&gt;{path}&lt;/code&gt;</target>
+        <target state="final">Каталог для install.xml / ZIP під час виклику SDK &lt;code&gt;PluginPresenter::export()&lt;/code&gt; без явного &lt;code&gt;$path&lt;/code&gt;.&lt;br&gt;За замовчуванням: &lt;code&gt;{path}&lt;/code&gt;</target>
       </trans-unit>
-      <trans-unit id="ae7ee588f6b02f194525b446b3cab607">
+      <trans-unit id="ae7ee588f6b02f194525b446b3cab607" approved="yes">
         <source>JS оболочки сайта: авто из манифестов модулей и ручные записи. Порядок — перетаскиванием.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">JS-оболонка сайту: автоматично з маніфестів модулів та ручні записи. Порядок — шляхом перетягування.</target>
+        <target state="final">JS-оболонка сайту: автоматично з маніфестів модулів та ручні записи. Порядок — шляхом перетягування.</target>
       </trans-unit>
-      <trans-unit id="3d5b5fb588344d509483ca08d2beef5f">
+      <trans-unit id="3d5b5fb588344d509483ca08d2beef5f" approved="yes">
         <source>CSS оболочки сайта: авто из манифестов модулей и ручные записи. Порядок — перетаскиванием.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">CSS-оболонка сайту: автоматично з маніфестів модулів та ручні записи. Порядок — шляхом перетягування.</target>
+        <target state="final">CSS-оболонка сайту: автоматично з маніфестів модулів та ручні записи. Порядок — шляхом перетягування.</target>
       </trans-unit>
-      <trans-unit id="8629c7d44b19060e398528861fe6f893">
+      <trans-unit id="8629c7d44b19060e398528861fe6f893" approved="yes">
         <source>Meta name/content для head. Автозаписи только выключаются. Порядок — перетаскиванием.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Meta name/content для head. Автозаписи можна лише вимкнути. Порядок — перетягуванням.</target>
+        <target state="final">Meta name/content для head. Автозаписи можна лише вимкнути. Порядок — перетягуванням.</target>
       </trans-unit>
-      <trans-unit id="00a48ae6687e9bdc0c20104754ea5d0b">
+      <trans-unit id="00a48ae6687e9bdc0c20104754ea5d0b" approved="yes">
         <source>Новая запись</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Новий запис</target>
+        <target state="final">Новий запис</target>
       </trans-unit>
-      <trans-unit id="4effac7ca2406d6ee3e84d360f162432">
+      <trans-unit id="4effac7ca2406d6ee3e84d360f162432" approved="yes">
         <source>Короткое имя для списка в админке.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Коротка назва для списку в адмінці.</target>
+        <target state="final">Коротка назва для списку в адмінці.</target>
       </trans-unit>
-      <trans-unit id="93d0531fdbd84c1dd34bd9998ff6d5d8">
+      <trans-unit id="93d0531fdbd84c1dd34bd9998ff6d5d8" approved="yes">
         <source>Локальный путь</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Локальний шлях</target>
+        <target state="final">Локальний шлях</target>
       </trans-unit>
-      <trans-unit id="1ae0159f469befe71c8731e8bb13f8e5">
+      <trans-unit id="1ae0159f469befe71c8731e8bb13f8e5" approved="yes">
         <source>Путь от корня сайта, например &lt;code&gt;devcraft/src/...&lt;/code&gt;.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Шлях від кореневого каталогу сайту, наприклад &lt;code&gt;devcraft/src/...&lt;/code&gt;.</target>
+        <target state="final">Шлях від кореневого каталогу сайту, наприклад &lt;code&gt;devcraft/src/...&lt;/code&gt;.</target>
       </trans-unit>
-      <trans-unit id="02de5c3d4ce32221da4eba48c12aaac3">
+      <trans-unit id="02de5c3d4ce32221da4eba48c12aaac3" approved="yes">
         <source>Или HTTPS URL</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Або URL-адреса у форматі HTTPS</target>
+        <target state="final">Або URL-адреса у форматі HTTPS</target>
       </trans-unit>
-      <trans-unit id="1fd6098fd0cd87884d43fbec3aaae7c2">
+      <trans-unit id="1fd6098fd0cd87884d43fbec3aaae7c2" approved="yes">
         <source>Внешний файл будет скачан в кэш (HTTPS, CSS/JS).</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Зовнішній файл буде завантажено в кеш (HTTPS, CSS/JS).</target>
+        <target state="final">Зовнішній файл буде завантажено в кеш (HTTPS, CSS/JS).</target>
       </trans-unit>
-      <trans-unit id="2e9d7991efe99efaf9cf325b6f10d8a0">
+      <trans-unit id="2e9d7991efe99efaf9cf325b6f10d8a0" approved="yes">
         <source>Заголовок</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-tm">Заголовок</target>
+        <target state="final">Заголовок</target>
       </trans-unit>
-      <trans-unit id="c612c5fb9f35bfd83e25e7d7cb3258f6">
+      <trans-unit id="c612c5fb9f35bfd83e25e7d7cb3258f6" approved="yes">
         <source>Зависимости и показ</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Залежності та показ</target>
+        <target state="final">Залежності та показ</target>
       </trans-unit>
-      <trans-unit id="c2484f4cd91d1d20d8291e1dc719e161">
+      <trans-unit id="c2484f4cd91d1d20d8291e1dc719e161" approved="yes">
         <source>Зависит от</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Залежить від</target>
+        <target state="final">Залежить від</target>
       </trans-unit>
-      <trans-unit id="a32835d02e1f3f67c9d94e49e6a4c15a">
+      <trans-unit id="a32835d02e1f3f67c9d94e49e6a4c15a" approved="yes">
         <source>Разделы показа</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Розділи показу</target>
+        <target state="final">Розділи показу</target>
       </trans-unit>
-      <trans-unit id="20e97618390aa1fd8107effdd67dab7e">
+      <trans-unit id="20e97618390aa1fd8107effdd67dab7e" approved="yes">
         <source>Пустой список — на всех разделах сайта.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Порожній список — на всіх розділах сайту.</target>
+        <target state="final">Порожній список — на всіх розділах сайту.</target>
       </trans-unit>
-      <trans-unit id="c805385747bd4f7d39242e4c53ce4ec3">
+      <trans-unit id="c805385747bd4f7d39242e4c53ce4ec3" approved="yes">
         <source>Запись</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Запис</target>
+        <target state="final">Запис</target>
       </trans-unit>
-      <trans-unit id="fd1d4ff723bbdd6aaceeb75be4246ebf">
+      <trans-unit id="fd1d4ff723bbdd6aaceeb75be4246ebf" approved="yes">
         <source>Путь от корня сайта.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Шлях від кореневого каталогу сайту.</target>
+        <target state="final">Шлях від кореневого каталогу сайту.</target>
       </trans-unit>
-      <trans-unit id="6d37eef7f1d242f232ce7ee4dc7c4fcc">
+      <trans-unit id="6d37eef7f1d242f232ce7ee4dc7c4fcc" approved="yes">
         <source>Записи той же категории, которые должны идти раньше.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Записи тієї ж категорії, які мають йти раніше.</target>
+        <target state="final">Записи тієї ж категорії, які мають йти раніше.</target>
       </trans-unit>
-      <trans-unit id="d2cd736225ef0448e52a938d9b5e2a35">
+      <trans-unit id="d2cd736225ef0448e52a938d9b5e2a35" approved="yes">
         <source>Новый заголовок</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Новий заголовок</target>
+        <target state="final">Новий заголовок</target>
       </trans-unit>
-      <trans-unit id="f7aaa4bc012ef74c4d05e0f5e8f8105a">
+      <trans-unit id="f7aaa4bc012ef74c4d05e0f5e8f8105a" approved="yes">
         <source>Атрибут &lt;code&gt;name&lt;/code&gt; тега meta.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Атрибут &lt;code&gt;name&lt;/code&gt; тегу meta.</target>
+        <target state="final">Атрибут &lt;code&gt;name&lt;/code&gt; тегу meta.</target>
       </trans-unit>
-      <trans-unit id="8001df6864daeef3bedb70298aec8644">
+      <trans-unit id="8001df6864daeef3bedb70298aec8644" approved="yes">
         <source>Атрибут &lt;code&gt;content&lt;/code&gt; тега meta.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Атрибут &lt;code&gt;content&lt;/code&gt; тегу meta.</target>
+        <target state="final">Атрибут &lt;code&gt;content&lt;/code&gt; тегу meta.</target>
       </trans-unit>
-      <trans-unit id="15576e3cd83398ac3a4a2672e683e358">
+      <trans-unit id="15576e3cd83398ac3a4a2672e683e358" approved="yes">
         <source>Пустой список — на всех разделах сайта (кроме исключений ниже).</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Порожній список — на всіх розділах сайту (за винятком випадків, зазначених нижче).</target>
+        <target state="final">Порожній список — на всіх розділах сайту (за винятком випадків, зазначених нижче).</target>
       </trans-unit>
-      <trans-unit id="0f8a28e5e50204a4c01128afb90878e0">
+      <trans-unit id="0f8a28e5e50204a4c01128afb90878e0" approved="yes">
         <source>Разделы-исключения</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Розділи-винятки</target>
+        <target state="final">Розділи-винятки</target>
       </trans-unit>
-      <trans-unit id="da442f0c167659a3d4d7d1ea56d6d1f8">
+      <trans-unit id="da442f0c167659a3d4d7d1ea56d6d1f8" approved="yes">
         <source>На этих разделах запись не показывается, даже если они есть в «Разделы показа» или список показа пуст.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">У цих розділах запис не відображається, навіть якщо вони є у розділі «Відображати розділи» або список для відображення порожній.</target>
+        <target state="final">У цих розділах запис не відображається, навіть якщо вони є у розділі «Відображати розділи» або список для відображення порожній.</target>
       </trans-unit>
-      <trans-unit id="29d6fd98ff6a7ffbed34e26d5008ecd9">
+      <trans-unit id="29d6fd98ff6a7ffbed34e26d5008ecd9" approved="yes">
         <source>Порядок</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Порядок</target>
+        <target state="final">Порядок</target>
       </trans-unit>
-      <trans-unit id="d38d6d925c80a2267031f3f03d0a9070">
+      <trans-unit id="d38d6d925c80a2267031f3f03d0a9070" approved="yes">
         <source>Имя</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Ім'я</target>
+        <target state="final">Ім'я</target>
       </trans-unit>
-      <trans-unit id="f433044b11578100f6d0f7163f8a1d57">
+      <trans-unit id="f433044b11578100f6d0f7163f8a1d57" approved="yes">
         <source>Встроенный SDK для ядра DLE переехал в Admin: `devcraft/src/sdk/dle/` (`DcApi`, `DevCraft\Dle\Schema\*`, `DevCraft\Dle\Fluent\*`, `DevCraft\Dle\Xfield\*`). Сателлитам больше не нужен установленный пакет DLE API — фасады доступны сразу после `devcraft/init.php`.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Вбудований SDK для ядра DLE було переміщено до Admin: `devcraft/src/sdk/dle/` (`DcApi`, `DevCraft\Dle\Schema\*`, `DevCraft\Dle\Fluent\*`, `DevCraft\Dle\Xfield\*`). Сателітам більше не потрібен встановлений пакет DLE API — фасади доступні одразу після виконання `devcraft/init.php`.</target>
+        <target state="final">Вбудований SDK для ядра DLE було переміщено до Admin: `devcraft/src/sdk/dle/` (`DcApi`, `DevCraft\Dle\Schema\*`, `DevCraft\Dle\Fluent\*`, `DevCraft\Dle\Xfield\*`). Сателітам більше не потрібен встановлений пакет DLE API — фасади доступні одразу після виконання `devcraft/init.php`.</target>
       </trans-unit>
-      <trans-unit id="7cab5d823fcb3ce459087c6da33c2b86">
+      <trans-unit id="7cab5d823fcb3ce459087c6da33c2b86" approved="yes">
         <source>Мост равенств между `TableQuery` и `QueryBuilder`: `toQueryBuilder()` / `fromQueryBuilder()` переносят колонки, равенства, сортировку и limit/offset; LIKE, отрицание, RelationMap и доп. поля не переносятся.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Міст рівності між `TableQuery` та `QueryBuilder`: `toQueryBuilder()` / `fromQueryBuilder()` переносять стовпці, умови рівності, сортування та limit/offset; LIKE, заперечення, RelationMap та додаткові поля не переносяться.</target>
+        <target state="final">Міст рівності між `TableQuery` та `QueryBuilder`: `toQueryBuilder()` / `fromQueryBuilder()` переносять стовпці, умови рівності, сортування та limit/offset; LIKE, заперечення, RelationMap та додаткові поля не переносяться.</target>
       </trans-unit>
-      <trans-unit id="7990859d2716bb050ae37f191002fea9">
+      <trans-unit id="7990859d2716bb050ae37f191002fea9" approved="yes">
         <source>`PluginPresenter::export(?path, bool $archivate = false)`: снимок install.xml из `plugins` / `plugins_files`; при `$archivate` — ZIP DLE-совместимый (XML + `filelist`). Каталог по умолчанию: настройка Admin `plugin_exports_path` / `Paths::pluginExports()` (`devcraft/cache/plugin_exports`).</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">`PluginPresenter::export(?path, bool $archivate =false)`: знімок файлу install.xml із `plugins` / `plugins_files`; при `$archivate` — ZIP-файл, сумісний із DLE (XML + `filelist`). Каталог за замовчуванням: налаштування Admin `plugin_exports_path` / `Paths::pluginExports()` (`devcraft/cache/plugin_exports`).</target>
+        <target state="final">`PluginPresenter::export(?path, bool $archivate =false)`: знімок файлу install.xml із `plugins` / `plugins_files`; при `$archivate` — ZIP-файл, сумісний із DLE (XML + `filelist`). Каталог за замовчуванням: налаштування Admin `plugin_exports_path` / `Paths::pluginExports()` (`devcraft/cache/plugin_exports`).</target>
       </trans-unit>
-      <trans-unit id="1062c246f287c0d7484852b7c9dee306">
+      <trans-unit id="1062c246f287c0d7484852b7c9dee306" approved="yes">
         <source>SDK Schema: `MailCampaignsSchema` / `MailCampaignUsersSchema` по DDL DLE 21 (`mail_campaigns`, `mail_campaign_users`); константы `SchemaTableNames`, связи в `RelationMap`, refs в `TableRowUnion`.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Схема SDK: `MailCampaignsSchema` / `MailCampaignUsersSchema` за DDL DLE 21 (`mail_campaigns`, `mail_campaign_users`); константи `SchemaTableNames`, зв’язки в `RelationMap`, посилання в `TableRowUnion`.</target>
+        <target state="final">Схема SDK: `MailCampaignsSchema` / `MailCampaignUsersSchema` за DDL DLE 21 (`mail_campaigns`, `mail_campaign_users`); константи `SchemaTableNames`, зв’язки в `RelationMap`, посилання в `TableRowUnion`.</target>
       </trans-unit>
-      <trans-unit id="2cf0421f03bafcd8641ab6e26e92c9ed">
+      <trans-unit id="2cf0421f03bafcd8641ab6e26e92c9ed" approved="yes">
         <source>Канон сателлитов: публичный слой `Controller/`; патчи DLE через систему плагинов — маркеры `// DevCraft {Name}: start` / `end`.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Канон сателітів: публічний шар `Controller/`; патчі DLE через систему плагінів — маркери `// DevCraft {Name}: start` / `end`.</target>
+        <target state="final">Канон сателітів: публічний шар `Controller/`; патчі DLE через систему плагінів — маркери `// DevCraft {Name}: start` / `end`.</target>
       </trans-unit>
-      <trans-unit id="801050fdacee83512a3e650efbd1a8d0">
+      <trans-unit id="801050fdacee83512a3e650efbd1a8d0" approved="yes">
         <source>Публичный `dle_template`: у `[if]` — опциональный `[else]`; новый блок `[has value="…" condition="!=" comparison=""]` с `[else]` — только при `compile(..., true)`, патч `engine/classes/templates.class.php` (маркеры `// DevCraft Admin`) через `install.xml`.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Публічний `dle_template`: у `[if]` — опціональний `[else]`; новий блок `[has value="…" condition="!=" comparison=""]` з `[else]` — тільки при `compile(..., true)`, патч `engine/classes/templates.class.php` (маркери `// DevCraft Admin`) через `install.xml`.</target>
+        <target state="final">Публічний `dle_template`: у `[if]` — опціональний `[else]`; новий блок `[has value="…" condition="!=" comparison=""]` з `[else]` — тільки при `compile(..., true)`, патч `engine/classes/templates.class.php` (маркери `// DevCraft Admin`) через `install.xml`.</target>
       </trans-unit>
-      <trans-unit id="ee441ae7f1f1fc5bdfd1de73a46e325b">
+      <trans-unit id="ee441ae7f1f1fc5bdfd1de73a46e325b" approved="yes">
         <source>Публичные ресурсы оболочки: зависимости между записями, список разделов показа и список исключений, отдельные страницы правки, справочник режимов страницы DLE (`$do`). Зависимости подтягиваются в оболочку даже если раздел не совпал; при удалении — отвязать ссылки или удалить зависимые ручные записи; при перетаскивании с нарушением порядка — предупреждение и исправленный порядок. В `siteAssets` те же поля задаются в `js()` / `css()` (`dependsOn`, `available`, `notAvailable`, `active`) и пишутся только если записи ещё нет в БД.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Публічні ресурси оболонки: залежності між записами, список розділів відображення та список винятків, окремі сторінки редагування, довідник режимів сторінки DLE (`$do`). Залежності підтягуються в оболонку навіть якщо розділ не збігся; під час видалення — відв’язати посилання або видалити залежні ручні записи; під час перетягування з порушенням порядку — попередження та виправлений порядок. У `siteAssets` ті самі поля задаються в `js()` / `css()` (`dependsOn`, `available`, `notAvailable`, `active`) і записуються лише тоді, коли запису ще немає в БД.</target>
+        <target state="final">Публічні ресурси оболонки: залежності між записами, список розділів відображення та список винятків, окремі сторінки редагування, довідник режимів сторінки DLE (`$do`). Залежності підтягуються в оболонку навіть якщо розділ не збігся; під час видалення — відв’язати посилання або видалити залежні ручні записи; під час перетягування з порушенням порядку — попередження та виправлений порядок. У `siteAssets` ті самі поля задаються в `js()` / `css()` (`dependsOn`, `available`, `notAvailable`, `active`) і записуються лише тоді, коли запису ще немає в БД.</target>
       </trans-unit>
-      <trans-unit id="f8545c80d9a1b814886ee36a15a60fae">
+      <trans-unit id="f8545c80d9a1b814886ee36a15a60fae" approved="yes">
         <source>Namespace SDK переименован из `DleApi\{Schema,Fluent,Xfield,Sdk}` в `DevCraft\Dle\...`. Глобальный фасад `DcApi` и сигнатуры методов не изменились.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Простір імен SDK перейменовано з `DleApi\{Schema,Fluent,Xfield,Sdk}` на `DevCraft\Dle\...`. Глобальний фасад `DcApi` та сигнатури методів не змінилися.</target>
+        <target state="final">Простір імен SDK перейменовано з `DleApi\{Schema,Fluent,Xfield,Sdk}` на `DevCraft\Dle\...`. Глобальний фасад `DcApi` та сигнатури методів не змінилися.</target>
       </trans-unit>
-      <trans-unit id="7f810467b7a10c2e07a775fc345671c5">
+      <trans-unit id="7f810467b7a10c2e07a775fc345671c5" approved="yes">
         <source>Поставка расширений условий шаблонов — в `install.xml` Admin (`plugins_files`), без отдельного DLE-плагина.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Встановлення розширень умов шаблонів — у файлі `install.xml` Admin (`plugins_files`), без окремого DLE-плагіна.</target>
+        <target state="final">Встановлення розширень умов шаблонів — у файлі `install.xml` Admin (`plugins_files`), без окремого DLE-плагіна.</target>
       </trans-unit>
-      <trans-unit id="5616f9b7af16e68f024abc00a352e6f9">
+      <trans-unit id="5616f9b7af16e68f024abc00a352e6f9" approved="yes">
         <source>Собранные публичные CSS/JS хранятся отдельно для каждого раздела сайта; в оболочке зависимости идут раньше зависимых записей.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Зібрані публічні CSS/JS зберігаються окремо для кожного розділу сайту; в оболонці залежностей вони розміщуються перед залежними записами.</target>
+        <target state="final">Зібрані публічні CSS/JS зберігаються окремо для кожного розділу сайту; в оболонці залежностей вони розміщуються перед залежними записами.</target>
       </trans-unit>
-      <trans-unit id="e085fdfdb562200c0993edf7ffb31265">
+      <trans-unit id="e085fdfdb562200c0993edf7ffb31265" approved="yes">
         <source>Старые имена `DleApi\{Schema,Fluent,Xfield,Sdk}\*` работают через автоматические алиасы классов; алиасы будут удалены в следующем мажоре — переводите код на `DevCraft\Dle\*`.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Старі імена `DleApi\{Schema,Fluent,Xfield,Sdk}\*` працюють через автоматичні псевдоніми класів; псевдоніми будуть видалені в наступній мажорній версії — переведіть код на `DevCraft\Dle\*`.</target>
+        <target state="final">Старі імена `DleApi\{Schema,Fluent,Xfield,Sdk}\*` працюють через автоматичні псевдоніми класів; псевдоніми будуть видалені в наступній мажорній версії — переведіть код на `DevCraft\Dle\*`.</target>
       </trans-unit>
-      <trans-unit id="e47d9ee875daa23790f258257fd9e5b6">
+      <trans-unit id="e47d9ee875daa23790f258257fd9e5b6" approved="yes">
         <source>Синхронизация таблиц Cycle: индекс `kind` + `local_path` у `dc_public_assets` на utf8mb4 превышал лимит ключа MySQL (3072 байта). Индекс по длинному пути убран.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Синхронізація таблиць Cycle: індекс `kind` + `local_path` у `dc_public_assets` у кодуванні utf8mb4 перевищував ліміт ключа MySQL (3072 байти). Індекс за довгим шляхом було видалено.</target>
+        <target state="final">Синхронізація таблиць Cycle: індекс `kind` + `local_path` у `dc_public_assets` у кодуванні utf8mb4 перевищував ліміт ключа MySQL (3072 байти). Індекс за довгим шляхом було видалено.</target>
       </trans-unit>
-      <trans-unit id="9c29d3d731ba0207019e54d61e80b6a4">
+      <trans-unit id="9c29d3d731ba0207019e54d61e80b6a4" approved="yes">
         <source>Cycle ORM: при пересборке схемы (нет или устарел `cycle_orm_schema.ser`) всегда включается GenerateMigrations — таблицы сателлитов (в т.ч. `api_*`) создаются после установки ядра Admin, а не только при первом bootstrap.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Cycle ORM: під час перекомпіляції схеми (файл `cycle_orm_schema.ser` відсутній або застарів) завжди вмикається GenerateMigrations — таблиці сателітів (у тому числі `api_*`) створюються після встановлення ядра Admin, а не лише під час першого запуску bootstrap.</target>
+        <target state="final">Cycle ORM: під час перекомпіляції схеми (файл `cycle_orm_schema.ser` відсутній або застарів) завжди вмикається GenerateMigrations — таблиці сателітів (у тому числі `api_*`) створюються після встановлення ядра Admin, а не лише під час першого запуску bootstrap.</target>
       </trans-unit>
-      <trans-unit id="ba31118856f6a458a64538e42bc7343c">
+      <trans-unit id="ba31118856f6a458a64538e42bc7343c" approved="yes">
         <source>SDK: `create()` любой Schema падал с «Table `PREFIX_PREFIX_*` doesn't exist» — INSERT шёл через builder Cycle, у которого префикс уже настроен. Теперь префикс не удваивается.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">SDK: `create()` будь-якої схеми завершувалося з помилкою «Table `PREFIX_PREFIX_*` doesn't exist» — INSERT виконувався через builder Cycle, у якого префікс уже налаштований. Тепер префікс не дублюється.</target>
+        <target state="final">SDK: `create()` будь-якої схеми завершувалося з помилкою «Table `PREFIX_PREFIX_*` doesn't exist» — INSERT виконувався через builder Cycle, у якого префікс уже налаштований. Тепер префікс не дублюється.</target>
       </trans-unit>
-      <trans-unit id="e35ea7941086f3e3de8f5789d00be607">
+      <trans-unit id="e35ea7941086f3e3de8f5789d00be607" approved="yes">
         <source>SDK: пользовательские таблицы DLE (`admin_logs`, `banned`, `twofactor`, `conversations*`, `social_login`, `ignore_list`, `downloads_log`, `lostdb`, `mail_log`) читались и писались с PREFIX вместо USERPREFIX. На сайтах с разными префиксами это указывало на несуществующие таблицы.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">SDK: користувацькі таблиці DLE (`admin_logs`, `banned`, `twofactor`, `conversations*`, `social_login`, `ignore_list`, `downloads_log`, `lostdb`, `mail_log`) читалися та записувалися з PREFIX замість USERPREFIX. На сайтах із різними префіксами це вказувало на таблиці, яких не існувало.</target>
+        <target state="final">SDK: користувацькі таблиці DLE (`admin_logs`, `banned`, `twofactor`, `conversations*`, `social_login`, `ignore_list`, `downloads_log`, `lostdb`, `mail_log`) читалися та записувалися з PREFIX замість USERPREFIX. На сайтах із різними префіксами це вказувало на таблиці, яких не існувало.</target>
       </trans-unit>
-      <trans-unit id="eb954f787dff4670cda73bec0f7c276a">
+      <trans-unit id="eb954f787dff4670cda73bec0f7c276a" approved="yes">
         <source>SDK Schema типы по install/dump DLE 21: `category.schema_org` и `storage.name` / `vote.date` — string; `rss.category` — int.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Типи схеми SDK для install/dump DLE 21: `category.schema_org` та `storage.name` / `vote.date` — рядок; `rss.category` — ціле число.</target>
+        <target state="final">Типи схеми SDK для install/dump DLE 21: `category.schema_org` та `storage.name` / `vote.date` — рядок; `rss.category` — ціле число.</target>
       </trans-unit>
-      <trans-unit id="5926584bca2702026eea1ba1ea087d0e">
+      <trans-unit id="5926584bca2702026eea1ba1ea087d0e" approved="yes">
         <source>Генератор модулей: latin/`toTranslit` сохраняет `_` и `-`; Identity `MODULE=%dir%`, `CODE=%latin%`; каталог модуля — PascalCase от имени; `engine/inc` — slug без префикса `dle_`.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Генератор модулів: latin/`toTranslit` зберігає `_` та `-`; Identity `MODULE=%dir%`, `CODE=%latin%`; каталог модуля — PascalCase від імені; `engine/inc` — slug без префікса `dle_`.</target>
+        <target state="final">Генератор модулів: latin/`toTranslit` зберігає `_` та `-`; Identity `MODULE=%dir%`, `CODE=%latin%`; каталог модуля — PascalCase від імені; `engine/inc` — slug без префікса `dle_`.</target>
       </trans-unit>
-      <trans-unit id="08d44a07e43e3e917cfaa517f4f5486e">
+      <trans-unit id="08d44a07e43e3e917cfaa517f4f5486e" approved="yes">
         <source>Собранные публичные CSS/JS: в `cache/public_assets/` пишется `.htaccess` с доступом — иначе родительский `devcraft/.htaccess` отдаёт 403 на `bundle.css` / `bundle.js`.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Зібрані публічні CSS/JS: у папці `cache/public_assets/` створюється файл `.htaccess` із відповідними налаштуваннями доступу — інакше батьківський файл `devcraft/.htaccess` повертає код помилки 403 для файлів `bundle.css` та `bundle.js`.</target>
+        <target state="final">Зібрані публічні CSS/JS: у папці `cache/public_assets/` створюється файл `.htaccess` із відповідними налаштуваннями доступу — інакше батьківський файл `devcraft/.htaccess` повертає код помилки 403 для файлів `bundle.css` та `bundle.js`.</target>
       </trans-unit>
-      <trans-unit id="3c3dcc5cfeb2f82a03102d24ef304920">
+      <trans-unit id="3c3dcc5cfeb2f82a03102d24ef304920" approved="yes">
         <source>Подстановка файлов из `siteAssets` описания модуля: если файлов в описании больше нет (или список пуст), старые автозаписи модуля выключаются — на сайт не попадает лишний админский JS.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Підстановка файлів із `siteAssets` опису модуля: якщо файлів в описі більше немає (або список порожній), старі автозаписи модуля вимикаються — на сайт не потрапляє зайвий адміністративний JS.</target>
+        <target state="final">Підстановка файлів із `siteAssets` опису модуля: якщо файлів в описі більше немає (або список порожній), старі автозаписи модуля вимикаються — на сайт не потрапляє зайвий адміністративний JS.</target>
       </trans-unit>
-      <trans-unit id="67929fc4679b95e508aaac300e150aa8">
+      <trans-unit id="67929fc4679b95e508aaac300e150aa8" approved="yes">
         <source>Подстановка из `siteAssets` больше не включает снова автозаписи, которые выключили вручную в админке.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Підстановка з `siteAssets` більше не включає автозаписи, які було вимкнено вручну в адмінці.</target>
+        <target state="final">Підстановка з `siteAssets` більше не включає автозаписи, які було вимкнено вручну в адмінці.</target>
       </trans-unit>
-      <trans-unit id="faa023fcc3efbfa4a3a9345e14ceec7e">
+      <trans-unit id="faa023fcc3efbfa4a3a9345e14ceec7e" approved="yes">
         <source>`DevCraft.copyText` в ядре (`devcraft.js`): копирование в буфер на всех страницах админки, в т.ч. по HTTP (запасной `execCommand`).</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">`DevCraft.copyText` у ядрі (`devcraft.js`): копіювання в буфер на всіх сторінках адмінки, у тому числі через HTTP (резервний `execCommand`).</target>
+        <target state="final">`DevCraft.copyText` у ядрі (`devcraft.js`): копіювання в буфер на всіх сторінках адмінки, у тому числі через HTTP (резервний `execCommand`).</target>
       </trans-unit>
-      <trans-unit id="f49bbf8058ff4c602ce598bf15b846bb">
+      <trans-unit id="f49bbf8058ff4c602ce598bf15b846bb" approved="yes">
         <source>Публичные стили/скрипты/заголовки: переключатель «Активен» брал id с обёртки Metro Switch (класс уехал с checkbox, data-id остался на input) — «Запись не найдена» и два запроса/уведомления. Id берётся из строки таблицы; повторный сигнал change сливается в один запрос.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Публічні стилі/скрипти/заголовки: перемикач «Активний» брав id з обгортки Metro Switch (клас перейшов до checkbox, data-id залишився на input) — «Запис не знайдено» та два запити/повідомлення. Id береться з рядка таблиці; повторний сигнал change об’єднується в один запит.</target>
+        <target state="final">Публічні стилі/скрипти/заголовки: перемикач «Активний» брав id з обгортки Metro Switch (клас перейшов до checkbox, data-id залишився на input) — «Запис не знайдено» та два запити/повідомлення. Id береться з рядка таблиці; повторний сигнал change об’єднується в один запит.</target>
       </trans-unit>
-      <trans-unit id="eb1c77a02953f41582e5207e74200021">
+      <trans-unit id="eb1c77a02953f41582e5207e74200021" approved="yes">
         <source>Публичные списки: таблица Metro пересобирала строки (терялся `data-id`, ломалось перетаскивание) и искала колонки не по тем именам (поиск ничего не находил). Теперь штатная полоса фильтра и обычная таблица; перетаскивание по живым строкам, при фильтре порядок не пишется.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Публічні списки: таблиця Metro перекомпоновувала рядки (втрачався `data-id`, не працювало перетягування) і шукала стовпці не за тими назвами (пошук нічого не знаходив). Тепер — стандартна смуга фільтра та звичайна таблиця; перетягування по активних рядках, при застосуванні фільтра порядок не змінюється.</target>
+        <target state="final">Публічні списки: таблиця Metro перекомпоновувала рядки (втрачався `data-id`, не працювало перетягування) і шукала стовпці не за тими назвами (пошук нічого не знаходив). Тепер — стандартна смуга фільтра та звичайна таблиця; перетягування по активних рядках, при застосуванні фільтра порядок не змінюється.</target>
       </trans-unit>
-      <trans-unit id="8e54f0002f8e28b62ec3d0ab2f3f47b0">
+      <trans-unit id="8e54f0002f8e28b62ec3d0ab2f3f47b0" approved="yes">
         <source>История изменений: те же записи о выпуске, новый формат с группами «Добавлено», «Изменено» и т.д.</source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Історія змін: ті самі записи про випуск, новий формат із розділами «Додано», «Змінено» тощо.</target>
+        <target state="final">Історія змін: ті самі записи про випуск, новий формат із розділами «Додано», «Змінено» тощо.</target>
+      </trans-unit>
+      <trans-unit id="593c9576a2a5b74de0d875b0af564132">
+        <source>Журнал изменений</source>
+        <target state="needs-translation">Журнал изменений</target>
+      </trans-unit>
+      <trans-unit id="4503b4c198cf558a4c2b28a1403ae225">
+        <source>%name%</source>
+        <target state="needs-translation">%name%</target>
+      </trans-unit>
+      <trans-unit id="044fdf23a7a13702271ce5db73ccc416">
+        <source>%description%</source>
+        <target state="needs-translation">%description%</target>
+      </trans-unit>
+      <trans-unit id="5310a8f9462d83a0f30c1e01aacd5e16">
+        <source>Записей журнала изменений пока нет.</source>
+        <target state="needs-translation">Записей журнала изменений пока нет.</target>
+      </trans-unit>
+      <trans-unit id="c517d44a48f82c19fdad59f25772acde">
+        <source>Версия %version%</source>
+        <target state="needs-translation">Версия %version%</target>
+      </trans-unit>
+      <trans-unit id="f57a57801816cda516533de4183a990a">
+        <source>Список</source>
+        <target state="needs-translation">Список</target>
+      </trans-unit>
+      <trans-unit id="00a30759360a281000f15733ed29c1be">
+        <source>Обновляю данные…</source>
+        <target state="needs-translation">Обновляю данные…</target>
+      </trans-unit>
+      <trans-unit id="960edf5e15b0328b4b7e3eba1f83b78f">
+        <source>Показано с</source>
+        <target state="needs-translation">Показано с</target>
+      </trans-unit>
+      <trans-unit id="22d57c9399ca22ffbe414f057e8ff6dc">
+        <source>по</source>
+        <target state="needs-translation">по</target>
+      </trans-unit>
+      <trans-unit id="b98ccbc2df79e6bfad769d3c9d65ca2e">
+        <source>из</source>
+        <target state="needs-translation">из</target>
+      </trans-unit>
+      <trans-unit id="d263359d9ac3437a2ac4a7111c684a16">
+        <source>Модель базы не найдена. Проверьте миграции: возможно, таблица ещё не создана.</source>
+        <target state="needs-translation">Модель базы не найдена. Проверьте миграции: возможно, таблица ещё не создана.</target>
+      </trans-unit>
+      <trans-unit id="7b0783145a5cf73b3c24a047922e8c38">
+        <source>Проверить миграции</source>
+        <target state="needs-translation">Проверить миграции</target>
+      </trans-unit>
+      <trans-unit id="cdcd36e439f0bb28a44185ae9e2b195b">
+        <source>Сохраняем тему…</source>
+        <target state="needs-translation">Сохраняем тему…</target>
+      </trans-unit>
+      <trans-unit id="2b6e4d3c2722e47c00d8ad4f5226b5f9">
+        <source>Не удалось сохранить тему</source>
+        <target state="needs-translation">Не удалось сохранить тему</target>
+      </trans-unit>
+      <trans-unit id="77e47bf09fa3983f7a4f30a194e4d4fd">
+        <source>Сохраняем язык…</source>
+        <target state="needs-translation">Сохраняем язык…</target>
+      </trans-unit>
+      <trans-unit id="11a8d96bb8870505f119f0bc0570191f">
+        <source>Не удалось сохранить язык</source>
+        <target state="needs-translation">Не удалось сохранить язык</target>
+      </trans-unit>
+      <trans-unit id="af5a0ff6d97b08104db433877b912d34">
+        <source>Обновляем таблицы…</source>
+        <target state="needs-translation">Обновляем таблицы…</target>
+      </trans-unit>
+      <trans-unit id="290a82ed241b62d581a2108ee32f19c6">
+        <source>Таблицы базы в актуальном состоянии</source>
+        <target state="needs-translation">Таблицы базы в актуальном состоянии</target>
+      </trans-unit>
+      <trans-unit id="e0d86e6e4f47421ebb2249e27f84e5b2">
+        <source>Не удалось обновить таблицы</source>
+        <target state="needs-translation">Не удалось обновить таблицы</target>
+      </trans-unit>
+      <trans-unit id="44ff677b61fa0e5c78bc8b3fafffe371">
+        <source>Очистить кеш</source>
+        <target state="needs-translation">Очистить кеш</target>
+      </trans-unit>
+      <trans-unit id="a46c372347e02010f5ef45fe441e4349">
+        <source>Профиль</source>
+        <target state="needs-translation">Профиль</target>
+      </trans-unit>
+      <trans-unit id="8ef2d61ae629c63b155ae66c3d2fc9fa">
+        <source>Выход</source>
+        <target state="needs-translation">Выход</target>
+      </trans-unit>
+      <trans-unit id="19bc30a69a42ebee22b9219fe4476926">
+        <source>Разработчик</source>
+        <target state="needs-translation">Разработчик</target>
+      </trans-unit>
+      <trans-unit id="8315a04bc1bf7a0f6d37ea1555d2f6fb">
+        <source>Финансовая поддержка</source>
+        <target state="needs-translation">Финансовая поддержка</target>
+      </trans-unit>
+      <trans-unit id="593a439970f1dd03cfbf956b1bb9f250">
+        <source>перейти</source>
+        <target state="needs-translation">перейти</target>
+      </trans-unit>
+      <trans-unit id="9ee2770f56339d2fdc2357f2a2abacd9">
+        <source>Контактная информация</source>
+        <target state="needs-translation">Контактная информация</target>
+      </trans-unit>
+      <trans-unit id="bdeb8fb02326bd4bc9f1736e31218913">
+        <source>Пользовательское соглашение</source>
+        <target state="needs-translation">Пользовательское соглашение</target>
+      </trans-unit>
+      <trans-unit id="492236833ede4a25b49badc1fe3498c9">
+        <source>База данных</source>
+        <target state="needs-translation">База данных</target>
+      </trans-unit>
+      <trans-unit id="a7297905adb45fb76f3626e9a9460839">
+        <source>Создаёт недостающие таблицы ядра и модулей. Уже записанные строки не удаляет.</source>
+        <target state="needs-translation">Создаёт недостающие таблицы ядра и модулей. Уже записанные строки не удаляет.</target>
+      </trans-unit>
+      <trans-unit id="7ec062e045c2be9b08ca7e74fe2b7d6a">
+        <source>Создать / обновить таблицы</source>
+        <target state="needs-translation">Создать / обновить таблицы</target>
+      </trans-unit>
+      <trans-unit id="b6259c67a297711ece95f5e8a944d826">
+        <source>Регистрирую {method} для {controller}</source>
+        <target state="needs-translation">Регистрирую {method} для {controller}</target>
+      </trans-unit>
+      <trans-unit id="44888d830b75c53a6f8129c526b600a5">
+        <source>Запрашиваю {method} у {controller}</source>
+        <target state="needs-translation">Запрашиваю {method} у {controller}</target>
+      </trans-unit>
+      <trans-unit id="d9d57b0674dc68c76ab2cac60637a1f1">
+        <source>Ожидалась операция миграции</source>
+        <target state="needs-translation">Ожидалась операция миграции</target>
+      </trans-unit>
+      <trans-unit id="3f5483301562736ae41b06e77e81a40e">
+        <source>Модели отличаются от базы, записаны миграции: {tables}</source>
+        <target state="needs-translation">Модели отличаются от базы, записаны миграции: {tables}</target>
+      </trans-unit>
+      <trans-unit id="0ea1a89641c70ae09980ed4e158a2031">
+        <source>Не созданы таблицы: {list}</source>
+        <target state="needs-translation">Не созданы таблицы: {list}</target>
+      </trans-unit>
+      <trans-unit id="93c7f382454c14246eb1fa15aa213ff7">
+        <source>Таблицы на месте: {count}</source>
+        <target state="needs-translation">Таблицы на месте: {count}</target>
+      </trans-unit>
+      <trans-unit id="1d2d1a462ac6b42152b2121b119b525f">
+        <source>Сначала накатите ожидающие миграции</source>
+        <target state="needs-translation">Сначала накатите ожидающие миграции</target>
+      </trans-unit>
+      <trans-unit id="378dc482a80495fe292af40eb269ec79">
+        <source>Статус миграции: {state}</source>
+        <target state="needs-translation">Статус миграции: {state}</target>
+      </trans-unit>
+      <trans-unit id="4fcb9b93a08d698199ae18a9b6e4050b">
+        <source>Записей миграций удалено: {count}</source>
+        <target state="needs-translation">Записей миграций удалено: {count}</target>
+      </trans-unit>
+      <trans-unit id="9fe10529e9a9392587f315c10f0194cc">
+        <source>Кеш скомпелированных схем удалён</source>
+        <target state="needs-translation">Кеш скомпелированных схем удалён</target>
+      </trans-unit>
+      <trans-unit id="58a7b9980525af7bff35985bb5f8997b">
+        <source>Количество ожидающих миграций: {count}</source>
+        <target state="needs-translation">Количество ожидающих миграций: {count}</target>
+      </trans-unit>
+      <trans-unit id="221afdeeb42669d692a66770c1e43b1a">
+        <source>Схема уже собирается в этом запросе</source>
+        <target state="needs-translation">Схема уже собирается в этом запросе</target>
+      </trans-unit>
+      <trans-unit id="828cdca7b5cdf947e8d7a3e417fe4aba">
+        <source>Не загружена модель {file}</source>
+        <target state="needs-translation">Не загружена модель {file}</target>
+      </trans-unit>
+      <trans-unit id="2b1c2bfef803ed71133e1fd170107dc3">
+        <source>Компиляция схем завершена</source>
+        <target state="needs-translation">Компиляция схем завершена</target>
+      </trans-unit>
+      <trans-unit id="6c8321c8cb45489634cf23b5a4878e05">
+        <source>Не удалось прочитать конфигурацию драйвера</source>
+        <target state="needs-translation">Не удалось прочитать конфигурацию драйвера</target>
+      </trans-unit>
+      <trans-unit id="4208feb0f1623a45f08adba7b0fdb17f">
+        <source>Не удалось получить информацию о модуле: {message}</source>
+        <target state="needs-translation">Не удалось получить информацию о модуле: {message}</target>
+      </trans-unit>
+      <trans-unit id="1abbe849bd9b6f39ddfb9df9dde0b8f6">
+        <source>Идентификация плагина должна быть подклассом AbstractModuleIdentity</source>
+        <target state="needs-translation">Идентификация плагина должна быть подклассом AbstractModuleIdentity</target>
+      </trans-unit>
+      <trans-unit id="31a1f1e5de52ea842f69732c753a7cb4">
+        <source>Ошибка при инициализации идентификации модуля: {error}</source>
+        <target state="needs-translation">Ошибка при инициализации идентификации модуля: {error}</target>
+      </trans-unit>
+      <trans-unit id="a5ab25ad8cfb02a899eb86f8fefad8be">
+        <source>Недопустимое имя колонки: {name}</source>
+        <target state="needs-translation">Недопустимое имя колонки: {name}</target>
+      </trans-unit>
+      <trans-unit id="91aca45dde7e521589f16bae3e32cc75">
+        <source>Нужен явный список колонок: нельзя выбирать все поля сразу.</source>
+        <target state="needs-translation">Нужен явный список колонок: нельзя выбирать все поля сразу.</target>
+      </trans-unit>
+      <trans-unit id="dd72ffa910d2d2f9488bbf42ed3c0e48">
+        <source>Недопустимый хеш сессии. Обновите страницу и повторите.</source>
+        <target state="needs-translation">Недопустимый хеш сессии. Обновите страницу и повторите.</target>
+      </trans-unit>
+      <trans-unit id="a31f6f5bee1444a220bb4dc66d4012b4">
+        <source>Не удалось загрузить карту PSR-4: {msg}</source>
+        <target state="needs-translation">Не удалось загрузить карту PSR-4: {msg}</target>
+      </trans-unit>
+      <trans-unit id="7de2644f8f344e4797d0118245ee0698">
+        <source>Подмешиваем сателлиты модуля: {host}</source>
+        <target state="needs-translation">Подмешиваем сателлиты модуля: {host}</target>
+      </trans-unit>
+      <trans-unit id="b8d5a17e217727cfb259a411400f836f">
+        <source>Настройки сохранены ({code})</source>
+        <target state="needs-translation">Настройки сохранены ({code})</target>
+      </trans-unit>
+      <trans-unit id="41051500b9924df670ebcc3528e89ae0">
+        <source>Миграции</source>
+        <target state="needs-translation">Миграции</target>
+      </trans-unit>
+      <trans-unit id="c665d401097529f7f09717764178123b">
+        <source>Выполнено</source>
+        <target state="needs-translation">Выполнено</target>
+      </trans-unit>
+      <trans-unit id="10913d944c2d5db958dc661e6aa09105">
+        <source>ожидают</source>
+        <target state="needs-translation">ожидают</target>
+      </trans-unit>
+      <trans-unit id="57e4262fc1e0352c5a886ca37653670f">
+        <source>учёт без файла</source>
+        <target state="needs-translation">учёт без файла</target>
+      </trans-unit>
+      <trans-unit id="cebb4ac23b22aa040ec593f0f07dfe20">
+        <source>Создать из моделей</source>
+        <target state="needs-translation">Создать из моделей</target>
+      </trans-unit>
+      <trans-unit id="cb94307e1333f8fd4ad26988ae70ca87">
+        <source>Накатить ожидающие</source>
+        <target state="needs-translation">Накатить ожидающие</target>
+      </trans-unit>
+      <trans-unit id="ba40fba6e75798de7d5c766af158cc46">
+        <source>Откатить последнюю выполненную миграцию?</source>
+        <target state="needs-translation">Откатить последнюю выполненную миграцию?</target>
+      </trans-unit>
+      <trans-unit id="8a3ee27330c4b517adb6559eb5b5d0a4">
+        <source>Откатить шаг</source>
+        <target state="needs-translation">Откатить шаг</target>
+      </trans-unit>
+      <trans-unit id="95f03fa12fe071181a7cab7fdd1c489e">
+        <source>Удалить записи учёта, для которых нет файла? Таблицы данных не меняются.</source>
+        <target state="needs-translation">Удалить записи учёта, для которых нет файла? Таблицы данных не меняются.</target>
+      </trans-unit>
+      <trans-unit id="03b7167024d1e1a096f35387e370294e">
+        <source>Удалить учёт без файлов</source>
+        <target state="needs-translation">Удалить учёт без файлов</target>
+      </trans-unit>
+      <trans-unit id="5f861594ecc377e8f23932402e22f2c2">
+        <source>Миграция</source>
+        <target state="needs-translation">Миграция</target>
+      </trans-unit>
+      <trans-unit id="437cacd5742317c30ce4fd888d377ab9">
+        <source>Создана</source>
+        <target state="needs-translation">Создана</target>
+      </trans-unit>
+      <trans-unit id="7203f7a4ff564cb876e8db54c903dbfc">
+        <source>Статус</source>
+        <target state="needs-translation">Статус</target>
+      </trans-unit>
+      <trans-unit id="7a99376002aafcc88053bfc21ac3db7f">
+        <source>Выполнена</source>
+        <target state="needs-translation">Выполнена</target>
+      </trans-unit>
+      <trans-unit id="2eec59310ff6fb55968f36d7a38102a0">
+        <source>выполнена</source>
+        <target state="needs-translation">выполнена</target>
+      </trans-unit>
+      <trans-unit id="e35bdf8d70567c75177a61c1237e188f">
+        <source>ожидает</source>
+        <target state="needs-translation">ожидает</target>
+      </trans-unit>
+      <trans-unit id="49211ec8c36dafc205665c71bba1b684">
+        <source>Запись учёта есть, файла нет</source>
+        <target state="needs-translation">Запись учёта есть, файла нет</target>
+      </trans-unit>
+      <trans-unit id="9778840a0100cb30c982876741b0b5a2">
+        <source>SQL</source>
+        <target state="needs-translation">SQL</target>
+      </trans-unit>
+      <trans-unit id="d2c66006ee332474d62886bdcc14a93d">
+        <source>Пометить выполненной без запуска SQL?</source>
+        <target state="needs-translation">Пометить выполненной без запуска SQL?</target>
+      </trans-unit>
+      <trans-unit id="ef77eeacbef0c3dae8fd4fa2cd7c0926">
+        <source>Файлов миграций пока нет</source>
+        <target state="needs-translation">Файлов миграций пока нет</target>
+      </trans-unit>
+      <trans-unit id="5185b8ade88c2c4f09fed71a3d24250a">
+        <source>Скачать логи</source>
+        <target state="needs-translation">Скачать логи</target>
+      </trans-unit>
+      <trans-unit id="5cc2198b0fc98b38b2abe640e289ff0f">
+        <source>Создано файлов миграций: {count}</source>
+        <target state="needs-translation">Создано файлов миграций: {count}</target>
+      </trans-unit>
+      <trans-unit id="079711c06b1ac69ef62a7bcc79fbd8a2">
+        <source>Накачено миграций: {count}</source>
+        <target state="needs-translation">Накачено миграций: {count}</target>
+      </trans-unit>
+      <trans-unit id="5768925b90d1c621503b3c0f370a7a4c">
+        <source>Нет выполненных миграций для отката</source>
+        <target state="needs-translation">Нет выполненных миграций для отката</target>
+      </trans-unit>
+      <trans-unit id="fafcf213028698c2e3c29a158a0a6d19">
+        <source>Откачена миграция {name}</source>
+        <target state="needs-translation">Откачена миграция {name}</target>
+      </trans-unit>
+      <trans-unit id="b94dcc42565acafad4e08860d15c4e0b">
+        <source>Удалено записей учёта: {count}</source>
+        <target state="needs-translation">Удалено записей учёта: {count}</target>
+      </trans-unit>
+      <trans-unit id="fa575d1493d1de8a3cac52bb15da6f86">
+        <source>Неизвестное действие</source>
+        <target state="needs-translation">Неизвестное действие</target>
+      </trans-unit>
+      <trans-unit id="080e563f868e892b2fc03f8e5abf24bd">
+        <source>Миграция помечена выполненной</source>
+        <target state="needs-translation">Миграция помечена выполненной</target>
+      </trans-unit>
+      <trans-unit id="0d0a3d4b415fd3890dfa608bb6041006">
+        <source>Не удалось создать таблицы: {list}</source>
+        <target state="needs-translation">Не удалось создать таблицы: {list}</target>
+      </trans-unit>
+      <trans-unit id="34d8df1345127063f5d1d21bae314117">
+        <source>Запись журнала удалена: {uuid}</source>
+        <target state="needs-translation">Запись журнала удалена: {uuid}</target>
+      </trans-unit>
+      <trans-unit id="4dede4bb1709edf22c6298fe657fe1ff">
+        <source>Отметьте хотя бы одну строку</source>
+        <target state="needs-translation">Отметьте хотя бы одну строку</target>
+      </trans-unit>
+      <trans-unit id="f7d0107ce13c897e9747d24e996092cb">
+        <source>Слишком много строк: не больше {max}</source>
+        <target state="needs-translation">Слишком много строк: не больше {max}</target>
+      </trans-unit>
+      <trans-unit id="9e757c3bb5d49a14888465396a58ffd0">
+        <source>Скачан ZIP журнала: {count} записей</source>
+        <target state="needs-translation">Скачан ZIP журнала: {count} записей</target>
+      </trans-unit>
+      <trans-unit id="961adb0a2db73de0b8396ec5521065fc">
+        <source>Политика пакетов: {message}</source>
+        <target state="needs-translation">Политика пакетов: {message}</target>
+      </trans-unit>
+      <trans-unit id="da4aefc46e3505c3dd302edde53ca6e9">
+        <source>Composer {action} {package}: {message}</source>
+        <target state="needs-translation">Composer {action} {package}: {message}</target>
+      </trans-unit>
+      <trans-unit id="f51cdaccbc1baef3dd86640c7bf1a37a">
+        <source>Composer {action} {package}</source>
+        <target state="needs-translation">Composer {action} {package}</target>
+      </trans-unit>
+      <trans-unit id="d05cbcc47ba22cb55f54ea11336e23a7">
+        <source>Публичный заголовок {id}: {state}</source>
+        <target state="needs-translation">Публичный заголовок {id}: {state}</target>
+      </trans-unit>
+      <trans-unit id="5f00e79ac66066de10c64d58071dd4a2">
+        <source>включён</source>
+        <target state="needs-translation">включён</target>
+      </trans-unit>
+      <trans-unit id="345843dee6f2f31fe2d47bf8fb7752d2">
+        <source>выключен</source>
+        <target state="needs-translation">выключен</target>
+      </trans-unit>
+      <trans-unit id="64b89f496d62a4f91fd83f6d97373902">
+        <source>Не указана миграция или направление</source>
+        <target state="needs-translation">Не указана миграция или направление</target>
+      </trans-unit>
+      <trans-unit id="2ad46e25203b8034e7042e5ef1560714">
+        <source>Скачан SQL миграции {id} ({direction})</source>
+        <target state="needs-translation">Скачан SQL миграции {id} ({direction})</target>
+      </trans-unit>
+      <trans-unit id="3f86c9d338252d47336c545b2ee1e237">
+        <source>Синхронизация ресурсов: {count}</source>
+        <target state="needs-translation">Синхронизация ресурсов: {count}</target>
+      </trans-unit>
+      <trans-unit id="f105d36b637fab9d4d6cacc3bce085d2">
+        <source>Каркас модуля {dir} записан</source>
+        <target state="needs-translation">Каркас модуля {dir} записан</target>
+      </trans-unit>
+      <trans-unit id="65ddf1e51625b59a5c450a86118df3f1">
+        <source>На сервере нет расширения PHP zip</source>
+        <target state="needs-translation">На сервере нет расширения PHP zip</target>
+      </trans-unit>
+      <trans-unit id="d809da0e3d9a6e1aaf4573ff967940b5">
+        <source>Выбранные записи не найдены</source>
+        <target state="needs-translation">Выбранные записи не найдены</target>
+      </trans-unit>
+      <trans-unit id="372b066f9e6dfa8c4fa0048bba39ca19">
+        <source>Не удалось создать архив</source>
+        <target state="needs-translation">Не удалось создать архив</target>
+      </trans-unit>
+      <trans-unit id="934c8d13f6c7d44d65a2ab4f3085e90e">
+        <source>Не удалось записать архив</source>
+        <target state="needs-translation">Не удалось записать архив</target>
+      </trans-unit>
+      <trans-unit id="82198a8d397b05b17dd362e5231979ff">
+        <source>Публичный ресурс сохранён: {path}</source>
+        <target state="needs-translation">Публичный ресурс сохранён: {path}</target>
+      </trans-unit>
+      <trans-unit id="7dc7812e8980418ffd0b8f9bdca5f7b1">
+        <source>Публичный ресурс {id}: {state}</source>
+        <target state="needs-translation">Публичный ресурс {id}: {state}</target>
+      </trans-unit>
+      <trans-unit id="71294ef954d92522ace888ec7a49c729">
+        <source>Публичный ресурс удалён: {id}</source>
+        <target state="needs-translation">Публичный ресурс удалён: {id}</target>
+      </trans-unit>
+      <trans-unit id="8aca843a7663520325141df56bef94e6">
+        <source>Порядок публичных ресурсов {kind} изменён</source>
+        <target state="needs-translation">Порядок публичных ресурсов {kind} изменён</target>
+      </trans-unit>
+      <trans-unit id="514542a67f344d8468baa2aa69b1feda">
+        <source>Публичный ресурс сохранён: {id}</source>
+        <target state="needs-translation">Публичный ресурс сохранён: {id}</target>
+      </trans-unit>
+      <trans-unit id="e049e8f326c82a7d3bfd69f6bd28522e">
+        <source>Драйвер базы не поддерживает выгрузку SQL</source>
+        <target state="needs-translation">Драйвер базы не поддерживает выгрузку SQL</target>
+      </trans-unit>
+      <trans-unit id="4fad5b07b652d1be028ec4970721e5a2">
+        <source>Миграция: {name}</source>
+        <target state="needs-translation">Миграция: {name}</target>
+      </trans-unit>
+      <trans-unit id="f693ac1865eaf4f4f35433917c56e79c">
+        <source>Не удалось собрать SQL для {step}</source>
+        <target state="needs-translation">Не удалось собрать SQL для {step}</target>
+      </trans-unit>
+      <trans-unit id="115b183c1091e2fcd36efae0ebaebdec">
+        <source>Не удалось собрать SQL: {error}</source>
+        <target state="needs-translation">Не удалось собрать SQL: {error}</target>
+      </trans-unit>
+      <trans-unit id="fa90a9b70acebe470dd84a957832639b">
+        <source>Миграция не найдена</source>
+        <target state="needs-translation">Миграция не найдена</target>
+      </trans-unit>
+      <trans-unit id="653713594d0de901098761bd122bba91">
+        <source>Каталог кэша недоступен для записи</source>
+        <target state="needs-translation">Каталог кэша недоступен для записи</target>
+      </trans-unit>
+      <trans-unit id="4b2d42d53025aad5e9da138577a49ea4">
+        <source>Не удалось записать временный файл</source>
+        <target state="needs-translation">Не удалось записать временный файл</target>
+      </trans-unit>
+      <trans-unit id="6fa190872c419d705b463fe19ea30344">
+        <source>Сервер не ответил</source>
+        <target state="needs-translation">Сервер не ответил</target>
+      </trans-unit>
+      <trans-unit id="c82b4016f3b55b65d727fff8b4f3aa1d">
+        <source>Ключ не найден</source>
+        <target state="needs-translation">Ключ не найден</target>
+      </trans-unit>
+      <trans-unit id="36d19559f6c94474a2d9e6bfdeec1e79">
+        <source>Адрес сайта пустой</source>
+        <target state="needs-translation">Адрес сайта пустой</target>
+      </trans-unit>
+      <trans-unit id="9b499fc1e00567415ee16544fe9de625">
+        <source>Помощь по этой лицензии уже кончилась</source>
+        <target state="needs-translation">Помощь по этой лицензии уже кончилась</target>
+      </trans-unit>
+      <trans-unit id="80f0cfa704aa483e7b1c0aaeae0db434">
+        <source>Публичный заголовок удалён: {id}</source>
+        <target state="needs-translation">Публичный заголовок удалён: {id}</target>
+      </trans-unit>
+      <trans-unit id="c9084eeb7f88482bd49653d251df2c18">
+        <source>Порядок публичных заголовков изменён</source>
+        <target state="needs-translation">Порядок публичных заголовков изменён</target>
+      </trans-unit>
+      <trans-unit id="dfe5841f302a1ce2095bb514e7131039">
+        <source>Публичный заголовок сохранён: {name}</source>
+        <target state="needs-translation">Публичный заголовок сохранён: {name}</target>
+      </trans-unit>
+      <trans-unit id="84998325451483386d5501d712f828d4">
+        <source>Подтверждение</source>
+        <target state="needs-translation">Подтверждение</target>
+      </trans-unit>
+      <trans-unit id="734867fbdda53ce867c945d19ec8f5b3">
+        <source>Работаем с миграциями…</source>
+        <target state="needs-translation">Работаем с миграциями…</target>
+      </trans-unit>
+      <trans-unit id="864777f63b4a70691acb5c425791f89e">
+        <source>Готовим файл…</source>
+        <target state="needs-translation">Готовим файл…</target>
+      </trans-unit>
+      <trans-unit id="638c57fd0a7168a4649a8f346be6de1f">
+        <source>Не удалось скачать файл</source>
+        <target state="needs-translation">Не удалось скачать файл</target>
+      </trans-unit>
+      <trans-unit id="0af0724c4989ee3d83f7c2975ee86a63">
+        <source>Скачать SQL миграции</source>
+        <target state="needs-translation">Скачать SQL миграции</target>
+      </trans-unit>
+      <trans-unit id="4ee858e657b1d01b682533ca08a9ec77">
+        <source>У миграции есть откат. Какой SQL скачать?</source>
+        <target state="needs-translation">У миграции есть откат. Какой SQL скачать?</target>
+      </trans-unit>
+      <trans-unit id="f472ecd00914ebf271150aa450b7b306">
+        <source>Вперёд (up)</source>
+        <target state="needs-translation">Вперёд (up)</target>
+      </trans-unit>
+      <trans-unit id="4568108d3272e4f8db6dfa7020179844">
+        <source>Назад (down)</source>
+        <target state="needs-translation">Назад (down)</target>
+      </trans-unit>
+      <trans-unit id="1c49cfbe24781cce6ae8acca2f4552ac">
+        <source>Оба</source>
+        <target state="needs-translation">Оба</target>
+      </trans-unit>
+      <trans-unit id="d0dcfe17276881a38fa711552c7082ff">
+        <source>Понятно</source>
+        <target state="needs-translation">Понятно</target>
+      </trans-unit>
+      <trans-unit id="779bd91770a952ae9d5b427728326552">
+        <source>Администраторы</source>
+        <target state="needs-translation">Администраторы</target>
+      </trans-unit>
+      <trans-unit id="be5fecb776ba79ac5ad0830b47b7793c">
+        <source>Показывать панель отладки</source>
+        <target state="needs-translation">Показывать панель отладки</target>
+      </trans-unit>
+      <trans-unit id="cbfb6df00a2aa9810be4f738fd4e8546">
+        <source>Нижняя панель с SQL-запросами ($db, Cycle и прочие). Не зависит от «Режим отладки» и &lt;code&gt;?dc_debug=1&lt;/code&gt; — достаточно этой настройки, группы и места показа. По умолчанию выключено.</source>
+        <target state="needs-translation">Нижняя панель с SQL-запросами ($db, Cycle и прочие). Не зависит от «Режим отладки» и &lt;code&gt;?dc_debug=1&lt;/code&gt; — достаточно этой настройки, группы и места показа. По умолчанию выключено.</target>
+      </trans-unit>
+      <trans-unit id="7ba79aafb3b4a97e0a6733b138172078">
+        <source>Панель в админке</source>
+        <target state="needs-translation">Панель в админке</target>
+      </trans-unit>
+      <trans-unit id="1e6d6f53184d2354cbfacd3e4f9d7a36">
+        <source>Показывать панель на всех страницах admin.php: настройки DLE, чужие модули и DevCraft.</source>
+        <target state="needs-translation">Показывать панель на всех страницах admin.php: настройки DLE, чужие модули и DevCraft.</target>
+      </trans-unit>
+      <trans-unit id="169ac6917ad0ad72819bd27e6e79359d">
+        <source>Панель на сайте</source>
+        <target state="needs-translation">Панель на сайте</target>
+      </trans-unit>
+      <trans-unit id="4c1cf748589c6f8ed23c956a4cfac72e">
+        <source>Показывать панель на публичных страницах сайта. Сбор SQL только у разрешённых групп.</source>
+        <target state="needs-translation">Показывать панель на публичных страницах сайта. Сбор SQL только у разрешённых групп.</target>
+      </trans-unit>
+      <trans-unit id="a033e462847d8309b52fbbf764cfe578">
+        <source>Группы с доступом к панели</source>
+        <target state="needs-translation">Группы с доступом к панели</target>
+      </trans-unit>
+      <trans-unit id="c8f5573f1511df10d84cf3a40a549cf1">
+        <source>Панель видна только выбранным группам. По умолчанию — администраторы.</source>
+        <target state="needs-translation">Панель видна только выбранным группам. По умолчанию — администраторы.</target>
+      </trans-unit>
+      <trans-unit id="9eaf288a3031ca25bb796c8aea005226">
+        <source>Если не выбрано ни одной группы, панель скрыта для всех.</source>
+        <target state="needs-translation">Если не выбрано ни одной группы, панель скрыта для всех.</target>
+      </trans-unit>
+      <trans-unit id="1f33d2f4260c9c4c9700a53d90974d95">
+        <source>В списке только группы с доступом в админку: панель показывает SQL-запросы.</source>
+        <target state="needs-translation">В списке только группы с доступом в админку: панель показывает SQL-запросы.</target>
+      </trans-unit>
+      <trans-unit id="bf815f027fd603076331d216aa9cf296">
+        <source>Источники SQL в панели</source>
+        <target state="needs-translation">Источники SQL в панели</target>
+      </trans-unit>
+      <trans-unit id="1cadb675e47c9a1a2d0a148c559babbe">
+        <source>Какие вкладки показывать в панели. Вкладка All собирает выбранные источники.</source>
+        <target state="needs-translation">Какие вкладки показывать в панели. Вкладка All собирает выбранные источники.</target>
+      </trans-unit>
+      <trans-unit id="e137d6881d6d197591c74dd781267b8f">
+        <source>Если ничего не выбрано — SQL-вкладки пустые, остаётся только время запроса.</source>
+        <target state="needs-translation">Если ничего не выбрано — SQL-вкладки пустые, остаётся только время запроса.</target>
+      </trans-unit>
+      <trans-unit id="e8636bc7826bba616c294481d2752750">
+        <source>$db (DLE)</source>
+        <target state="needs-translation">$db (DLE)</target>
+      </trans-unit>
+      <trans-unit id="7797d9b09d6bf003e96815adf279fb50">
+        <source>Cycle ORM</source>
+        <target state="needs-translation">Cycle ORM</target>
+      </trans-unit>
+      <trans-unit id="0ffe722bca4921a22484918551d22d36">
+        <source>Прочие</source>
+        <target state="needs-translation">Прочие</target>
+      </trans-unit>
+      <trans-unit id="79cf407efa1bc947eaeeb68891a895e6">
+        <source>DevCraft: Админ панель</source>
+        <target state="needs-translation">DevCraft: Админ панель</target>
+      </trans-unit>
+      <trans-unit id="03091d02fa612dff08787b28aa76bddb">
+        <source>Настройки → Отладка: показ панели SQL (админка / сайт), группы с доступом и выбор источников ($db, Cycle, прочие) — по тому же принципу, что у DLEToolbar.</source>
+        <target state="needs-translation">Настройки → Отладка: показ панели SQL (админка / сайт), группы с доступом и выбор источников ($db, Cycle, прочие) — по тому же принципу, что у DLEToolbar.</target>
+      </trans-unit>
+      <trans-unit id="14eb8795f2235ea4ea67c2bfd87cec6c">
+        <source>Проверка ключа лицензии: админка умеет спросить сервер, настоящий ли ключ, и получить ответ для окна платного плагина.</source>
+        <target state="needs-translation">Проверка ключа лицензии: админка умеет спросить сервер, настоящий ли ключ, и получить ответ для окна платного плагина.</target>
+      </trans-unit>
+      <trans-unit id="f97d8217b6193ebeeb1d9bcff831a0c6">
+        <source>Добавлена возможность расширить плагин при помощи метода extends в манифесте плагина</source>
+        <target state="needs-translation">Добавлена возможность расширить плагин при помощи метода extends в манифесте плагина</target>
+      </trans-unit>
+      <trans-unit id="c2dec54a4c66f83d9c34dee3e7579d6a">
+        <source>Верхняя панель: язык, тема, имя и картинка пользователя. В меню — профиль на сайте и выход. Смена языка и темы пишется в настройки и обновляет страницу. Текущий язык в списке подсвечен.</source>
+        <target state="needs-translation">Верхняя панель: язык, тема, имя и картинка пользователя. В меню — профиль на сайте и выход. Смена языка и темы пишется в настройки и обновляет страницу. Текущий язык в списке подсвечен.</target>
+      </trans-unit>
+      <trans-unit id="ce67a0a1cae9c2001097a3965ea1497e">
+        <source>В верхней панели кнопка «Очистить кеш»: чистит кэш DLE и DevCraft и возвращает в тот же раздел.</source>
+        <target state="needs-translation">В верхней панели кнопка «Очистить кеш»: чистит кэш DLE и DevCraft и возвращает в тот же раздел.</target>
+      </trans-unit>
+      <trans-unit id="3ecdb20bf569084b8022ca07217ebe9a">
+        <source>На главной панели кнопка «Создать / обновить таблицы»: создаёт недостающие таблицы моделей, не удаляя уже записанные строки.</source>
+        <target state="needs-translation">На главной панели кнопка «Создать / обновить таблицы»: создаёт недостающие таблицы моделей, не удаляя уже записанные строки.</target>
+      </trans-unit>
+      <trans-unit id="ee18e76e6b8cfaa6b5a14a5e4caaa22f">
+        <source>Раздел «Миграции»: список миграций всех модулей со статусами, кнопки «Создать из моделей», «Накатить ожидающие», «Откатить шаг», «Пометить выполненной» и скачивание SQL (вперёд, назад или оба) без изменения базы.</source>
+        <target state="needs-translation">Раздел «Миграции»: список миграций всех модулей со статусами, кнопки «Создать из моделей», «Накатить ожидающие», «Откатить шаг», «Пометить выполненной» и скачивание SQL (вперёд, назад или оба) без изменения базы.</target>
+      </trans-unit>
+      <trans-unit id="79d3164e008b65a2fd9318e8c87a750d">
+        <source>Миграции лежат в каталоге модуля-владельца модели: modules/{Name}/Migrations. Генератор новых модулей создаёт этот каталог.</source>
+        <target state="needs-translation">Миграции лежат в каталоге модуля-владельца модели: modules/{Name}/Migrations. Генератор новых модулей создаёт этот каталог.</target>
+      </trans-unit>
+      <trans-unit id="6e48dde1b64978a3ee814437b99a2f2e">
+        <source>На странице 500 кнопка «Проверить миграции» рядом с «Очистить кеш»; при ошибке «Undefined schema» в AJAX открывается окно со ссылкой на миграции.</source>
+        <target state="needs-translation">На странице 500 кнопка «Проверить миграции» рядом с «Очистить кеш»; при ошибке «Undefined schema» в AJAX открывается окно со ссылкой на миграции.</target>
+      </trans-unit>
+      <trans-unit id="315a0734c20b072d332c44a90013dd4a">
+        <source>В «Выводе логов» кнопка «Скачать логи»: отмеченные строки уходят в ZIP по пути плагин/функция/тип.log.</source>
+        <target state="needs-translation">В «Выводе логов» кнопка «Скачать логи»: отмеченные строки уходят в ZIP по пути плагин/функция/тип.log.</target>
+      </trans-unit>
+      <trans-unit id="c4a0bb14ec40dca39847c7f45121d191">
+        <source>Идентификация плагина была переработана и расширена</source>
+        <target state="needs-translation">Идентификация плагина была переработана и расширена</target>
+      </trans-unit>
+      <trans-unit id="234c4e45b326daa6b45323a64ddb8865">
+        <source>Общий каталог src/database/migrations удалён. Записи учёта без файлов удаляются сами; таблицы с данными не трогаются.</source>
+        <target state="needs-translation">Общий каталог src/database/migrations удалён. Записи учёта без файлов удаляются сами; таблицы с данными не трогаются.</target>
+      </trans-unit>
+      <trans-unit id="d070b59a7b8451d8450a30c29e5a805a">
+        <source>Списки публичных CSS/JS/meta (`dc_public_assets` / `dc_public_headers`) читаются через CacheControl (TTL = cache_timer); после правки в админке или sync манифестов пул сбрасывается. При включённом debug в настройках чтение кэша отключено — как у остального CacheControl.</source>
+        <target state="needs-translation">Списки публичных CSS/JS/meta (`dc_public_assets` / `dc_public_headers`) читаются через CacheControl (TTL = cache_timer); после правки в админке или sync манифестов пул сбрасывается. При включённом debug в настройках чтение кэша отключено — как у остального CacheControl.</target>
+      </trans-unit>
+      <trans-unit id="6c57781b923601862c3dc76e9e1c1b76">
+        <source>Панель отладки (SQL) включается настройкой «Показывать панель отладки» и не требует «Режим отладки» / &lt;code&gt;?dc_debug=1&lt;/code&gt;. По умолчанию выключена; сбор SQL только у разрешённых групп (не у гостей).</source>
+        <target state="needs-translation">Панель отладки (SQL) включается настройкой «Показывать панель отладки» и не требует «Режим отладки» / &lt;code&gt;?dc_debug=1&lt;/code&gt;. По умолчанию выключена; сбор SQL только у разрешённых групп (не у гостей).</target>
+      </trans-unit>
+      <trans-unit id="227e80fd81a1fea49a27ee63dac94a9c">
+        <source>Ядро не тянет Admin DebugToolbar напрямую: мост `DebugHooks`; Cycle SQL-логгер только при запущенной панели; карта PSR-4 из `module_psr4.php` без scandir на каждый hit.</source>
+        <target state="needs-translation">Ядро не тянет Admin DebugToolbar напрямую: мост `DebugHooks`; Cycle SQL-логгер только при запущенной панели; карта PSR-4 из `module_psr4.php` без scandir на каждый hit.</target>
+      </trans-unit>
+      <trans-unit id="f4b774a3e25309158604434c0b2762f2">
+        <source>Схемы настроек модулей грузятся лениво; контексты модулей кэшируются на запрос — обход extends больше не дергает settings.schema.php (и SQL в нём) по три раза.</source>
+        <target state="needs-translation">Схемы настроек модулей грузятся лениво; контексты модулей кэшируются на запрос — обход extends больше не дергает settings.schema.php (и SQL в нём) по три раза.</target>
+      </trans-unit>
+      <trans-unit id="a6f615bd72a518c07e8ead3e92b86d73">
+        <source>Список манифестов: только каталоги верхнего уровня + кэш на запрос (раньше полный обход дерева modules съедал сотни мс на старте DevCraft).</source>
+        <target state="needs-translation">Список манифестов: только каталоги верхнего уровня + кэш на запрос (раньше полный обход дерева modules съедал сотни мс на старте DevCraft).</target>
+      </trans-unit>
+      <trans-unit id="d6f86065a6eb003417065a9138de4b07">
+        <source>PSR-4 при boot: лёгкая карта namespace/path с файловым кэшем (`module_psr4.php`) — публичный hit не `require` все manifest.php.</source>
+        <target state="needs-translation">PSR-4 при boot: лёгкая карта namespace/path с файловым кэшем (`module_psr4.php`) — публичный hit не `require` все manifest.php.</target>
+      </trans-unit>
+      <trans-unit id="20afff6d3c15ecaf72e1f496b54acda5">
+        <source>Публичный hit: автозагрузчик DevCraft больше не вызывает findFile на каждый класс DLE/темы (только `DevCraft\\*` и PhpStorm) — иначе «генерация страницы» раздувалась сотнями мс при включённом Admin.</source>
+        <target state="needs-translation">Публичный hit: автозагрузчик DevCraft больше не вызывает findFile на каждый класс DLE/темы (только `DevCraft\\*` и PhpStorm) — иначе «генерация страницы» раздувалась сотнями мс при включённом Admin.</target>
+      </trans-unit>
+      <trans-unit id="1f4a0bd7b16cfc95a8e96f5f27d5b6e9">
+        <source>Фильтр по диапазону: границы колонки считаются через MIN/MAX в SQL, а не загрузкой всех строк. Страница «Вывод логов» больше не падает по памяти на больших журналах.</source>
+        <target state="needs-translation">Фильтр по диапазону: границы колонки считаются через MIN/MAX в SQL, а не загрузкой всех строк. Страница «Вывод логов» больше не падает по памяти на больших журналах.</target>
+      </trans-unit>
+      <trans-unit id="fab11e640eea7735f4e69aaccbe67bc7">
+        <source>Исправлена проверка вспомогательных / дополнительных файлов (стили и скрипты) плагина</source>
+        <target state="needs-translation">Исправлена проверка вспомогательных / дополнительных файлов (стили и скрипты) плагина</target>
+      </trans-unit>
+      <trans-unit id="c87eb308cb807a70403bc77595e05285">
+        <source>В тёмной теме плоские и контурные кнопки (язык, тема, имя, ссылки на панели) больше не рисуют чёрный текст на тёмном фоне.</source>
+        <target state="needs-translation">В тёмной теме плоские и контурные кнопки (язык, тема, имя, ссылки на панели) больше не рисуют чёрный текст на тёмном фоне.</target>
+      </trans-unit>
+      <trans-unit id="e57dfd7923d6340cb679116ce50221a8">
+        <source>Если миграция говорит, что таблица или колонка уже есть, очередь не останавливается: эта запись помечается выполненной, остальные накатываются. Новые таблицы и правки колонок по-прежнему пишет сам Cycle.</source>
+        <target state="needs-translation">Если миграция говорит, что таблица или колонка уже есть, очередь не останавливается: эта запись помечается выполненной, остальные накатываются. Новые таблицы и правки колонок по-прежнему пишет сам Cycle.</target>
+      </trans-unit>
+      <trans-unit id="6dd2230f9c4e376d1957ee0063d8158f">
+        <source>Сборка схемы Cycle: модели подключаются через DLEPlugins::Check — колонки из патчей сателлитов попадают в схему и миграции. Кэш схемы сбрасывает сам сателлит при включении (файл cycle_orm_schema.ser).</source>
+        <target state="needs-translation">Сборка схемы Cycle: модели подключаются через DLEPlugins::Check — колонки из патчей сателлитов попадают в схему и миграции. Кэш схемы сбрасывает сам сателлит при включении (файл cycle_orm_schema.ser).</target>
+      </trans-unit>
+      <trans-unit id="3957c4ac3eb0381e31d27864875fa0e5">
+        <source>Отличия моделей от базы ловит отдельный сервис SchemaMigrationService: на каждую изменившуюся таблицу пишется файл миграции (виден в разделе «Миграции») и сразу накатывается. Если таблица совпадает с моделью — ни файла, ни запроса к базе. Миграция модели с патчем плагина ложится в каталог её модуля, а не в Admin.</source>
+        <target state="needs-translation">Отличия моделей от базы ловит отдельный сервис SchemaMigrationService: на каждую изменившуюся таблицу пишется файл миграции (виден в разделе «Миграции») и сразу накатывается. Если таблица совпадает с моделью — ни файла, ни запроса к базе. Миграция модели с патчем плагина ложится в каталог её модуля, а не в Admin.</target>
+      </trans-unit>
+      <trans-unit id="d777589970f4bcf1a5ff66c62a1090b6">
+        <source>Сайт больше не зависает при сборке схемы: запись журнала в базу во время сборки снова запрашивала схему, и запрос ждал сам себя, а за ним вставали все остальные. Теперь на время сборки журнал пишется только в файл, а повторный запрос схемы в том же запросе даёт ошибку, а не вечное ожидание.</source>
+        <target state="needs-translation">Сайт больше не зависает при сборке схемы: запись журнала в базу во время сборки снова запрашивала схему, и запрос ждал сам себя, а за ним вставали все остальные. Теперь на время сборки журнал пишется только в файл, а повторный запрос схемы в том же запросе даёт ошибку, а не вечное ожидание.</target>
+      </trans-unit>
+      <trans-unit id="0bb92db32250c30df8b4b2de679ed79a">
+        <source>На странице 500 и в ответе AJAX при «Undefined schema» видно: класс, файл, цепочку причин, роли в сохранённой схеме и каталоги Models. Старая неполная схема сбрасывается один раз; классы моделей подгружаются до сборки ORM.</source>
+        <target state="needs-translation">На странице 500 и в ответе AJAX при «Undefined schema» видно: класс, файл, цепочку причин, роли в сохранённой схеме и каталоги Models. Старая неполная схема сбрасывается один раз; классы моделей подгружаются до сборки ORM.</target>
+      </trans-unit>
+      <trans-unit id="6a83aec5185d376f7719f0ee3498bbc5">
+        <source>Скачивание логов в ZIP отдаёт исходный текст сообщения, а не экранированный HTML из базы.</source>
+        <target state="needs-translation">Скачивание логов в ZIP отдаёт исходный текст сообщения, а не экранированный HTML из базы.</target>
+      </trans-unit>
+      <trans-unit id="daef11d7a93855a59f9a0edfead28509">
+        <source>Скачивание SQL миграции отдаёт CREATE/ALTER, а не исходник PHP, даже если таблица уже есть в базе. В откате перед DROP TABLE пишутся DROP INDEX.</source>
+        <target state="needs-translation">Скачивание SQL миграции отдаёт CREATE/ALTER, а не исходник PHP, даже если таблица уже есть в базе. В откате перед DROP TABLE пишутся DROP INDEX.</target>
+      </trans-unit>
+      <trans-unit id="f4211cf00e95ef0491ad63f75a74ec5d">
+        <source>В таблице Composer больше нет строки «Все пакеты»: установка всех зависимостей — только кнопкой сверху.</source>
+        <target state="needs-translation">В таблице Composer больше нет строки «Все пакеты»: установка всех зависимостей — только кнопкой сверху.</target>
+      </trans-unit>
+      <trans-unit id="7b30db221f55017cf430240083659012">
+        <source>Действия админки и сбои ядра (AJAX, схема, Composer, настройки) пишутся в журнал.</source>
+        <target state="needs-translation">Действия админки и сбои ядра (AJAX, схема, Composer, настройки) пишутся в журнал.</target>
+      </trans-unit>
+      <trans-unit id="b3c2e48ba7543a4aabffba1ee3498f65">
+        <source>Генератор модулей: latin/`toTranslit` сохраняет `_` и `-`; NotificationsPushIdentity `MODULE=%dir%`, `CODE=%latin%`; каталог модуля — PascalCase от имени; `engine/inc` — slug без префикса `dle_`.</source>
+        <target state="needs-translation">Генератор модулей: latin/`toTranslit` сохраняет `_` и `-`; NotificationsPushIdentity `MODULE=%dir%`, `CODE=%latin%`; каталог модуля — PascalCase от имени; `engine/inc` — slug без префикса `dle_`.</target>
+      </trans-unit>
+      <trans-unit id="71e7c964ed39097ac96c9b5a080d5d50">
+        <source>Режим отладки: замер времени AJAX (`pipeline_ms`) больше не попадает в таблицу журнала отдельной строкой из одних чисел. Для ответа-таблицы (список строк) замер пишется рядом с `data`, не внутрь списка.</source>
+        <target state="needs-translation">Режим отладки: замер времени AJAX (`pipeline_ms`) больше не попадает в таблицу журнала отдельной строкой из одних чисел. Для ответа-таблицы (список строк) замер пишется рядом с `data`, не внутрь списка.</target>
+      </trans-unit>
+      <trans-unit id="624a648a168c09e02d2685d950cbb237">
+        <source>Общая форма настроек: после сохранения поля соседнего модуля (`{code}__поле`) снова читаются из его файла. Раньше запись шла в `devcraft/config/{code}.json`, а экран брал только файл основного модуля — переключатель вроде «Включить доставку» выглядел несохранённым.</source>
+        <target state="needs-translation">Общая форма настроек: после сохранения поля соседнего модуля (`{code}__поле`) снова читаются из его файла. Раньше запись шла в `devcraft/config/{code}.json`, а экран брал только файл основного модуля — переключатель вроде «Включить доставку» выглядел несохранённым.</target>
+      </trans-unit>
+      <trans-unit id="e1fdd5a0f65a8c3a91ba9fa2c7273274">
+        <source>Страница соседнего модуля (`action=push` и подобные) больше не показывает всю форму основного модуля. На экране только поля этого модуля; общая форма по-прежнему на `action=settings`.</source>
+        <target state="needs-translation">Страница соседнего модуля (`action=push` и подобные) больше не показывает всю форму основного модуля. На экране только поля этого модуля; общая форма по-прежнему на `action=settings`.</target>
       </trans-unit>
     </body>
   </file>

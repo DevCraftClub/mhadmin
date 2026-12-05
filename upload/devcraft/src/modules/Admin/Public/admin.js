@@ -690,21 +690,7 @@
 				const textarea = document.getElementById(targetId);
 				const text = textarea ? textarea.value : '';
 
-				if (text && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-					navigator.clipboard.writeText(text).then(function () {
-						DevCraftMetro.notifySuccess(t('Готово'), t('Текст скопирован в буфер обмена'));
-					}).catch(function () {
-						if (textarea) {
-							textarea.focus();
-							textarea.select();
-							DevCraftMetro.notifySuccess(t('Готово'), t('Текст выделен — используйте Ctrl+C'));
-						}
-					});
-				} else if (textarea) {
-					textarea.focus();
-					textarea.select();
-					DevCraftMetro.notifySuccess(t('Готово'), t('Текст выделен — используйте Ctrl+C'));
-				}
+				copyText(text, textarea);
 				return;
 			}
 
@@ -761,7 +747,160 @@
 			if (newModuleBtn && document.getElementById('new-module-form')) {
 				handleNewModuleSubmit();
 			}
+
+			const migrationsOpBtn = event.target.closest('.js-migrations-op');
+
+			if (migrationsOpBtn && !migrationsOpBtn.disabled) {
+				runMigrationsOp(migrationsOpBtn);
+				return;
+			}
+
+			const migrationSqlBtn = event.target.closest('.js-migration-sql');
+
+			if (migrationSqlBtn) {
+				chooseMigrationSql(migrationSqlBtn.dataset.id, migrationSqlBtn.dataset.hasDown === '1');
+				return;
+			}
+
+			const logsZipBtn = event.target.closest('.js-logs-zip');
+
+			if (logsZipBtn) {
+				downloadSelectedLogs(logsZipBtn.dataset.table || '#dc-logs-table');
+			}
 		});
+	}
+
+	function confirmAction(message) {
+		return new Promise(function (resolve) {
+			DevCraftMetro.dialogCreate({
+				title: t('Подтверждение'),
+				content: '<p>' + message + '</p>',
+				customButtons: [
+					{ text: t('Отмена'), cls: 'js-dialog-close', onclick: function () { resolve(false); } },
+					{ text: t('Да'), cls: 'primary js-dialog-close', onclick: function () { resolve(true); } },
+				],
+			});
+		});
+	}
+
+	function runMigrationsOp(btn) {
+		const data = { op: btn.dataset.op, id: btn.dataset.id || '', __loaderText: t('Работаем с миграциями…') };
+		const ask = btn.dataset.confirm ? confirmAction(btn.dataset.confirm) : Promise.resolve(true);
+
+		ask.then(function (ok) {
+			if (!ok) {
+				return;
+			}
+
+			DevCraftAjax.post('migrations_action', data).then(function (payload) {
+				DevCraftAjax.handleNotice(payload);
+
+				if (payload && payload.success) {
+					setTimeout(function () { window.location.reload(); }, 600);
+				}
+			}).catch(function (err) {
+				DevCraftMetro.notifyError(t('Ошибка'), t('Сеть или сервер недоступен'), err);
+			});
+		});
+	}
+
+	/**
+	 * POST в devcraft/ajax.php: JSON — уведомление, иначе файл скачивается браузером.
+	 */
+	function downloadPost(method, data) {
+		const params = { controller: 'admin', method: method };
+		const mod = document.body.dataset.mod;
+
+		if (mod) {
+			params.mod = mod;
+		}
+
+		if (DevCraft.Loader && DevCraft.Loader.show) {
+			DevCraft.Loader.show(t('Готовим файл…'));
+		}
+
+		return fetch(DevCraftAjax.url(DevCraftAjax.baseUrl(), params), {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+			body: new URLSearchParams({
+				user_hash: DevCraftAjax.getUserHash(),
+				data: JSON.stringify(data || {}),
+			}).toString(),
+		}).then(function (response) {
+			const type = response.headers.get('content-type') || '';
+
+			if (type.indexOf('json') !== -1) {
+				return DevCraftAjax.parseResponse(response).then(DevCraftAjax.handleNotice);
+			}
+
+			const disposition = response.headers.get('content-disposition') || '';
+			const match = /filename="([^"]+)"/.exec(disposition);
+
+			return response.blob().then(function (blob) {
+				const link = document.createElement('a');
+				link.href = URL.createObjectURL(blob);
+				link.download = match ? match[1] : 'download';
+				document.body.appendChild(link);
+				link.click();
+				link.remove();
+				setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+			});
+		}).catch(function (err) {
+			DevCraftMetro.notifyError(t('Ошибка'), t('Не удалось скачать файл'), err);
+		}).finally(function () {
+			if (DevCraft.Loader && DevCraft.Loader.hide) {
+				DevCraft.Loader.hide();
+			}
+		});
+	}
+
+	function chooseMigrationSql(id, hasDown) {
+		if (!hasDown) {
+			downloadPost('migration_sql', { id: id, direction: 'up' });
+			return;
+		}
+
+		const pick = function (direction) {
+			return function () { downloadPost('migration_sql', { id: id, direction: direction }); };
+		};
+
+		DevCraftMetro.dialogCreate({
+			title: t('Скачать SQL миграции'),
+			content: '<p>' + t('У миграции есть откат. Какой SQL скачать?') + '</p>',
+			customButtons: [
+				{ text: t('Вперёд (up)'), cls: 'primary js-dialog-close', onclick: pick('up') },
+				{ text: t('Назад (down)'), cls: 'warning js-dialog-close', onclick: pick('down') },
+				{ text: t('Оба'), cls: 'js-dialog-close', onclick: pick('both') },
+			],
+		});
+	}
+
+	function downloadSelectedLogs(tableSelector) {
+		const plugin = DevCraft.Metro.getLogsTablePlugin ? DevCraft.Metro.getLogsTablePlugin() : null;
+		let ids = [];
+
+		if (plugin && typeof plugin.getSelectedItems === 'function') {
+			ids = plugin.getSelectedItems().map(function (row) { return row[0]; });
+		}
+
+		if (!ids.length) {
+			document.querySelectorAll(tableSelector + ' input[name="table_row_check[]"]:checked').forEach(function (input) {
+				ids.push(input.value);
+			});
+		}
+
+		ids = ids.map(Number).filter(function (id) { return id > 0; });
+
+		if (!ids.length) {
+			DevCraftMetro.dialogCreate({
+				title: t('Скачать логи'),
+				content: '<p>' + t('Отметьте хотя бы одну строку') + '</p>',
+				customButtons: [{ text: t('Понятно'), cls: 'primary js-dialog-close' }],
+			});
+			return;
+		}
+
+		downloadPost('logs_zip', { ids: ids });
 	}
 
 	// selectVal / calendarVal / getLogsTablePlugin — в filter.js
@@ -786,14 +925,737 @@
 	DevCraftComposer.initTable = initComposerTable;
 	DevCraftComposer.runSync = runComposerSync;
 
+	/**
+	 * Публичные CSS/JS/meta — таблица + Metro drag-items (эталон Connections).
+	 */
+	class DevCraftPublicAssets {}
+
+	function publicPostSilent(method, data) {
+		const params = { controller: 'admin', method: method };
+		const mod = document.body.dataset.mod;
+
+		if (mod) {
+			params.mod = mod;
+		}
+
+		return fetch(DevCraftAjax.url(DevCraftAjax.baseUrl(), params), {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+			body: new URLSearchParams({
+				user_hash: DevCraftAjax.getUserHash(),
+				data: JSON.stringify(data || {}),
+			}).toString(),
+		}).then(DevCraftAjax.parseResponse).then(function (payload) {
+			DevCraftAjax.handleNotice(payload);
+			return payload;
+		});
+	}
+
+	function publicConfirmDelete(message) {
+		return new Promise(function (resolve) {
+			DevCraftMetro.dialogCreate({
+				title: t('Удалить'),
+				content: '<p>' + message + '</p>',
+				customButtons: [
+					{
+						text: t('Отмена'),
+						cls: 'js-dialog-close',
+						onclick: function () {
+							resolve(false);
+						},
+					},
+					{
+						text: t('Удалить'),
+						cls: 'alert js-dialog-close',
+						onclick: function () {
+							resolve(true);
+						},
+					},
+				],
+			});
+		});
+	}
+
+	function publicDependentsDialogHtml(probe) {
+		const count = probe.dependents_count || 0;
+		let list = '';
+
+		(probe.dependents || []).forEach(function (row) {
+			list += '<li><code>#' + row.id + '</code> ' + (row.label || '') + ' (' + (row.origin || '') + ')</li>';
+		});
+
+		return '<p>' + t('На эту запись ссылаются другие:') + ' <strong>' + count + '</strong></p>'
+			+ (list ? '<ul class="mt-2">' + list + '</ul>' : '')
+			+ '<p class="text-small text-muted mt-2">' + (probe.auto_note || t('Автозаписи при удалении вместе не удаляются — только отвязываются')) + '</p>';
+	}
+
+	function publicDeleteWithDependents(action, payload, onRemoved) {
+		return DevCraftAjax.post(action, payload)
+			.then(function (res) {
+				if (res.success && res.data && res.data.needs_confirm) {
+					return new Promise(function (resolve) {
+						DevCraftMetro.dialogCreate({
+							title: t('Удалить с зависимыми?'),
+							content: publicDependentsDialogHtml(res.data),
+							width: 560,
+							customButtons: [
+								{
+									text: t('Отмена'),
+									cls: 'js-dialog-close',
+									onclick: function () {
+										resolve(false);
+									},
+								},
+								{
+									text: t('Отвязать и удалить'),
+									cls: 'secondary js-dialog-close',
+									onclick: function () {
+										DevCraftAjax.post(action, Object.assign({}, payload, { mode: 'unlink' }))
+											.then(function (done) {
+												DevCraftAjax.handleNotice(done);
+												if (done.success && typeof onRemoved === 'function') {
+													onRemoved();
+												}
+												resolve(done.success);
+											})
+											.catch(function (err) {
+												DevCraftMetro.notifyError(t('Ошибка'), t('Не удалось удалить'), err);
+												resolve(false);
+											});
+									},
+								},
+								{
+									text: t('Каскадное удаление'),
+									cls: 'alert js-dialog-close',
+									onclick: function () {
+										DevCraftAjax.post(action, Object.assign({}, payload, { mode: 'cascade' }))
+											.then(function (done) {
+												DevCraftAjax.handleNotice(done);
+												if (done.success && typeof onRemoved === 'function') {
+													onRemoved();
+												}
+												resolve(done.success);
+											})
+											.catch(function (err) {
+												DevCraftMetro.notifyError(t('Ошибка'), t('Не удалось удалить'), err);
+												resolve(false);
+											});
+									},
+								},
+							],
+						});
+					});
+				}
+
+				DevCraftAjax.handleNotice(res);
+
+				if (res.success && typeof onRemoved === 'function') {
+					onRemoved();
+				}
+
+				return res.success;
+			});
+	}
+
+	function publicCollectEditPayload(form) {
+		const data = DevCraftAjax.serializeForm(form);
+		const activeInput = form.querySelector('input[name="active"], #active');
+
+		data.edit = '1';
+		data.active = activeInput && activeInput.checked ? 1 : 0;
+
+		return data;
+	}
+
+	function initPublicAssetEditPage() {
+		const root = document.querySelector('[data-dc-public-asset-edit]');
+
+		if (!root || root.dataset.dcBound === '1') {
+			return;
+		}
+
+		root.dataset.dcBound = '1';
+
+		const form = document.getElementById('dc-public-asset-edit-form');
+		const listUrl = root.getAttribute('data-list-url') || '';
+		const saveBtn = root.querySelector('[data-dc-public-edit-save]');
+
+		if (!form || !saveBtn) {
+			return;
+		}
+
+		saveBtn.addEventListener('click', function () {
+			const data = publicCollectEditPayload(form);
+
+			DevCraftAjax.post('public_asset_save', data)
+				.then(function (payload) {
+					DevCraftAjax.handleNotice(payload);
+
+					if (payload.success) {
+						const redirect = payload.data && payload.data.redirect;
+						global.location.href = redirect || listUrl || global.location.href;
+					}
+				})
+				.catch(function (err) {
+					DevCraftMetro.notifyError(t('Ошибка'), t('Не удалось сохранить'), err);
+				});
+		});
+	}
+
+	function initPublicHeaderEditPage() {
+		const root = document.querySelector('[data-dc-public-header-edit]');
+
+		if (!root || root.dataset.dcBound === '1') {
+			return;
+		}
+
+		root.dataset.dcBound = '1';
+
+		const form = document.getElementById('dc-public-header-edit-form');
+		const listUrl = root.getAttribute('data-list-url') || '';
+		const saveBtn = root.querySelector('[data-dc-public-edit-save]');
+
+		if (!form || !saveBtn) {
+			return;
+		}
+
+		saveBtn.addEventListener('click', function () {
+			const data = publicCollectEditPayload(form);
+
+			DevCraftAjax.post('public_header_save', data)
+				.then(function (payload) {
+					DevCraftAjax.handleNotice(payload);
+
+					if (payload.success) {
+						const redirect = payload.data && payload.data.redirect;
+						global.location.href = redirect || listUrl || global.location.href;
+					}
+				})
+				.catch(function (err) {
+					DevCraftMetro.notifyError(t('Ошибка'), t('Не удалось сохранить'), err);
+				});
+		});
+	}
+
+	function publicBindDrag(list, onDrop) {
+		const MetroLib = global.Metro;
+
+		if (!list || !MetroLib || typeof MetroLib.makePlugin !== 'function') {
+			return;
+		}
+
+		const empty = list.querySelector('[data-dc-public-empty]');
+
+		if (empty) {
+			empty.remove();
+		}
+
+		if (!list.querySelector('tr[data-id]')) {
+			return;
+		}
+
+		try {
+			const existing = MetroLib.getPlugin(list, 'drag-items');
+
+			if (existing && typeof existing.destroy === 'function') {
+				existing.destroy();
+			}
+		} catch (e) {
+			/* плагин ещё не создан */
+		}
+
+		list.classList.remove('drag-items-target');
+		list.querySelectorAll('.drag-item-marker').forEach(function (marker) {
+			marker.remove();
+		});
+
+		MetroLib.makePlugin(list, 'drag-items', {
+			dragItem: 'tr[data-id]',
+			drawDragMarker: true,
+			dragMarker: '.dc-public-drag',
+			canDrag: true,
+			clsDragItemAvatar: 'dc-public-drag-avatar',
+			onDragDropItem: function () {
+				list.querySelectorAll('.drag-item-marker').forEach(function (marker) {
+					marker.remove();
+				});
+				onDrop();
+			},
+		});
+
+		list.querySelectorAll('.drag-item-marker').forEach(function (marker) {
+			marker.remove();
+		});
+	}
+
+	function publicCollectIds(list) {
+		const ids = [];
+
+		list.querySelectorAll('tr[data-id]').forEach(function (row) {
+			ids.push(parseInt(row.getAttribute('data-id'), 10));
+		});
+
+		return ids.filter(function (id) {
+			return id > 0;
+		});
+	}
+
+	/** Переставляет строки таблицы по порядку id с сервера (после topo-корректировки). */
+	function publicApplyOrder(list, ids) {
+		if (!list || !ids || !ids.length) {
+			return;
+		}
+
+		const body = list.tBodies && list.tBodies[0] ? list.tBodies[0] : list;
+
+		ids.forEach(function (id) {
+			const row = list.querySelector('tr[data-id="' + id + '"]');
+
+			if (row) {
+				body.appendChild(row);
+			}
+		});
+	}
+
+	function publicPersistOrder(list, method, payload) {
+		return publicPostSilent(method, payload).then(function (response) {
+			const ordered = response && response.data && response.data.ids;
+
+			if (ordered && ordered.length) {
+				publicApplyOrder(list, ordered);
+			}
+
+			return response;
+		});
+	}
+
+	/**
+	 * Metro Switch оборачивает checkbox в label и переносит CSS-класс на обёртку,
+	 * а data-id остаётся на input. Клик по label+input может дать два change.
+	 */
+	function publicBindRowSwitch(root, method) {
+		root.addEventListener('change', function (event) {
+			const input = event.target;
+
+			if (!input || input.type !== 'checkbox') {
+				return;
+			}
+
+			const row = input.closest('tr[data-id]');
+
+			if (!row) {
+				return;
+			}
+
+			const id = parseInt(row.getAttribute('data-id') || input.getAttribute('data-id') || '0', 10);
+
+			if (!id || input._dcToggleQueued || input._dcToggleBusy) {
+				return;
+			}
+
+			input._dcToggleQueued = true;
+			const active = input.checked ? 1 : 0;
+			const previous = active ? 0 : 1;
+
+			window.setTimeout(function () {
+				input._dcToggleQueued = false;
+				input.checked = active === 1;
+
+				if (input._dcToggleBusy) {
+					return;
+				}
+
+				input._dcToggleBusy = true;
+
+				DevCraftAjax.post(method, {
+					id: id,
+					active: active,
+				}).then(function (payload) {
+					DevCraftAjax.handleNotice(payload);
+
+					if (!payload.success) {
+						input.checked = previous === 1;
+					}
+				}).catch(function (err) {
+					input.checked = previous === 1;
+					DevCraftMetro.notifyError(t('Ошибка'), t('Не удалось обновить'), err);
+				}).then(function () {
+					input._dcToggleBusy = false;
+				});
+			}, 0);
+		});
+	}
+
+	function publicCloneTemplate(id) {
+		const tpl = document.getElementById(id);
+
+		if (!tpl || !tpl.content) {
+			return null;
+		}
+
+		return tpl.content.cloneNode(true);
+	}
+
+	function publicFragmentHtml(frag) {
+		const wrap = document.createElement('div');
+
+		wrap.appendChild(frag);
+
+		return wrap.innerHTML;
+	}
+
+	function publicDialogNode(dlg) {
+		if (!dlg) {
+			return null;
+		}
+
+		if (dlg.nodeType === 1) {
+			return dlg;
+		}
+
+		if (dlg[0] && dlg[0].nodeType === 1) {
+			return dlg[0];
+		}
+
+		if (typeof DevCraftMetro.dialogElement === 'function') {
+			return DevCraftMetro.dialogElement(dlg);
+		}
+
+		return null;
+	}
+
+	function publicCloseDialog(dlg) {
+		if (typeof DevCraftMetro.dialogClose === 'function') {
+			DevCraftMetro.dialogClose(dlg);
+			return;
+		}
+
+		const MetroLib = global.Metro;
+		const node = publicDialogNode(dlg);
+
+		if (MetroLib && typeof MetroLib.dialog === 'function' && node) {
+			MetroLib.dialog.close(node);
+		}
+	}
+
+	function publicOpenFormDialog(options) {
+		const opts = options || {};
+		const frag = publicCloneTemplate(opts.templateId);
+
+		if (!frag) {
+			DevCraftMetro.notifyError(t('Ошибка'), t('Шаблон формы не найден'));
+			return;
+		}
+
+		const form = frag.querySelector('form');
+
+		if (form && opts.defaults && typeof opts.defaults === 'object') {
+			Object.keys(opts.defaults).forEach(function (key) {
+				const input = form.querySelector('[name="' + key + '"]');
+
+				if (input) {
+					input.value = opts.defaults[key];
+				}
+			});
+		}
+
+		const contentHtml = publicFragmentHtml(frag);
+		const dlg = DevCraftMetro.dialogCreate({
+			title: opts.title || t('Добавить'),
+			content: contentHtml,
+			width: opts.width || 560,
+			closeButton: true,
+			defaultActions: false,
+			removeOnClose: true,
+			customButtons: [
+				{
+					text: t('Сохранить'),
+					cls: 'primary',
+					onclick: function (_btn, dialogEl) {
+						const root = publicDialogNode(dialogEl || dlg);
+						const liveForm = root ? root.querySelector('form') : null;
+
+						if (!liveForm || typeof opts.onSave !== 'function') {
+							return;
+						}
+
+						const data = DevCraftAjax.serializeForm(liveForm);
+
+						opts.onSave(data, function () {
+							publicCloseDialog(dialogEl || dlg);
+						});
+					},
+				},
+				{
+					text: t('Отмена'),
+					cls: 'js-dialog-close',
+					onclick: function () {},
+				},
+			],
+		});
+
+		const node = publicDialogNode(dlg);
+
+		if (node && global.Metro && typeof global.Metro.init === 'function') {
+			global.Metro.init(node);
+		}
+
+		return dlg;
+	}
+
+	function initPublicAssetsPage() {
+		const root = document.querySelector('[data-dc-public-assets-page]');
+
+		if (!root || root.dataset.dcBound === '1') {
+			return;
+		}
+
+		root.dataset.dcBound = '1';
+
+		const kind = root.getAttribute('data-kind') || '';
+		const list = document.getElementById('dc-public-assets-list');
+
+		const persistOrder = function () {
+			if (!list) {
+				return;
+			}
+
+			const ids = publicCollectIds(list);
+
+			if (!ids.length) {
+				return;
+			}
+
+			publicPersistOrder(list, 'public_asset_reorder', { kind: kind, ids: ids });
+		};
+
+		if (root.getAttribute('data-dc-dnd') !== '0') {
+			window.setTimeout(function () {
+				publicBindDrag(list, persistOrder);
+			}, 50);
+		}
+
+		const openAddDialog = function () {
+			publicOpenFormDialog({
+				templateId: 'dc-public-asset-form-tpl',
+				title: t('Добавить запись'),
+				onSave: function (data, closeFn) {
+					if (!data.kind) {
+						data.kind = kind;
+					}
+
+					DevCraftAjax.post('public_asset_save', data)
+						.then(function (payload) {
+							DevCraftAjax.handleNotice(payload);
+
+							if (payload.success) {
+								if (typeof closeFn === 'function') {
+									closeFn();
+								}
+								global.location.reload();
+							}
+						})
+						.catch(function (err) {
+							DevCraftMetro.notifyError(t('Ошибка'), t('Не удалось сохранить'), err);
+						});
+				},
+			});
+		};
+
+		root.addEventListener('click', function (event) {
+			const addBtn = event.target.closest('[data-dc-public-add]');
+
+			if (addBtn) {
+				openAddDialog();
+				return;
+			}
+
+			const delBtn = event.target.closest('.js-dc-asset-delete');
+
+			if (delBtn) {
+				const id = parseInt(delBtn.getAttribute('data-id'), 10);
+
+				if (!id) {
+					return;
+				}
+
+				publicDeleteWithDependents('public_asset_delete', { id: id, kind: kind }, function () {
+					const row = delBtn.closest('tr');
+
+					if (row) {
+						row.remove();
+					}
+				}).catch(function (err) {
+					DevCraftMetro.notifyError(t('Ошибка'), t('Не удалось удалить'), err);
+				});
+			}
+		});
+
+		publicBindRowSwitch(root, 'public_asset_toggle');
+	}
+
+	function initPublicHeadersPage() {
+		const root = document.querySelector('[data-dc-public-headers-page]');
+
+		if (!root || root.dataset.dcBound === '1') {
+			return;
+		}
+
+		root.dataset.dcBound = '1';
+
+		const list = document.getElementById('dc-public-headers-list');
+
+		const persistOrder = function () {
+			if (!list) {
+				return;
+			}
+
+			const ids = publicCollectIds(list);
+
+			if (!ids.length) {
+				return;
+			}
+
+			publicPersistOrder(list, 'public_header_reorder', { ids: ids });
+		};
+
+		if (root.getAttribute('data-dc-dnd') !== '0') {
+			window.setTimeout(function () {
+				publicBindDrag(list, persistOrder);
+			}, 50);
+		}
+
+		const openAddDialog = function (defaults) {
+			publicOpenFormDialog({
+				templateId: 'dc-public-header-form-tpl',
+				title: defaults ? t('Копировать заголовок') : t('Добавить заголовок'),
+				defaults: defaults || null,
+				onSave: function (data, closeFn) {
+					DevCraftAjax.post('public_header_save', data)
+						.then(function (payload) {
+							DevCraftAjax.handleNotice(payload);
+
+							if (payload.success) {
+								if (typeof closeFn === 'function') {
+									closeFn();
+								}
+								global.location.reload();
+							}
+						})
+						.catch(function (err) {
+							DevCraftMetro.notifyError(t('Ошибка'), t('Не удалось сохранить'), err);
+						});
+				},
+			});
+		};
+
+		root.addEventListener('click', function (event) {
+			const addBtn = event.target.closest('[data-dc-public-add]');
+
+			if (addBtn) {
+				openAddDialog();
+				return;
+			}
+
+			const copyBtn = event.target.closest('.js-dc-header-copy');
+
+			if (copyBtn) {
+				openAddDialog({
+					name: copyBtn.getAttribute('data-name') || '',
+					content: copyBtn.getAttribute('data-content') || '',
+				});
+				return;
+			}
+
+			const delBtn = event.target.closest('.js-dc-header-delete');
+
+			if (delBtn) {
+				const id = parseInt(delBtn.getAttribute('data-id'), 10);
+
+				if (!id) {
+					return;
+				}
+
+				publicDeleteWithDependents('public_header_delete', { id: id }, function () {
+					const row = delBtn.closest('tr');
+
+					if (row) {
+						row.remove();
+					}
+				}).catch(function (err) {
+					DevCraftMetro.notifyError(t('Ошибка'), t('Не удалось удалить'), err);
+				});
+			}
+		});
+
+		publicBindRowSwitch(root, 'public_header_toggle');
+	}
+
+	/**
+	 * Копирует текст в буфер обмена (делегирует в ядро DevCraft.copyText).
+	 *
+	 * @param {string} text
+	 * @param {HTMLTextAreaElement|HTMLInputElement|null} [fallbackEl] поле для выделения при отказе
+	 * @returns {Promise<boolean>}
+	 */
+	function copyText(text, fallbackEl) {
+		if (typeof DevCraft.copyText === 'function' && DevCraft.copyText !== copyText) {
+			return DevCraft.copyText(text, fallbackEl);
+		}
+
+		const value = text == null ? '' : String(text);
+
+		if (value === '') {
+			return Promise.resolve(false);
+		}
+
+		const fallbackSelect = function () {
+			if (fallbackEl && typeof fallbackEl.focus === 'function') {
+				fallbackEl.focus();
+				if (typeof fallbackEl.select === 'function') {
+					fallbackEl.select();
+				}
+			}
+			DevCraftMetro.notify(t('Готово'), t('Текст выделен — используйте Ctrl+C'), 'info');
+		};
+
+		if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+			return navigator.clipboard.writeText(value).then(function () {
+				DevCraftMetro.notify(t('Готово'), t('Текст скопирован в буфер обмена'), 'success');
+				return true;
+			}).catch(function () {
+				fallbackSelect();
+				return false;
+			});
+		}
+
+		fallbackSelect();
+		return Promise.resolve(false);
+	}
+
+	// Не перезаписываем ядро, если уже есть DevCraft.copyText из devcraft.js
+	if (typeof DevCraft.copyText !== 'function') {
+		DevCraft.copyText = copyText;
+	}
+
+	DevCraftPublicAssets.initAssets = initPublicAssetsPage;
+	DevCraftPublicAssets.initHeaders = initPublicHeadersPage;
+	DevCraftPublicAssets.initAssetEdit = initPublicAssetEditPage;
+	DevCraftPublicAssets.initHeaderEdit = initPublicHeaderEditPage;
+
 	const DevCraftAdmin = {
 		Filter: DevCraft.Filter,
 		Assets: DevCraftAssets,
 		Dashboard: DevCraftDashboard,
 		Composer: DevCraftComposer,
+		PublicAssets: DevCraftPublicAssets,
 		boot() {
 			DevCraftAdmin.Dashboard.init();
 			DevCraftAdmin.Composer.initTable();
+			DevCraftAdmin.PublicAssets.initAssets();
+			DevCraftAdmin.PublicAssets.initHeaders();
+			DevCraftAdmin.PublicAssets.initAssetEdit();
+			DevCraftAdmin.PublicAssets.initHeaderEdit();
 			if (DevCraft.Debug.isEnabled()) {
 				DevCraft.Debug.log('Admin', 'boot', { message: t('Модуль Admin инициализирован') });
 			}

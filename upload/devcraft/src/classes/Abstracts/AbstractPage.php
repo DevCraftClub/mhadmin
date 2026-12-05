@@ -19,6 +19,7 @@ namespace DevCraft\Core\Abstracts;
 use Twig\Environment;
 use DevCraft\Core\Application;
 use DevCraft\Core\Admin\AdminContext;
+use DevCraft\Core\DTO\PageHydrationConfig;
 use DevCraft\Core\Interfaces\PageInterface;
 use DevCraft\Core\Exception\DevCraftException;
 
@@ -61,6 +62,15 @@ abstract class AbstractPage implements PageInterface {
 		}
 
 		return $view;
+	}
+
+	/**
+	 * По умолчанию страница без ленивой подгрузки списка.
+	 *
+	 * @since 200.4.2
+	 */
+	public function getHydrationConfig(): ?PageHydrationConfig {
+		return null;
 	}
 
 	/**

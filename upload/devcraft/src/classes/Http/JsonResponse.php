@@ -16,8 +16,10 @@ declare(strict_types=1);
 
 namespace DevCraft\Core\Http;
 
+use DevCraft\Core\Application;
 use DevCraft\Core\Interfaces\ResponseInterface;
 use DevCraft\Core\Exception\JsonResponseException;
+use DevCraft\Core\Logging\LogGenerator;
 
 /**
  * JSON-ответ AJAX с единым контрактом success/data/notice/error.
@@ -97,6 +99,36 @@ final class JsonResponse implements ResponseInterface {
 		private readonly array $payload,
 		private readonly int   $status_code = 200,
 	) {}
+
+	/**
+	 * Возвращает копию ответа с дополнительными ключами диагностики.
+	 *
+	 * Если `data` — список строк (таблица Metro: header/data/total), ключи
+	 * пишутся в корень ответа, иначе таблица принимает замер времени за отдельную строку.
+	 * Если `data` — ассоциативный массив (`JsonResponse::ok()`), ключи сливаются в `data`.
+	 *
+	 * @param   array<string, mixed>  $extra  Данные диагностики (например `pipeline_ms`).
+	 */
+	public function withData(array $extra): self {
+		$payload = $this->payload;
+		$current = is_array($payload['data'] ?? null) ? $payload['data'] : [];
+
+		if(array_is_list($current)) {
+			foreach($extra as $key => $value) {
+				if($key === 'data' || $key === 'header' || $key === 'total') {
+					continue;
+				}
+
+				$payload[$key] = $value;
+			}
+
+			return new self($payload, $this->status_code);
+		}
+
+		$payload['data'] = array_merge($current, $extra);
+
+		return new self($payload, $this->status_code);
+	}
 
 	/**
 	 * Формирует успешный ответ с toast-уведомлением.
@@ -225,6 +257,8 @@ final class JsonResponse implements ResponseInterface {
 
 		$data = isset($extra['data']) && is_array($extra['data'])? $extra['data'] : [];
 
+		self::recordFailure($title, $message, $code, $status);
+
 		return self::build([
 			'success' => false,
 			'data'    => $data,
@@ -307,6 +341,31 @@ final class JsonResponse implements ResponseInterface {
 	 */
 	private static function build(array $body, int $status): self {
 		return new self($body, $status);
+	}
+
+	/**
+	 * Пишет ошибку AJAX в журнал, кроме проверки полей и уже записанного сбоя обработчика.
+	 */
+	private static function recordFailure(string $title, string $message, string $code, int $status): void {
+		if($code === 'validation' || $code === 'internal_error') {
+			return;
+		}
+
+		try {
+			$plugin = 'DevCraft';
+			$mod    = (string) ($_POST['mod'] ?? $_GET['mod'] ?? '');
+
+			if($mod !== '') {
+				$manifest = Application::instance()->registry()->module($mod);
+				$plugin   = ($manifest !== null && $manifest->name !== '') ? $manifest->name : $mod;
+			}
+
+			LogGenerator::for($plugin)->log(
+				$title . ': ' . $message . ' [' . $code . ']',
+				$status >= 500 ? 'error' : 'warn',
+			);
+		} catch(\Throwable) {
+		}
 	}
 
 	/**

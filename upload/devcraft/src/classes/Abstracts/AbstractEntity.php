@@ -17,9 +17,16 @@ declare(strict_types=1);
 namespace DevCraft\Core\Abstracts;
 
 use DateTimeImmutable;
+use DateTimeInterface;
+use ReflectionProperty;
 use Cycle\ORM\Entity\Behavior;
 use Cycle\Annotated\Annotation\Column;
 use Cycle\Annotated\Annotation\Table\Index;
+use Cycle\ORM\Entity\Behavior\Event\Mapper\Command\OnCreate;
+use Cycle\ORM\Entity\Behavior\Event\Mapper\Command\OnUpdate;
+use DevCraft\Core\Database\Audit\CreatedByHook;
+use DevCraft\Core\Database\Audit\CurrentDleUserId;
+use DevCraft\Core\Database\Audit\UpdatedByHook;
 
 /**
  * Базовая ORM-сущность с аудитом создания и изменения записи.
@@ -32,6 +39,8 @@ use Cycle\Annotated\Annotation\Table\Index;
 #[Index(columns: ['creator'])]
 #[Behavior\CreatedAt(field: 'createdAt', column: 'created_at')]
 #[Behavior\UpdatedAt(field: 'updatedAt', column: 'updated_at')]
+#[Behavior\Hook(callable: [CreatedByHook::class, 'invoke'], events: OnCreate::class)]
+#[Behavior\Hook(callable: [UpdatedByHook::class, 'invoke'], events: OnUpdate::class)]
 abstract class AbstractEntity {
 
 	/**
@@ -96,32 +105,30 @@ abstract class AbstractEntity {
 	protected int $id;
 
 	/**
-	 * Заполняет поля аудита перед сохранением сущности в базу данных.
+	 * Пишет автора из `$member_id` DLE.
+	 *
+	 * Поведения Cycle `CreatedByHook` / `UpdatedByHook` на этом классе в схему ORM
+	 * не попадают (атрибуты родителя не наследуются компилятором) — поэтому автор
+	 * ставится здесь, до persist.
 	 *
 	 * @since 200.4.0
-	 *
-	 * @global bool                $is_logged Флаг авторизации пользователя DLE.
-	 * @global array<string,mixed> $member_id Данные текущего пользователя DLE.
 	 *
 	 * @example
 	 *     $entity->beforeSave();
 	 *     $database->getManager()->persist($entity)->run();
 	 */
 	public function beforeSave(): void {
-		global $is_logged, $member_id;
+		$id = CurrentDleUserId::resolve();
 
-		$user_id = NULL;
-
-		if(!empty($is_logged) && is_array($member_id) && isset($member_id['user_id'])) {
-			$user_id = (int) $member_id['user_id'];
+		if($id <= 0) {
+			return;
 		}
 
-		if(isset($this->id)) {
-			$this->setLastEditor($user_id);
-			$this->touchUpdatedAt();
-		} else {
-			$this->setCreator($user_id);
+		if($this->id() === 0 && ($this->creator === null || $this->creator === 0)) {
+			$this->setCreator($id);
 		}
+
+		$this->setLastEditor($id);
 	}
 
 	/**
@@ -153,28 +160,55 @@ abstract class AbstractEntity {
 	}
 
 	/**
-	 * Возвращает значение колонки сущности по имени.
+	 * Возвращает значение колонки сущности по имени свойства или колонки.
+	 *
+	 * Ищет `$name`, camelCase и snake_case. `DateTimeInterface` приводится к
+	 * `Y-m-d H:i:s`, `bool` — к `0`/`1`. Неизвестное имя даёт `null`.
 	 *
 	 * @since 200.4.0
 	 *
 	 * @param   string  $name  Имя колонки или свойства.
 	 *
-	 * @return mixed Значение колонки.
+	 * @return mixed Значение колонки или `null`.
+	 *
+	 * @example
+	 *     $type = $record->getColumnVal('log_type');
 	 */
-	abstract public function getColumnVal(string $name): mixed;
+	public function getColumnVal(string $name): mixed {
+		if($name === 'id') {
+			return isset($this->id)? $this->id() : NULL;
+		}
+
+		foreach($this->columnNameCandidates($name) as $property) {
+			if(!property_exists($this, $property)) {
+				continue;
+			}
+
+			$ref = new ReflectionProperty($this, $property);
+			if(!$ref->isInitialized($this)) {
+				return NULL;
+			}
+
+			return $this->normalizeColumnValue($ref->getValue($this));
+		}
+
+		return NULL;
+	}
 
 	/**
 	 * Возвращает первичный ключ записи.
 	 *
+	 * У ещё не сохранённой записи ключ не задан — возвращает `0`, без обращения к пустому свойству.
+	 *
 	 * @since 200.4.0
 	 *
-	 * @return int Числовой идентификатор.
+	 * @return int Числовой идентификатор или `0`, если запись ещё не сохранена.
 	 *
 	 * @example
 	 *     $id = $entity->id();
 	 */
 	public function id(): int {
-		return $this->id;
+		return (new ReflectionProperty(self::class, 'id'))->isInitialized($this) ? $this->id : 0;
 	}
 
 	/**
@@ -243,6 +277,28 @@ abstract class AbstractEntity {
 	 */
 	public function updatedAt(): ?DateTimeImmutable {
 		return $this->updatedAt;
+	}
+
+	/**
+	 * @return list<string>
+	 */
+	private function columnNameCandidates(string $name): array {
+		$camel = lcfirst(str_replace(' ', '', ucwords(str_replace(['-', '_'], ' ', $name))));
+		$snake = strtolower((string) preg_replace('/(?<!^)[A-Z]/', '_$0', $name));
+
+		return array_values(array_unique([$name, $camel, $snake]));
+	}
+
+	private function normalizeColumnValue(mixed $value): mixed {
+		if($value instanceof DateTimeInterface) {
+			return $value->format('Y-m-d H:i:s');
+		}
+
+		if(is_bool($value)) {
+			return $value? 1 : 0;
+		}
+
+		return $value;
 	}
 
 }

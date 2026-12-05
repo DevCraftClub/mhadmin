@@ -16,7 +16,10 @@ declare(strict_types=1);
 
 namespace DevCraft\Types;
 
+use DevCraft\Core\Abstracts\AbstractModuleIdentity;
 use DevCraft\Core\Types\ComposerType;
+use DevCraft\Builders\AuthorBuilder;
+use Exception;
 
 /**
  * Метаданные зарегистрированного модуля DevCraft.
@@ -43,9 +46,11 @@ use DevCraft\Core\Types\ComposerType;
  * @property Author|null                 $author            Данные автора модуля.
  * @property AdminLink[]                 $menu              Пункты меню админки.
  * @property ModuleAjaxConfig            $ajax              Конфигурация AJAX-эндпоинтов.
- * @property ModuleAssets                $assets            Публичные ассеты модуля.
+ * @property ModuleAssets                $assets            Админские ассеты модуля (панель).
+ * @property ModuleSiteAssets            $siteAssets        Публичные ассеты оболочки сайта.
  * @property Changelog[]                 $changelog         Записи журнала изменений.
  * @property ComposerType[]              $composerRequired  Обязательные пакеты Composer.
+ * @property string|null                 $extends           Host-mod, в который встраивается сателлит.
  */
 final readonly class ModuleManifest {
 
@@ -72,9 +77,11 @@ final readonly class ModuleManifest {
 	 * @param   Author|null                  $author            Данные автора модуля.
 	 * @param   AdminLink[]                  $menu              Пункты меню админки.
 	 * @param   ModuleAjaxConfig             $ajax              Конфигурация AJAX-эндпоинтов.
-	 * @param   ModuleAssets                 $assets            Публичные ассеты модуля.
+	 * @param   ModuleAssets                 $assets            Админские ассеты модуля.
 	 * @param   Changelog[]                  $changelog         Записи журнала изменений.
 	 * @param   ComposerType[]               $composerRequired  Обязательные пакеты Composer.
+	 * @param   string|null                  $extends           Host-mod для сателлита (`null` — самостоятельный модуль).
+	 * @param   ModuleSiteAssets             $siteAssets        Публичные ассеты оболочки сайта.
 	 *
 	 * @example
 	 *     $module = new ModuleManifest('devcraft', 'DevCraft', '200.4.0', 'DevCraft\\Modules\\Admin', '/path/to/module');
@@ -101,12 +108,14 @@ final readonly class ModuleManifest {
 		public ModuleAssets     $assets = new ModuleAssets(),
 		public array            $changelog = [],
 		public array            $composerRequired = [],
+		public ?string          $extends = NULL,
+		public ModuleSiteAssets $siteAssets = new ModuleSiteAssets(),
 	) {}
 
 	/**
 	 * Создаёт метаданные модуля из массива манифеста.
 	 *
-	 * @since 200.4.0
+	 * @since   200.4.0
 	 *
 	 * @param   string                $mod         Код модуля.
 	 * @param   array<string, mixed>  $manifest    Данные `manifest.php`.
@@ -119,53 +128,166 @@ final readonly class ModuleManifest {
 	 */
 	public static function fromManifest(string $mod, array $manifest, string $modulePath): self {
 		/** @var array<string, mixed> $meta */
-		$meta  = is_array($manifest['meta'] ?? NULL)? $manifest['meta'] : [];
+		$meta  = is_array($manifest['meta'] ?? NULL) ? $manifest['meta'] : [];
 		$menu  = self::parseMenu($manifest['menu'] ?? []);
 		$pages = self::pagesFromMenu($menu);
 
 		$changelogRaw = $manifest['changelog'] ?? [];
-		$changelog    = is_array($changelogRaw)? Changelog::listFromManifest($changelogRaw) : [];
+		$changelog    = is_array($changelogRaw) ? Changelog::listFromManifest($changelogRaw) : [];
 
 		$composerRaw = $manifest['composer_required'] ?? [];
 		$composer    = [];
 
-		if(is_array($composerRaw)) {
-			foreach($composerRaw as $rule) {
-				if(is_array($rule)) {
+		if (is_array($composerRaw)) {
+			foreach ($composerRaw as $rule) {
+				if ($rule instanceof ComposerType) {
+					$composer[] = $rule;
+				} elseif (is_array($rule)) {
 					$composer[] = ComposerType::fromArray($rule);
 				}
 			}
 		}
 
-		$ajaxRaw   = is_array($manifest['ajax'] ?? NULL)? $manifest['ajax'] : [];
-		$assetsRaw = is_array($manifest['assets'] ?? NULL)? $manifest['assets'] : [];
+		$ajaxRaw = $manifest['ajax'] ?? [];
+		$ajax    = $ajaxRaw instanceof ModuleAjaxConfig
+			? $ajaxRaw
+			: ModuleAjaxConfig::fromArray(is_array($ajaxRaw) ? $ajaxRaw : []);
 
-		$authorData = is_array($meta['author'] ?? NULL)? $meta['author'] : self::defaultAuthorData();
-		$author     = Author::fromArray($authorData);
+		$assetsRaw = $manifest['assets'] ?? [];
+		$assets    = $assetsRaw instanceof ModuleAssets
+			? $assetsRaw
+			: ModuleAssets::fromArray(is_array($assetsRaw) ? $assetsRaw : []);
 
-		$dirName = basename(rtrim($modulePath, '/\\'));
+		$siteAssetsRaw = $manifest['siteAssets'] ?? [];
+		$siteAssets    = $siteAssetsRaw instanceof ModuleSiteAssets
+			? $siteAssetsRaw
+			: ModuleSiteAssets::fromArray(is_array($siteAssetsRaw) ? $siteAssetsRaw : []);
+
+		if (($meta['author'] ?? NULL) instanceof Author) {
+			$author = $meta['author'];
+		} elseif (is_array($meta['author'] ?? NULL)) {
+			$author = Author::fromArray($meta['author']);
+		} else {
+			$author = self::defaultAuthor();
+		}
+
+		$dirName   = basename(rtrim($modulePath, '/\\'));
+		$namespace = self::resolveNamespace(
+			isset($manifest['namespace']) ? (string) $manifest['namespace'] : '',
+			$dirName,
+		);
 
 		return new self(
 			id              : $mod,
 			name            : (string) ($meta['name'] ?? $mod),
 			version         : (string) ($meta['version'] ?? '0.0.0'),
-			namespace       : 'DevCraft\\Modules\\' . $dirName,
+			namespace       : $namespace,
 			path            : $modulePath,
 			pages           : $pages,
-			description     : isset($meta['description'])? (string) $meta['description'] : NULL,
-			code            : isset($manifest['code'])? (string) $manifest['code'] : NULL,
-			siteId          : isset($meta['siteId'])? (int) $meta['siteId'] : NULL,
-			icon            : isset($meta['icon'])? (string) $meta['icon'] : NULL,
-			siteLink        : isset($meta['siteLink'])? (string) $meta['siteLink'] : NULL,
-			docsLink        : isset($meta['docsLink'])? (string) $meta['docsLink'] : NULL,
-			licLink         : isset($meta['licLink'])? (string) $meta['licLink'] : self::DEFAULT_LIC_LINK,
+			description     : isset($meta['description']) ? (string) $meta['description'] : NULL,
+			code            : isset($manifest['code']) ? (string) $manifest['code'] : NULL,
+			siteId          : isset($meta['siteId']) ? (int) $meta['siteId'] : NULL,
+			icon            : isset($meta['icon']) ? (string) $meta['icon'] : NULL,
+			siteLink        : isset($meta['siteLink']) ? (string) $meta['siteLink'] : NULL,
+			docsLink        : isset($meta['docsLink']) ? (string) $meta['docsLink'] : NULL,
+			licLink         : isset($meta['licLink']) ? (string) $meta['licLink'] : AbstractModuleIdentity::DEFAULT_LIC_LINK,
+			crowdinName     : isset($manifest['crowdinName'])
+				? (string) $manifest['crowdinName']
+				: (isset($meta['crowdinName']) ? (string) $meta['crowdinName'] : NULL),
+			crowdinStatId   : isset($manifest['crowdinStatId'])
+				? (string) $manifest['crowdinStatId']
+				: (isset($meta['crowdinStatId']) ? (string) $meta['crowdinStatId'] : NULL),
 			author          : $author,
 			menu            : $menu,
-			ajax            : ModuleAjaxConfig::fromArray($ajaxRaw),
-			assets          : ModuleAssets::fromArray($assetsRaw),
+			ajax            : $ajax,
+			assets          : $assets,
 			changelog       : $changelog,
 			composerRequired: $composer,
+			extends         : isset($manifest['extends']) && is_string($manifest['extends']) && $manifest['extends'] !== ''
+				? $manifest['extends']
+				: NULL,
+			siteAssets      : $siteAssets,
 		);
+	}
+
+	/**
+	 * Dual accept: готовый ModuleManifest или массив manifest.php.
+	 *
+	 * @param   array<string, mixed>|self  $raw
+	 */
+	public static function fromLoaded(string $mod, array|self $raw, string $modulePath): self {
+		if ($raw instanceof self) {
+			if ($raw->path === $modulePath && $raw->id === $mod) {
+				return $raw;
+			}
+
+			return self::fromManifest($mod, $raw->toLegacyManifestArray(), $modulePath);
+		}
+
+		return self::fromManifest($mod, $raw, $modulePath);
+	}
+
+	/**
+	 * Форма ключей legacy manifest.php (для пересборки path/mod).
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function toLegacyManifestArray(): array {
+		return [
+			'mod'               => $this->id,
+			'code'              => $this->code,
+			'namespace'         => $this->namespace,
+			'crowdinName'       => $this->crowdinName,
+			'crowdinStatId'     => $this->crowdinStatId,
+			'meta'              => [
+				'name'        => $this->name,
+				'version'     => $this->version,
+				'description' => $this->description,
+				'icon'        => $this->icon,
+				'docsLink'    => $this->docsLink,
+				'siteLink'    => $this->siteLink,
+				'siteId'      => $this->siteId,
+				'licLink'     => $this->licLink,
+				'author'      => $this->author,
+			],
+			'menu'              => $this->menu,
+			'ajax'              => $this->ajax,
+			'assets'            => $this->assets,
+			'siteAssets'        => $this->siteAssets,
+			'changelog'         => $this->changelog,
+			'composer_required' => $this->composerRequired,
+			'extends'           => $this->extends,
+		];
+	}
+
+	/**
+	 * Нормализует PSR-4 префикс: без завершающего «\» → с «\»; пусто → fallback каталога.
+	 *
+	 * @since 200.4.1
+	 */
+	public static function normalizeNamespace(string $namespace): string {
+		$namespace = trim($namespace);
+
+		if ($namespace === '') {
+			return '';
+		}
+
+		return rtrim($namespace, '\\') . '\\';
+	}
+
+	/**
+	 * Выбирает пространство имён из манифеста или `DevCraft\Modules\{dir}\`.
+	 *
+	 * @since 200.4.1
+	 */
+	public static function resolveNamespace(string $fromManifest, string $dirName): string {
+		$normalized = self::normalizeNamespace($fromManifest);
+
+		if ($normalized !== '') {
+			return $normalized;
+		}
+
+		return self::normalizeNamespace('DevCraft\\Modules\\' . $dirName);
 	}
 
 	/**
@@ -180,8 +302,8 @@ final readonly class ModuleManifest {
 	private static function parseMenu(array $rawMenu): array {
 		$menu = [];
 
-		foreach($rawMenu as $item) {
-			if($item instanceof AdminLink) {
+		foreach ($rawMenu as $item) {
+			if ($item instanceof AdminLink) {
 				$menu[] = $item;
 			}
 		}
@@ -201,8 +323,8 @@ final readonly class ModuleManifest {
 	private static function pagesFromMenu(array $menu): array {
 		$pages = [];
 
-		foreach($menu as $item) {
-			if($item->action === NULL || $item->pageClass === NULL) {
+		foreach ($menu as $item) {
+			if ($item->action === NULL || $item->pageClass === NULL) {
 				continue;
 			}
 
@@ -213,42 +335,26 @@ final readonly class ModuleManifest {
 	}
 
 	/**
-	 * Ссылка на лицензионное соглашение по умолчанию.
-	 *
-	 * Используется, если модуль не указал свой `licLink` в `meta` манифеста.
-	 *
-	 * @since 200.4.1
-	 */
-	private const DEFAULT_LIC_LINK = 'https://devcraft.club/pages/licence-agreement/';
-
-	/**
-	 * Возвращает данные автора DevCraft по умолчанию.
+	 * Автор DevCraft по умолчанию.
 	 *
 	 * Используется, если модуль не указал свой `author` в `meta` манифеста —
 	 * чтобы не дублировать один и тот же блок контактов/донатов в каждом manifest.php.
 	 *
-	 * @since 200.4.1
-	 *
-	 * @return array<string, mixed> Данные автора в формате, ожидаемом `Author::fromArray()`.
+	 * @since 200.4.0
 	 */
-	private static function defaultAuthorData(): array {
-		return [
-			'name'      => 'Maxim Harder',
-			'contacts'  => [
-				['name' => __('E-Mail'), 'link' => 'mailto:dev@devcraft.club'],
-				['name' => __('Telegram'), 'link' => 'https://t.me/MaHarder'],
-				['name' => __('Сайт'), 'link' => 'https://devcraft.club/misc/contact'],
-			],
-			'donations' => [
-				['name' => 'PayPal', 'value' => 'paypal.me/MaximH', 'link' => 'https://paypal.me/MaximH'],
-				['name' => 'Ko-Fi', 'value' => 'ko-fi.com/devcraft', 'link' => 'https://ko-fi.com/J3J118N1C'],
-				['name' => 'YooMoney', 'value' => '41001454367103', 'link' => 'https://yoomoney.ru/to/41001454367103'],
-				['name' => 'DALink', 'value' => 'maharder', 'link' => 'https://dalink.to/maharder'],
-				['name' => 'Buy Me a Coffee', 'value' => 'maharder', 'link' => 'https://buymeacoffee.com/maharder'],
-				['name' => 'thanks.dev', 'value' => 'gh/gokujo', 'link' => 'https://thanks.dev/gh/gokujo'],
-				['name' => 'GitHub Sponsors', 'value' => 'sponsors/Gokujo', 'link' => 'https://github.com/sponsors/Gokujo'],
-			],
-		];
+	private static function defaultAuthor(): Author {
+		return AuthorBuilder::create('Maxim Harder')
+		                    ->contact(__('E-Mail'), 'mailto:dev@devcraft.club')
+		                    ->contact(__('Telegram'), 'https://t.me/MaHarder')
+		                    ->contact(__('Сайт'), 'https://devcraft.club/misc/contact')
+		                    ->donation('PayPal', 'paypal.me/MaximH', 'https://paypal.me/MaximH')
+		                    ->donation('Ko-Fi', 'ko-fi.com/devcraft', 'https://ko-fi.com/J3J118N1C')
+		                    ->donation('YooMoney', '41001454367103', 'https://yoomoney.ru/to/41001454367103')
+		                    ->donation('DALink', 'maharder', 'https://dalink.to/maharder')
+		                    ->donation('Buy Me a Coffee', 'maharder', 'https://buymeacoffee.com/maharder')
+		                    ->donation('thanks.dev', 'gh/MaximHarder', 'https://thanks.dev/gh/MaximHarder')
+		                    ->donation('GitHub Sponsors', 'sponsors/MaximHarder', 'https://github.com/sponsors/MaximHarder')
+		                    ->build();
 	}
 
 	/**
@@ -261,60 +367,62 @@ final readonly class ModuleManifest {
 	 *
 	 * @return self Метаданные модуля.
 	 *
+	 * @throws \DateMalformedStringException
 	 * @example
-	 *     $module = ModuleManifest::fromArray('devcraft', $registryEntry);
+	 *        $module = ModuleManifest::fromArray('devcraft', $registryEntry);
 	 */
 	public static function fromArray(string $id, array $config): self {
 		/** @var array<string, class-string> $pages */
 		$pages = $config['pages'] ?? [];
 
 		$menu = [];
-		if(isset($config['menu']) && is_array($config['menu'])) {
-			foreach($config['menu'] as $item) {
-				if($item instanceof AdminLink) {
+		if (isset($config['menu']) && is_array($config['menu'])) {
+			foreach ($config['menu'] as $item) {
+				if ($item instanceof AdminLink) {
 					$menu[] = $item;
-				} elseif(is_array($item)) {
+				} elseif (is_array($item)) {
 					$menu[] = AdminLink::fromArray($item);
 				}
 			}
 		}
 
 		$changelog = [];
-		if(isset($config['changelog']) && is_array($config['changelog'])) {
-			foreach($config['changelog'] as $entry) {
-				if($entry instanceof Changelog) {
+		if (isset($config['changelog']) && is_array($config['changelog'])) {
+			foreach ($config['changelog'] as $entry) {
+				if ($entry instanceof Changelog) {
 					$changelog[] = $entry;
-				} elseif(is_array($entry)) {
+				} elseif (is_array($entry)) {
 					$changelog[] = Changelog::fromArray($entry);
 				}
 			}
 		}
 
 		$composer = [];
-		if(isset($config['composerRequired']) && is_array($config['composerRequired'])) {
-			foreach($config['composerRequired'] as $rule) {
-				if($rule instanceof ComposerType) {
+		if (isset($config['composerRequired']) && is_array($config['composerRequired'])) {
+			foreach ($config['composerRequired'] as $rule) {
+				if ($rule instanceof ComposerType) {
 					$composer[] = $rule;
-				} elseif(is_array($rule)) {
+				} elseif (is_array($rule)) {
 					$composer[] = ComposerType::fromArray($rule);
 				}
 			}
 		}
 
-		$ajax   = $config['ajax'] ?? $config['ajaxData'] ?? [];
-		$assets = $config['assets'] ?? [];
+		$ajax          = $config['ajax'] ?? $config['ajaxData'] ?? [];
+		$assets        = $config['assets'] ?? [];
+		$siteAssetsRaw = $config['siteAssets'] ?? [];
 
 		$author = NULL;
-		if(isset($config['author'])) {
-			if($config['author'] instanceof Author) {
+		if (isset($config['author'])) {
+			if ($config['author'] instanceof Author) {
 				$author = $config['author'];
-			} elseif(is_array($config['author'])) {
+			} elseif (is_array($config['author'])) {
 				$author = Author::fromArray($config['author']);
 			}
 		}
 
-		if($author === NULL) {
-			$author = Author::fromArray(self::defaultAuthorData());
+		if ($author === NULL) {
+			$author = self::defaultAuthor();
 		}
 
 		return new self(
@@ -324,21 +432,25 @@ final readonly class ModuleManifest {
 			namespace       : (string) ($config['namespace'] ?? ''),
 			path            : (string) ($config['path'] ?? ''),
 			pages           : $pages,
-			description     : isset($config['description'])? (string) $config['description'] : NULL,
-			code            : isset($config['code'])? (string) $config['code'] : NULL,
-			siteId          : isset($config['siteId'])? (int) $config['siteId'] : NULL,
-			icon            : isset($config['icon'])? (string) $config['icon'] : NULL,
-			siteLink        : isset($config['siteLink'])? (string) $config['siteLink'] : NULL,
-			docsLink        : isset($config['docsLink'])? (string) $config['docsLink'] : NULL,
-			licLink         : isset($config['licLink'])? (string) $config['licLink'] : self::DEFAULT_LIC_LINK,
-			crowdinName     : isset($config['crowdinName'])? (string) $config['crowdinName'] : NULL,
-			crowdinStatId   : isset($config['crowdinStatId'])? (string) $config['crowdinStatId'] : NULL,
+			description     : isset($config['description']) ? (string) $config['description'] : NULL,
+			code            : isset($config['code']) ? (string) $config['code'] : NULL,
+			siteId          : isset($config['siteId']) ? (int) $config['siteId'] : NULL,
+			icon            : isset($config['icon']) ? (string) $config['icon'] : NULL,
+			siteLink        : isset($config['siteLink']) ? (string) $config['siteLink'] : NULL,
+			docsLink        : isset($config['docsLink']) ? (string) $config['docsLink'] : NULL,
+			licLink         : isset($config['licLink']) ? (string) $config['licLink'] : AbstractModuleIdentity::DEFAULT_LIC_LINK,
+			crowdinName     : isset($config['crowdinName']) ? (string) $config['crowdinName'] : NULL,
+			crowdinStatId   : isset($config['crowdinStatId']) ? (string) $config['crowdinStatId'] : NULL,
 			author          : $author,
 			menu            : $menu,
-			ajax            : $ajax instanceof ModuleAjaxConfig? $ajax : ModuleAjaxConfig::fromArray(is_array($ajax)? $ajax : []),
-			assets          : $config['assets'] instanceof ModuleAssets? $config['assets'] : ModuleAssets::fromArray(is_array($assets)? $assets : []),
+			ajax            : $ajax instanceof ModuleAjaxConfig ? $ajax : ModuleAjaxConfig::fromArray(is_array($ajax) ? $ajax : []),
+			assets          : $config['assets'] instanceof ModuleAssets ? $config['assets']
+				: ModuleAssets::fromArray(is_array($assets) ? $assets : []),
 			changelog       : $changelog,
 			composerRequired: $composer,
+			siteAssets      : $config['siteAssets'] instanceof ModuleSiteAssets
+				? $config['siteAssets']
+				: ModuleSiteAssets::fromArray(is_array($siteAssetsRaw) ? $siteAssetsRaw : []),
 		);
 	}
 
@@ -371,19 +483,21 @@ final readonly class ModuleManifest {
 			'crowdinStatId'    => $this->crowdinStatId,
 			'author'           => $this->author?->toArray(),
 			'menu'             => array_map(
-				static fn(AdminLink $link): array => $link->toArray(),
+				static fn (AdminLink $link): array => $link->toArray(),
 				$this->menu,
 			),
 			'ajax'             => $this->ajax->toArray(),
 			'assets'           => $this->assets->toArray(),
+			'siteAssets'       => $this->siteAssets->toArray(),
 			'changelog'        => array_map(
-				static fn(Changelog $entry): array => $entry->toArray(),
+				static fn (Changelog $entry): array => $entry->toArray(),
 				$this->changelog,
 			),
 			'composerRequired' => array_map(
-				static fn(ComposerType $rule): array => $rule->toArray(),
+				static fn (ComposerType $rule): array => $rule->toArray(),
 				$this->composerRequired,
 			),
+			'extends'          => $this->extends,
 		];
 	}
 

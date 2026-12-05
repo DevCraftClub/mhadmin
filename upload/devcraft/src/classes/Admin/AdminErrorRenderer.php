@@ -21,6 +21,7 @@ use DevCraft\Enums\AdminErrorKind;
 use DevCraft\Core\I18n\Translation;
 use DevCraft\Core\Module\PluginContext;
 use DevCraft\Core\Config\DevCraftConfig;
+use DevCraft\Modules\Admin\AdminIdentity;
 
 /**
  * Рендерит страницы ошибок админки (404, 500, общая) через Twig.
@@ -59,11 +60,14 @@ final class AdminErrorRenderer {
 		?string        $detail = NULL,
 		?PluginContext $plugin = NULL,
 	): void {
+		global $dle_login_hash;
+
 		if(!headers_sent()) {
 			http_response_code($status);
 		}
 
-		$mod = $plugin?->mod() ?? 'devcraft';
+		$mod        = $plugin?->mod() ?? AdminIdentity::mod();
+		$homeAction = $plugin?->defaultAction() ?? 'dashboard';
 
 		$template = match ($kind) {
 			AdminErrorKind::NotFound    => 'core/errors/404.twig',
@@ -77,6 +81,19 @@ final class AdminErrorRenderer {
 			AdminErrorKind::Generic     => '',
 		};
 
+		$returnAction = (string) ($_GET['action'] ?? '');
+
+		if($returnAction === '' || preg_match('/^[a-z0-9_-]{1,64}$/i', $returnAction) !== 1 || $returnAction === 'clear_cache') {
+			$returnAction = $homeAction;
+		}
+
+		$clearCacheUrl = $kind === AdminErrorKind::ServerError
+			? '?mod=' . rawurlencode($mod)
+				. '&action=clear_cache'
+				. '&user_hash=' . rawurlencode((string) ($dle_login_hash ?? ''))
+				. '&return=' . rawurlencode($returnAction)
+			: '';
+
 		$assetBase = Application::instance()->public_asset_url();
 
 		$locale = (string) DevCraftConfig::get('language', 'ru_RU');
@@ -89,7 +106,9 @@ final class AdminErrorRenderer {
 				'message'       => $message,
 				'detail'        => $detail,
 				'code'          => $code,
-				'dashboard_url' => '?mod=' . rawurlencode($mod) . '&action=dashboard',
+				'dashboard_url' => '?mod=' . rawurlencode($mod) . '&action=' . rawurlencode($homeAction),
+				'clear_cache_url' => $clearCacheUrl,
+				'migrations_url'  => $kind === AdminErrorKind::ServerError? self::migrationsUrl() : '',
 			]),
 			'asset_base'         => $assetBase,
 			'css_urls'           => [
@@ -98,6 +117,17 @@ final class AdminErrorRenderer {
 				$assetBase . 'css/devcraft.css',
 			],
 		]);
+	}
+
+	/**
+	 * Адрес страницы миграций Admin (для кнопки на 500 и ответов AJAX).
+	 *
+	 * @since 200.4.2
+	 *
+	 * @return string Относительный адрес `?mod=…&action=migrations`.
+	 */
+	public static function migrationsUrl(): string {
+		return '?mod=' . rawurlencode(AdminIdentity::mod()) . '&action=migrations';
 	}
 
 }

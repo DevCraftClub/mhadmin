@@ -17,12 +17,12 @@
     </div>
 </div>
 {% if detail %}
-    <div class="w-75 mt-6">
+    <div class="w-100 mt-6">
         <div class="row flex-justify-content-center">
-            <div class="cell-md-8">
-                <div class="remark {{ detail_remark_class|default('alert') }} dc-error-detail">
+            <div class="cell-md-10">
+                <div class="remark {{ detail_remark_class|default('alert') }} dc-error-detail text-left">
                     <strong>{{ detail_label|default('Описание ошибки:'|trans) }}</strong>
-                    <pre class="m-0 mt-1">{{ detail }}</pre>
+                    <pre class="m-0 mt-1" style="max-height: 28rem; overflow: auto; white-space: pre-wrap; word-break: break-word; font-size: 0.85rem;">{{ detail }}</pre>
                 </div>
             </div>
         </div>
@@ -32,4 +32,14 @@
     <a href="{{ dashboard_url }}" class="button alert">
         <span class="mif-arrow-left mr-2"></span> {{ 'На главную'|trans }}
     </a>
+    {% if clear_cache_url is defined and clear_cache_url is not empty %}
+    <a href="{{ clear_cache_url }}" class="button warning ml-2">
+        <span class="mif-bin mr-2"></span> {{ 'Очистить кеш'|trans }}
+    </a>
+    {% endif %}
+    {% if migrations_url is defined and migrations_url is not empty %}
+    <a href="{{ migrations_url }}" class="button info ml-2">
+        <span class="mif-database mr-2"></span> {{ 'Проверить миграции'|trans }}
+    </a>
+    {% endif %}
 </div>

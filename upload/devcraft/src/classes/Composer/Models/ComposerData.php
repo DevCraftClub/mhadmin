@@ -27,7 +27,7 @@ class ComposerData extends AbstractEntity {
 	#[Column(type: 'string')]
 	public string $version;
 
-	#[Column(type: 'string')]
+	#[Column(type: 'string', name: 'app_code')]
 	public string $appCode;
 
 	#[Column(type: 'boolean')]
@@ -66,19 +66,6 @@ class ComposerData extends AbstractEntity {
 			'plugin'    => $this->plugin,
 			'appCode'   => $this->appCode,
 		];
-	}
-
-	public function getColumnVal(string $name): mixed {
-		return match ($name) {
-			'id'              => $this->id(),
-			'package', 'name' => $this->package,
-			'version'         => $this->version,
-			'installed'       => $this->installed? '1' : '0',
-			'required'        => $this->required? '1' : '0',
-			'plugin'          => $this->plugin,
-			'appCode'         => $this->appCode,
-			default           => NULL,
-		};
 	}
 
 }

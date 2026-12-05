@@ -11,10 +11,14 @@ declare(strict_types=1);
 namespace DevCraft\Core\Http;
 
 use DevCraft\Core\Application;
+use DevCraft\Core\Admin\AdminErrorRenderer;
 use DevCraft\Core\I18n\Translation;
 use DevCraft\Core\Interfaces\ResponseInterface;
 use DevCraft\Core\Interfaces\AjaxHandlerInterface;
 use DevCraft\Core\Exception\JsonResponseException;
+use DevCraft\Core\Logging\LogGenerator;
+use DevCraft\Core\Support\AdminAccess;
+use DevCraft\Core\Support\ExceptionDetailFormatter;
 
 /**
  * Диспетчер AJAX-запросов DevCraft: аутентификация, маршрутизация, ответ.
@@ -40,52 +44,46 @@ final class AjaxController {
 	public function run(): void {
 		global $dle_login_hash, $is_loged_in, $is_logged;
 
+		$mark = static function (string $name): void {
+			$t0                                = $GLOBALS['__dc_ajax_t0'] ?? hrtime(TRUE);
+			$GLOBALS['__dc_ajax_marks'][$name] = round((hrtime(TRUE) - $t0) / 1e6, 2);
+		};
+
 		Translation::setTranslator();
+		$mark('translator');
 
 		$request  = AjaxRequest::fromGlobals();
 		$isPublic = $request->controller === 'public';
 
-		$requestHash = (string) ($_REQUEST['user_hash'] ?? '');
-
-		if($requestHash === '' || !isset($dle_login_hash) || $requestHash !== $dle_login_hash) {
-			JsonResponse::fail(
-				__('Ошибка'),
-				__('Недопустимый хеш сессии'),
-				'auth_failed',
-				403,
-			)->send();
-
-			return;
-		}
-
-		if(!$isPublic && empty($is_loged_in)) {
-			JsonResponse::fail(
-				__('Ошибка'),
-				__('Требуется аутентификация'),
-				'auth_failed',
-				403,
-			)->send();
-
-			return;
-		}
-
 		$registry    = new AjaxRouteRegistry();
 		$adminPlugin = Application::instance()->registry()->forMod('devcraft');
 
-		if($adminPlugin !== NULL) {
+		if ($adminPlugin !== NULL) {
 			$registry->loadFromManifest($adminPlugin);
 		}
 
 		$plugin = Application::instance()->registry()->forMod($request->mod);
 
-		if($plugin !== NULL && $plugin !== $adminPlugin) {
+		if ($plugin !== NULL && $plugin !== $adminPlugin) {
 			$registry->loadFromManifest($plugin);
 		}
 
+		$mark('registry');
+
 		$handlerClass = $registry->resolve($request->controller, $request->method);
 
-		if($handlerClass === NULL || !class_exists($handlerClass)) {
-			JsonResponse::fail(
+		if ($handlerClass === NULL || !class_exists($handlerClass)) {
+			LogGenerator::for(AjaxController::class)->log([
+				'error'        => __('Неизвестный AJAX-метод: {method} (mod={mod}, controller={controller})', [
+					'{method}'     => $request->method,
+					'{mod}'        => $request->mod,
+					'{controller}' => $request->controller,
+				]),
+				'handlerClass' => $handlerClass,
+				'plugin'       => $plugin,
+				'request'      => $request,
+			]);
+			$this->sendTimed(JsonResponse::fail(
 				__('Ошибка'),
 				__('Неизвестный AJAX-метод: {method} (mod={mod}, controller={controller})', [
 					'{method}'     => $request->method,
@@ -94,18 +92,78 @@ final class AjaxController {
 				]),
 				'unknown_method',
 				404,
-			)->send();
+			),
+				$mark);
 
 			return;
 		}
 
-		if($isPublic && !$registry->allowsGuest($request->controller, $request->method) && empty($is_logged)) {
-			JsonResponse::fail(
+		$allowGuest  = $isPublic && $registry->allowsGuest($request->controller, $request->method);
+		$requestHash = (string) ($_REQUEST['user_hash'] ?? '');
+
+		if (!$allowGuest) {
+			if ($requestHash === '' || !isset($dle_login_hash) || $requestHash !== $dle_login_hash) {
+				LogGenerator::for(AjaxController::class)->log([
+					'error'       => __('Недопустимый хеш сессии'),
+					'requestHash' => $requestHash === '' ? '' : substr($requestHash, 0, 8),
+					'expectHash'  => substr((string) $dle_login_hash, 0, 8),
+				]);
+				// Полный хеш только для вошедшего: клиент подтянет и повторит. Гостю токен не отдаём.
+				$failData = [];
+
+				if ((!empty($is_logged) || !empty($is_loged_in)) && (string) $dle_login_hash !== '') {
+					$failData['dle_login_hash'] = (string) $dle_login_hash;
+				}
+
+				$this->sendTimed(JsonResponse::fail(
+					__('Ошибка'),
+					__('Недопустимый хеш сессии'),
+					'auth_failed',
+					403,
+					$failData === [] ? [] : ['data' => $failData],
+				),
+					$mark);
+
+				return;
+			}
+		}
+
+		$mark('auth_ok');
+
+		if (!$isPublic && empty($is_loged_in)) {
+			$this->sendTimed(JsonResponse::fail(
+				__('Ошибка'),
+				__('Требуется аутентификация'),
+				'auth_failed',
+				403,
+			),
+				$mark);
+
+			return;
+		}
+
+		if (!$isPublic && !AdminAccess::allowsAjaxMod($request->mod)) {
+			$this->sendTimed(JsonResponse::fail(
+				__('Ошибка'),
+				__('Недостаточно прав'),
+				'forbidden',
+				403,
+			),
+				$mark);
+
+			return;
+		}
+
+		$mark('access_ok');
+
+		if ($isPublic && !$allowGuest && empty($is_logged)) {
+			$this->sendTimed(JsonResponse::fail(
 				__('Ошибка'),
 				__('Требуется авторизация на сайте'),
 				'auth_failed',
 				403,
-			)->send();
+			),
+				$mark);
 
 			return;
 		}
@@ -113,32 +171,65 @@ final class AjaxController {
 		$handler = new $handlerClass();
 
 		try {
-			if($handler instanceof AjaxHandlerInterface) {
+			if ($handler instanceof AjaxHandlerInterface) {
 				$response = $handler->handle($request);
+				$mark('handler');
 
-				if($response instanceof ResponseInterface) {
-					$response->send();
+				if ($response instanceof ResponseInterface) {
+					$this->sendTimed($response, $mark);
 
 					return;
 				}
 			}
 
-			if(method_exists($handler, 'handle')) {
+			if (method_exists($handler, 'handle')) {
 				$handler->handle();
+				$mark('handler');
 
 				return;
 			}
-		} catch(JsonResponseException $e) {
-			$e->response()->send();
+		} catch (JsonResponseException $e) {
+			$mark('handler_fail');
+			LogGenerator::for(AjaxController::class)->log([
+				'error'        => $e->getMessage(),
+				'requestHash'  => $requestHash === '' ? '' : substr($requestHash, 0, 8),
+				'expectHash'   => substr((string) ($dle_login_hash ?? ''), 0, 8),
+				'handlerClass' => $handlerClass,
+				'plugin'       => $plugin,
+				'request'      => $request,
+			]);
+			$this->sendTimed($e->response(), $mark);
 
 			return;
-		} catch(\Throwable $e) {
+		} catch (\Throwable $e) {
+			$mark('handler_fail');
+			LogGenerator::for(AjaxController::class)->log([
+				'error'        => $e->getMessage(),
+				'requestHash'  => $requestHash === '' ? '' : substr($requestHash, 0, 8),
+				'expectHash'   => substr((string) ($dle_login_hash ?? ''), 0, 8),
+				'handlerClass' => $handlerClass,
+				'plugin'       => $plugin,
+				'request'      => $request,
+			]);
 			$this->sendInternalError($e);
 
 			return;
 		}
 
-		JsonResponse::fail(
+		LogGenerator::for(AjaxController::class)->log([
+			'error' => __('Обработчик недоступен для вызова: {method} (mod={mod}, controller={controller})', [
+				'{method}'     => $request->method,
+				'{mod}'        => $request->mod,
+				'{controller}' => $request->controller,
+			]),
+			'requestHash'  => $requestHash === '' ? '' : substr($requestHash, 0, 8),
+			'expectHash'   => substr((string) ($dle_login_hash ?? ''), 0, 8),
+			'handlerClass' => $handlerClass,
+			'plugin'       => $plugin,
+			'request'      => $request,
+		]);
+
+		$this->sendTimed(JsonResponse::fail(
 			__('Ошибка'),
 			__('Обработчик недоступен для вызова: {method} (mod={mod}, controller={controller})', [
 				'{method}'     => $request->method,
@@ -147,7 +238,28 @@ final class AjaxController {
 			]),
 			'unknown_method',
 			500,
-		)->send();
+		),
+			$mark);
+	}
+
+	/**
+	 * При debug — добавляет pipeline_ms в JSON и отправляет ответ.
+	 *
+	 * @param   callable(string): void  $mark
+	 */
+	private function sendTimed(ResponseInterface $response, callable $mark): void {
+		$mark('before_send');
+
+		if ($response instanceof JsonResponse && LogGenerator::isDebugEnabled()) {
+			$marks    = is_array($GLOBALS['__dc_ajax_marks'] ?? NULL)
+				? $GLOBALS['__dc_ajax_marks']
+				: [];
+			$response = $response->withData([
+				'pipeline_ms' => $marks,
+			]);
+		}
+
+		$response->send();
 	}
 
 	/**
@@ -164,11 +276,24 @@ final class AjaxController {
 		global $config;
 
 		$showDetail = !empty($config['display_php_errors']);
+		$isSchema   = str_contains($e->getMessage(), 'Undefined schema');
 		$extra      = [];
 
-		if($showDetail) {
-			$extra['detail'] = $e->getMessage();
+		// Схема Cycle — всегда с подсказкой: иначе на боевом сайте не видно, почему нет модели.
+		if ($showDetail || $isSchema) {
+			$extra['detail'] = (new ExceptionDetailFormatter(
+				Application::instance()->registry(),
+			))->formatBrief($e);
 		}
+
+		if ($isSchema) {
+			$extra['data'] = ['migrations_url' => AdminErrorRenderer::migrationsUrl()];
+		}
+
+		LogGenerator::for('DevCraft')->log(
+			$e::class . ': ' . $e->getMessage(),
+			'error',
+		);
 
 		JsonResponse::fail(
 			__('Ошибка'),

@@ -21,6 +21,7 @@ use DevCraft\Types\FormSchema;
 use DevCraft\Core\Config\Paths;
 use DevCraft\Core\Support\DataManager;
 use DevCraft\Core\Config\DevCraftConfig;
+use DevCraft\Core\Module\ModuleExtensionMerger;
 
 /**
  * Строит view-model и валидирует данные формы настроек модуля.
@@ -56,7 +57,10 @@ final class SettingsFormService {
 	): array {
 		global $config;
 
-		$settings = DataManager::getConfig($schema->codename);
+		$settings = ModuleExtensionMerger::hydrateSettings(
+			DataManager::getConfig($schema->codename),
+			$schema,
+		);
 		$fields   = [];
 
 		foreach($schema->allFields() as $field) {
@@ -70,6 +74,10 @@ final class SettingsFormService {
 				$value = $this->multiValueToArray($value);
 			}
 
+			if(is_string($value) && $this->isCodeViewerField($field)) {
+				$value = htmlspecialchars_decode($value, ENT_QUOTES|ENT_HTML5);
+			}
+
 			$description = $field->description;
 
 			if($field->id === 'list_count' && $description !== NULL) {
@@ -77,6 +85,7 @@ final class SettingsFormService {
 				$description .= ' => <b>' . $newsNumber . '</b>.';
 			}
 
+			$options   = $this->fieldOptions($field, $supplements);
 			$fieldData = [
 				'id'          => $field->id,
 				'type'        => $field->type,
@@ -87,8 +96,8 @@ final class SettingsFormService {
 				'metro'       => $field->metro,
 			];
 
-			if($field->options !== [] || isset($supplements[$field->id])) {
-				$fieldData['options'] = $supplements[$field->id] ?? $field->options;
+			if($options !== []) {
+				$fieldData['options'] = $options;
 			}
 
 			$fields[] = $fieldData;
@@ -121,6 +130,29 @@ final class SettingsFormService {
 	}
 
 	/**
+	 * Options поля: сначала id с префиксом соседнего модуля `{code}__{field}`, затем имя без префикса.
+	 *
+	 * @param   array<string, array<string, string>>  $supplements
+	 *
+	 * @return array<string, string>
+	 */
+	private function fieldOptions(FormField $field, array $supplements): array {
+		if(isset($supplements[$field->id]) && is_array($supplements[$field->id])) {
+			return $supplements[$field->id];
+		}
+
+		if(str_contains($field->id, '__')) {
+			[, $suffix] = explode('__', $field->id, 2);
+
+			if($suffix !== '' && isset($supplements[$suffix]) && is_array($supplements[$suffix])) {
+				return $supplements[$suffix];
+			}
+		}
+
+		return $field->options;
+	}
+
+	/**
 	 * Преобразует значение multi-поля в список строк.
 	 *
 	 * @since 200.4.0
@@ -145,6 +177,15 @@ final class SettingsFormService {
 			preg_split('/[\s,]+/', trim($value))? : [],
 			static fn(string $item): bool => $item !== '',
 		));
+	}
+
+	/**
+	 * Поле ACE (`codeViewer`): класс `html_editor`.
+	 */
+	private function isCodeViewerField(FormField $field): bool {
+		$class = $field->metro['class'] ?? '';
+
+		return is_string($class) && str_contains($class, 'html_editor');
 	}
 
 	/**

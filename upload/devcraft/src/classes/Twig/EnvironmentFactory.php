@@ -18,6 +18,7 @@ namespace DevCraft\Core\Twig;
 
 use Twig\Environment;
 use DevCraft\Core\Config\Paths;
+use Twig\Extension\DebugExtension;
 use Twig\Loader\FilesystemLoader;
 use Twig\Extra\Cache\CacheRuntime;
 use DevCraft\Core\I18n\Translation;
@@ -58,7 +59,8 @@ final class EnvironmentFactory {
 
 		$twig = new Environment($loader, [
 			'autoescape' => 'html',
-			'cache'      => self::cachePath($useDebug),
+			'cache'      => self::cachePath(),
+			'auto_reload' => $useDebug,
 			'debug'      => $useDebug,
 		]);
 
@@ -73,15 +75,9 @@ final class EnvironmentFactory {
 	 *
 	 * @since 200.4.0
 	 *
-	 * @param   bool  $useDebug  Включён ли режим отладки.
-	 *
-	 * @return string|false Абсолютный путь кеша Twig или false.
+	 * @return string Абсолютный путь кеша Twig.
 	 */
-	private static function cachePath(bool $useDebug): string|false {
-		if($useDebug) {
-			return false;
-		}
-
+	private static function cachePath(): string {
 		$config    = DevCraftConfig::raw();
 		$cachePath = trim((string) ($config['cache_path'] ?? Paths::cache()));
 
@@ -165,6 +161,10 @@ final class EnvironmentFactory {
 		});
 
 		$twig->addExtension(new CacheExtension());
+
+		if ($twig->isDebug()) {
+			$twig->addExtension(new DebugExtension());
+		}
 	}
 
 }

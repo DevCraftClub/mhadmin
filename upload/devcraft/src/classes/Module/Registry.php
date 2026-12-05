@@ -35,6 +35,13 @@ use DevCraft\Core\Exception\JsonResponseException;
 final class Registry {
 
 	/**
+	 * Контексты модулей в рамках одного запроса (ключ = каталог + mod + extends).
+	 *
+	 * @var array<string, PluginContext|null>
+	 */
+	private array $contextCache = [];
+
+	/**
 	 * Возвращает карту активных модулей, индексированную по идентификатору mod.
 	 *
 	 * @since 200.4.0
@@ -110,10 +117,46 @@ final class Registry {
 			return NULL;
 		}
 
-		foreach($this->listModuleDirectories() as $dirName) {
-			$context = $this->forModuleDir($dirName);
+		$manifests = DataManager::readManifest();
 
-			if($context !== NULL && $context->mod() === $mod) {
+		if(!isset($manifests[$mod])) {
+			foreach($manifests as $candidate) {
+				if($candidate->code === $mod) {
+					$dirName = basename(rtrim($candidate->path, '/\\'));
+
+					return $this->forModuleDir($dirName, $candidate->id);
+				}
+			}
+
+			return NULL;
+		}
+
+		$manifest = $manifests[$mod];
+		$dirName  = basename(rtrim($manifest->path, '/\\'));
+
+		return $this->forModuleDir($dirName, $mod);
+	}
+
+	/**
+	 * Хост-модуль (после встраивания сателлитов), у которого есть это action.
+	 *
+	 * Нужен, когда URL открыли с чужим `mod` (например `devcraft` вместо `notifications`).
+	 *
+	 * @since 200.4.2
+	 */
+	public function hostForAction(string $action): ?PluginContext {
+		if($action === '') {
+			return NULL;
+		}
+
+		foreach($this->modules() as $modId => $manifest) {
+			if($manifest->extends !== NULL && $manifest->extends !== '') {
+				continue;
+			}
+
+			$context = $this->forMod((string) $modId);
+
+			if($context !== NULL && $context->pageClass($action) !== NULL) {
 				return $context;
 			}
 		}
@@ -122,57 +165,107 @@ final class Registry {
 	}
 
 	/**
+	 * Контексты модулей с extends === $hostMod (без повторного enrich).
+	 *
+	 * @return list<PluginContext>
+	 */
+	public function extensionsOf(string $hostMod): array {
+		if($hostMod === '') {
+			return [];
+		}
+
+		$list = [];
+
+		foreach($this->listModuleDirectories() as $dirName) {
+			$context = $this->forModuleDir($dirName, NULL, false);
+
+			if($context === NULL) {
+				continue;
+			}
+
+			$extends = $context->moduleData()->extends;
+
+			if($extends === NULL || $extends !== $hostMod) {
+				continue;
+			}
+
+			$list[] = $context;
+		}
+
+		return $list;
+	}
+
+	/**
 	 * Загружает контекст плагина по имени каталога модуля.
 	 *
 	 * @since 200.4.0
 	 *
-	 * @param   string       $moduleDir    Имя каталога относительно DEVCRAFT_MODULES.
-	 * @param   string|null  $modOverride  Переопределение mod из манифеста (необязательно).
+	 * @param   string       $moduleDir         Имя каталога относительно DEVCRAFT_MODULES.
+	 * @param   string|null  $modOverride       Переопределение mod из манифеста (необязательно).
+	 * @param   bool         $applyExtensions   Подмешать сателлиты с extends на этот mod.
 	 *
 	 * @return PluginContext|null Контекст плагина или null при ошибке загрузки.
 	 * @example
 	 *        $plugin = Application::instance()->registry()->forModuleDir('Admin', 'devcraft');
 	 *
 	 */
-	public function forModuleDir(string $moduleDir, ?string $modOverride = NULL): ?PluginContext {
+	public function forModuleDir(string $moduleDir, ?string $modOverride = NULL, bool $applyExtensions = true): ?PluginContext {
 		$moduleDir = trim($moduleDir, '/\\');
 
 		if($moduleDir === '' || str_contains($moduleDir, '..')) {
 			return NULL;
 		}
 
+		$cacheKey = $moduleDir . "\0" . ($modOverride ?? '') . "\0" . ($applyExtensions ? '1' : '0');
+
+		if(array_key_exists($cacheKey, $this->contextCache)) {
+			return $this->contextCache[$cacheKey];
+		}
+
 		$path = DataManager::normalizePath(DEVCRAFT_MODULES . '/' . $moduleDir);
 
 		if(!is_dir($path)) {
-			return NULL;
+			return $this->contextCache[$cacheKey] = NULL;
 		}
 
 		$manifestFile = $path . '/manifest.php';
 
 		if(!is_file($manifestFile)) {
-			return NULL;
+			return $this->contextCache[$cacheKey] = NULL;
 		}
 
 		try {
 			/** Подключает manifest.php модуля DevCraft. */
-			$manifest = require DLEPlugins::Check($manifestFile);
+			$loaded = require DLEPlugins::Check($manifestFile);
 
-			if(!is_array($manifest)) {
-				return NULL;
+			if(!$loaded instanceof ModuleManifest && !is_array($loaded)) {
+				return $this->contextCache[$cacheKey] = NULL;
 			}
 
-			$manifestMod  = (string) ($manifest['mod'] ?? '');
+			$manifestMod = $loaded instanceof ModuleManifest
+				? $loaded->id
+				: (string) ($loaded['mod'] ?? '');
 			$effectiveMod = $modOverride ?? $manifestMod;
 
 			if($effectiveMod === '') {
-				return NULL;
+				return $this->contextCache[$cacheKey] = NULL;
 			}
 
-			return new PluginContext($effectiveMod, $manifest, $path);
+			$manifest = ModuleManifest::fromLoaded($effectiveMod, $loaded, $path);
+			$context  = new PluginContext($effectiveMod, $manifest, $path);
+
+			// В кэш до enrich: иначе recursive extensionsOf снова создаёт тот же host.
+			$this->contextCache[$cacheKey] = $context;
+
+			if($applyExtensions && ($manifest->extends === NULL || $manifest->extends === '')) {
+				ModuleExtensionMerger::enrich($context, $this);
+			}
+
+			return $context;
 		} catch(\Throwable $throwable) {
 			LogGenerator::for(Registry::class)->log($throwable->getMessage());
 
-			return NULL;
+			return $this->contextCache[$cacheKey] = NULL;
 		}
 	}
 

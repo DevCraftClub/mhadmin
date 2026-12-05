@@ -24,6 +24,7 @@ use DevCraft\Core\I18n\Translation;
 use DevCraft\Core\Logging\LogGenerator;
 use DevCraft\Core\Module\PluginContext;
 use DevCraft\Core\Config\DevCraftConfig;
+use DevCraft\Core\Debug\DebugHooks;
 use DevCraft\Core\Abstracts\AbstractPage;
 use DevCraft\Core\Twig\EnvironmentFactory;
 use DevCraft\Core\Interfaces\PageInterface;
@@ -115,6 +116,22 @@ final class Router {
 		$class = $plugin->pageClass($action);
 
 		if($class === NULL || !class_exists($class)) {
+			$owner = Application::instance()->registry()->hostForAction($action);
+
+			if($owner !== NULL && $owner->mod() !== $plugin->mod()) {
+				$url = '?mod=' . rawurlencode($owner->mod()) . '&action=' . rawurlencode($action);
+
+				if(!headers_sent()) {
+					header('Location: ' . $url, true, 302);
+				}
+
+				echo '<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0;url='
+					. htmlspecialchars($url, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
+					. '"></head><body></body></html>';
+
+				return;
+			}
+
 			$errorRenderer->render(
 				AdminErrorKind::NotFound,
 				__('Страница не найдена'),
@@ -140,7 +157,9 @@ final class Router {
 		$orchestrator = new PageOrchestrator();
 		$orchestrated = $orchestrator->prepare($page, $plugin, $action);
 
+		DebugHooks::mark('page_handle_start');
 		$result = $page->handle();
+		DebugHooks::mark('page_handle_end');
 
 		$adminContext->finalizeBreadcrumbs($mod, $action);
 
@@ -157,9 +176,12 @@ final class Router {
 		$devcraftJsPath            = Paths::templates() . '/core/assets/js/devcraft.js';
 		$filterJsPath              = Paths::templates() . '/core/assets/js/filter.js';
 		$composerJsPath            = Paths::templates() . '/core/assets/js/composer.js';
+		$devcraftCssPath           = Paths::templates() . '/core/assets/css/devcraft.css';
 		$devcraftMtime             = is_file($devcraftJsPath)? filemtime($devcraftJsPath) : 0;
 		$filterMtime               = is_file($filterJsPath)? filemtime($filterJsPath) : 0;
+		$devcraftCssMtime          = is_file($devcraftCssPath)? filemtime($devcraftCssPath) : 0;
 		$data['asset_js_mtime']    = (string) max($devcraftMtime, $filterMtime, 0)? : (string) ($meta['version'] ?? '1.0.0');
+		$data['asset_css_mtime']   = $devcraftCssMtime > 0? (string) $devcraftCssMtime : $data['asset_js_mtime'];
 		$data['composer_js_mtime'] = is_file($composerJsPath)? (string) filemtime($composerJsPath) : $data['asset_js_mtime'];
 		$data['filter_js_mtime']   = $filterMtime > 0? (string) $filterMtime : $data['asset_js_mtime'];
 		$data['page_title']        = $data['page_title'] ?? (string) ($meta['name'] ?? 'DevCraft');
@@ -174,11 +196,14 @@ final class Router {
 		$data['devcraft_debug']           = LogGenerator::isDebugEnabled();
 		$data['devcraft_theme']           = $theme;
 		$data['devcraft_locale']          = $locale;
+		$data['devcraft_languages']       = Translation::getFormattedLanguageList();
+		$data                             = array_merge($data, $this->adminUserBar());
 		$data['devcraft_metro_locale']    = $metroLocale;
 		$data['devcraft_html_lang']       = Translation::loadLanguageMeta($locale)->iso2;
 		$data['devcraft_metro_i18n_url']  = $this->buildMetroI18nUrl($metroLocale);
 		$data['devcraft_translation_url'] = $this->buildTranslationJsUrl($locale);
 		$data['module_js_urls']           = $this->buildModuleJsUrls($plugin);
+		$data['module_css_urls']          = $this->buildModuleCssUrls($plugin);
 
 		LogGenerator::for('Router')->debug([
 			'mod'       => $mod,
@@ -188,6 +213,7 @@ final class Router {
 			'html_lang' => $data['devcraft_html_lang'],
 		]);
 
+		DebugHooks::mark('layout_start');
 		echo $this->layoutWrap($view, $data, $adminContext, (string) ($meta['version'] ?? '1.0.0'));
 	}
 
@@ -239,16 +265,45 @@ final class Router {
 	 * @return list<string> URL скриптов модуля.
 	 */
 	private function buildModuleJsUrls(PluginContext $plugin): array {
+		return $this->buildModuleAssetUrls($plugin->resolvedJsAssets());
+	}
+
+	/**
+	 * Собирает URL публичных CSS-файлов модуля с версией по mtime.
+	 *
+	 * @since 210.1.0
+	 *
+	 * @param   PluginContext  $plugin  Контекст модуля.
+	 *
+	 * @return list<string> URL стилей модуля.
+	 */
+	private function buildModuleCssUrls(PluginContext $plugin): array {
+		return $this->buildModuleAssetUrls($plugin->resolvedCssAssets());
+	}
+
+	/**
+	 * @param   list<array{modulePath: string, file: string}>  $assets
+	 *
+	 * @return list<string>
+	 */
+	private function buildModuleAssetUrls(array $assets): array {
 		$urls = [];
 
-		foreach($plugin->jsAssetFiles() as $file) {
-			$path = $plugin->modulePath() . '/Public/' . $file;
+		foreach($assets as $asset) {
+			$modulePath = (string) ($asset['modulePath'] ?? '');
+			$file       = ltrim((string) ($asset['file'] ?? ''), '/');
+
+			if($modulePath === '' || $file === '') {
+				continue;
+			}
+
+			$path = $modulePath . '/Public/' . $file;
 
 			if(!is_file($path)) {
 				continue;
 			}
 
-			$urls[] = Application::instance()->modulePublicAssetUrl($plugin->modulePath())
+			$urls[] = Application::instance()->modulePublicAssetUrl($modulePath)
 			          . $file
 			          . '?v=' . filemtime($path);
 		}
@@ -270,13 +325,83 @@ final class Router {
 	 */
 	private function layoutWrap(string $contentView, array $data, AdminContext $adminContext, string $version): string {
 		$inner = Application::instance()->twig()->render(AbstractPage::resolveViewKey($contentView), $data);
+		$debugToolbar = null;
+		$toolbarClass = 'DevCraft\\Modules\\Admin\\DebugToolbar\\ToolbarService';
+
+		if(class_exists($toolbarClass)) {
+			$toolbar = $toolbarClass::instance();
+
+			if($toolbar->isActive('admin')) {
+				// Не вызывать boot() повторно в конце — иначе сбросятся собранные Cycle-запросы.
+				if(!$toolbar->isBooted()) {
+					$toolbar->boot('admin');
+				}
+				$debugToolbar = $toolbar->viewModel();
+			}
+		}
 
 		return Application::instance()->twig()->render('core/layout.twig', array_merge($data, [
-			'content' => $inner,
-			'title'   => (string) ($data['page_title'] ?? 'DevCraft'),
-			'version' => $version,
-			'admin'   => $adminContext->toArray(),
+			'content'             => $inner,
+			'title'               => (string) ($data['page_title'] ?? 'DevCraft'),
+			'version'             => $version,
+			'admin'               => $adminContext->toArray(),
+			'devcraft_debug'      => LogGenerator::isDebugEnabled(),
+			'debug_toolbar'       => $debugToolbar,
 		]));
+	}
+
+	/**
+	 * Данные текущего администратора для верхней панели.
+	 *
+	 * @since 200.4.2
+	 *
+	 * @return array{admin_user_name: string, admin_user_avatar_url: string, admin_user_profile_url: string, admin_logout_url: string}
+	 */
+	private function adminUserBar(): array {
+		global $config, $member_id, $user_group;
+
+		$member  = is_array($member_id ?? null) ? $member_id : [];
+		$name    = trim((string) ($member['name'] ?? ''));
+		$foto    = trim((string) ($member['foto'] ?? ''));
+		$groupId = (int) ($member['user_group'] ?? 0);
+		$maxFoto = 64;
+
+		if(isset($user_group[$groupId]['max_foto'])) {
+			$maxFoto = (int) $user_group[$groupId]['max_foto'];
+		}
+
+		if($maxFoto < 1) {
+			$maxFoto = 64;
+		}
+
+		$home = '/';
+
+		if(is_array($config ?? null) && isset($config['http_home_url'])) {
+			$home = (string) $config['http_home_url'];
+		}
+
+		$home = rtrim($home, '/') . '/';
+		$avatarUrl = '';
+
+		if($foto !== '' && substr_count($foto, '@') === 1) {
+			$avatarUrl = 'https://www.gravatar.com/avatar/' . md5($foto) . '?s=' . $maxFoto;
+		} elseif($foto !== '') {
+			$candidate = str_starts_with($foto, '//') ? 'http:' . $foto : $foto;
+			$parts     = parse_url($candidate);
+
+			if(is_array($parts) && !empty($parts['host'])) {
+				$avatarUrl = str_starts_with($foto, '//') ? 'https:' . $foto : $foto;
+			} else {
+				$avatarUrl = $home . 'uploads/fotos/' . ltrim($foto, '/');
+			}
+		}
+
+		return [
+			'admin_user_name'        => $name,
+			'admin_user_avatar_url'  => $avatarUrl,
+			'admin_user_profile_url' => $name !== '' ? $home . 'user/' . rawurlencode($name) . '/' : '',
+			'admin_logout_url'       => '?action=logout',
+		];
 	}
 
 }

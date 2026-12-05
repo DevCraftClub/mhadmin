@@ -12,26 +12,39 @@
     table_total_id: 'dc-logs-total'
 } only %}
 
-<p class="text-small" id="dc-logs-total" data-records-suffix="{{ 'записей'|trans }}">{{ total }} {{ 'записей'|trans }}</p>
+<div class="d-flex flex-align-center flex-justify-between flex-wrap gap-2">
+    <p class="text-small" id="dc-logs-total" data-records-suffix="{{ 'записей'|trans }}">{{ total }} {{ 'записей'|trans }}</p>
+    <button type="button" class="button small js-logs-zip" data-table="#{{ table_id|default('dc-logs-table') }}">
+        <span class="mif-download mr-2"></span>{{ 'Скачать логи'|trans }}
+    </button>
+</div>
+
+{# Свой пейджер (верх/низ): не data-pagination-wrapper — Metro туда пишет «1 страница». #}
+<div id="dc-logs-pagination" class="mb-2"></div>
+
+{% include 'core/includes/page/hydrate_shell.twig' with { hydrate: hydrate|default(null) } only %}
 
 <table id="{{ table_id|default('dc-logs-table') }}"
        class="table striped row-hover border responsive-md fixed-header mt-2"
        data-role="table"
        data-dc-table-method="logs_table"
        data-dc-table-controller="admin"
+       data-dc-server-page="1"
+       data-dc-pagination="#dc-logs-pagination,#dc-logs-pagination-bottom"
        data-default-order="{{ order|default('time') }}"
        data-default-sort="{{ sort|default('DESC') }}"
        data-rows="{{ per_page|default(10) }}"
        data-rows-steps="5, 10, 50, 100"
-       data-show-activity="false"
+       data-show-activity="true"
+       data-show-pagination="false"
        data-source="{{ table_initial_source_url|e('html_attr') }}"
        data-show-skip="true"
-       data-pagination-wrapper="#dc-logs-pagination"
        data-check="true"
        data-show-inspector-button="true"
        data-horizontal-scroll="true"
        data-cell-wrapper="true">
     <thead></thead>
-    <tbody></tbody>
+    {% include 'core/includes/table/row_shell.twig' with { placeholder_rows: 5, placeholder_cols: 7 } only %}
 </table>
-<div id="dc-logs-pagination"></div>
+
+<div id="dc-logs-pagination-bottom" class="mt-2"></div>

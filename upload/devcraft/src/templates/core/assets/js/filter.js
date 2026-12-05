@@ -499,19 +499,33 @@
     return buildPageUrl(overrides);
   }
 
-  function buildTableSourceUrl() {
+  function buildTableSourceUrl(pageOverride) {
     const tableEl = getFilterTableEl();
     const method = (tableEl && tableEl.getAttribute('data-dc-table-method')) || 'logs_table';
     const controller = (tableEl && tableEl.getAttribute('data-dc-table-controller')) || 'admin';
     const base = DevCraftAjax.baseUrl();
     const url = new URL(base, window.location.origin);
     const defaults = resolveFilterOrderSort(tableEl);
+    const pageUrl = new URL(window.location.href);
+    const page = pageOverride != null
+      ? Math.max(1, parseInt(String(pageOverride), 10) || 1)
+      : Math.max(1, parseInt(pageUrl.searchParams.get('page') || '1', 10) || 1);
 
     url.searchParams.set('controller', controller);
     url.searchParams.set('method', method);
     url.searchParams.set('user_hash', DevCraftAjax.getUserHash());
     url.searchParams.set('order', defaults.order);
     url.searchParams.set('sort', defaults.sort);
+    url.searchParams.set('page', String(page));
+
+    const perPage = resolveServerPerPage(tableEl);
+    if (perPage > 0) {
+      url.searchParams.set('perPage', String(perPage));
+    }
+
+    if (tableEl && tableEl._dcLoadGen) {
+      url.searchParams.set('dc_load_gen', String(tableEl._dcLoadGen));
+    }
 
     const rules = parseFilterJson(
       document.getElementById('dc-filter-bar')?.dataset.filterRules,
@@ -525,6 +539,320 @@
     }
 
     return url.toString();
+  }
+
+  function showListLoadingAlert() {
+    const shellAlert = document.querySelector('[data-dc-hydrate-alert]');
+    if (shellAlert) {
+      shellAlert.classList.remove('d-none');
+    }
+
+    if (!DevCraftMetro || typeof DevCraftMetro.notify !== 'function') {
+      return;
+    }
+
+    DevCraftMetro.notify(t('Список'), t('Обновляю данные…'), 'info');
+  }
+
+  function hideListLoadingAlert() {
+    const shellAlert = document.querySelector('[data-dc-hydrate-alert]');
+    if (shellAlert) {
+      shellAlert.classList.add('d-none');
+    }
+  }
+
+  function syncPageInHistory(page) {
+    try {
+      const url = new URL(window.location.href);
+      const normalized = Math.max(1, parseInt(String(page), 10) || 1);
+
+      if (normalized <= 1) {
+        url.searchParams.delete('page');
+      } else {
+        url.searchParams.set('page', String(normalized));
+      }
+
+      history.replaceState(history.state || {}, '', url.toString());
+    } catch (error) {
+      // ignore
+    }
+  }
+
+  function isServerPagedTable(tableEl) {
+    if (!tableEl) {
+      return false;
+    }
+
+    // Флаг data-dc-server-page="1" нельзя перезаписывать номером страницы (dataset.dcServerPage).
+    if (tableEl._dcServerPaged === true) {
+      return true;
+    }
+
+    if (tableEl.getAttribute('data-dc-server-page') === '1') {
+      tableEl._dcServerPaged = true;
+      return true;
+    }
+
+    return false;
+  }
+
+  /** Текущее число строк Metro Table (селект); массив из onChange тоже разбираем. */
+  function readMetroTableRows(tableEl) {
+    if (!tableEl) {
+      return 0;
+    }
+
+    try {
+      const plugin = DevCraft && DevCraft.Metro && typeof DevCraft.Metro.getPlugin === 'function'
+        ? DevCraft.Metro.getPlugin(tableEl, 'table')
+        : null;
+      const raw = plugin && plugin.options ? plugin.options.rows : 0;
+      const value = Array.isArray(raw) ? raw[0] : raw;
+
+      return parseInt(String(value || 0), 10) || 0;
+    } catch (error) {
+      return 0;
+    }
+  }
+
+  /**
+   * Размер страницы для серверного списка: живой селект Metro важнее data-rows.
+   * Синхронизирует data-rows, чтобы следующие URL не откатывались к старому значению.
+   */
+  function resolveServerPerPage(tableEl) {
+    const maxPerPage = 500;
+    const fromPlugin = readMetroTableRows(tableEl);
+    const fromAttr = parseInt((tableEl && tableEl.getAttribute('data-rows')) || '0', 10) || 0;
+    const perPage = Math.min(maxPerPage, Math.max(1, fromPlugin > 0 ? fromPlugin : fromAttr));
+
+    if (tableEl && perPage > 0 && String(perPage) !== tableEl.getAttribute('data-rows')) {
+      tableEl.setAttribute('data-rows', String(perPage));
+    }
+
+    return perPage;
+  }
+
+  /** Смена числа строк в Metro для серверной таблицы → новый AJAX с perPage, страница 1. */
+  function handleServerRowsCountChange(tableEl, rawVal) {
+    if (!isServerPagedTable(tableEl)) {
+      return;
+    }
+
+    const value = Array.isArray(rawVal) ? rawVal[0] : rawVal;
+    const perPage = Math.min(500, Math.max(1, parseInt(String(value || 0), 10) || 0));
+
+    if (perPage <= 0) {
+      return;
+    }
+
+    tableEl.setAttribute('data-rows', String(perPage));
+
+    try {
+      const plugin = DevCraft.Metro.getPlugin(tableEl, 'table');
+      if (plugin && plugin.options) {
+        plugin.options.rows = perPage;
+      }
+    } catch (error) {
+      // ignore
+    }
+
+    syncPageInHistory(1);
+    reloadFilterTable(1);
+  }
+
+  /** Селекторы наших блоков пейджера (не data-pagination-wrapper Metro — он затирает разметку). */
+  function getServerPaginationSelectors(tableEl) {
+    const raw = (tableEl && (
+      tableEl.getAttribute('data-dc-pagination')
+      || tableEl.getAttribute('data-pagination-wrapper')
+      || ''
+    )) || '';
+
+    return raw.split(',').map(function (part) {
+      return part.trim();
+    }).filter(Boolean);
+  }
+
+  function getServerPaginationWraps(tableEl) {
+    return getServerPaginationSelectors(tableEl).map(function (selector) {
+      return document.querySelector(selector);
+    }).filter(Boolean);
+  }
+
+  function renderServerPagination(wrap, page, pages) {
+    if (!wrap) {
+      return;
+    }
+
+    wrap.innerHTML = '';
+
+    if (pages <= 1) {
+      return;
+    }
+
+    const list = document.createElement('ul');
+    list.className = 'pagination dc-server-pagination';
+    list.setAttribute('data-dc-server-pagination', '1');
+
+    function addItem(label, targetPage, disabled, active) {
+      const li = document.createElement('li');
+      li.className = 'page-item';
+      if (disabled) {
+        li.classList.add('disabled');
+      }
+      if (active) {
+        li.classList.add('active');
+      }
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'page-link';
+      btn.textContent = label;
+      btn.setAttribute('data-dc-server-page-to', String(targetPage));
+      if (disabled) {
+        btn.disabled = true;
+      }
+      li.appendChild(btn);
+      list.appendChild(li);
+    }
+
+    addItem('‹', Math.max(1, page - 1), page <= 1, false);
+
+    const windowSize = 5;
+    let from = Math.max(1, page - Math.floor(windowSize / 2));
+    let to = Math.min(pages, from + windowSize - 1);
+    from = Math.max(1, to - windowSize + 1);
+
+    for (let i = from; i <= to; i += 1) {
+      addItem(String(i), i, false, i === page);
+    }
+
+    addItem('›', Math.min(pages, page + 1), page >= pages, false);
+    wrap.appendChild(list);
+  }
+
+  function updateServerTableInfo(tableEl, page, perPage, total) {
+    const component = tableEl.closest('.table-component');
+    const info = component ? component.querySelector('.table-info') : null;
+
+    if (!info) {
+      return;
+    }
+
+    const safeTotal = Math.max(0, total);
+    const from = safeTotal === 0 ? 0 : ((page - 1) * perPage) + 1;
+    const to = Math.min(page * perPage, safeTotal);
+    info.textContent = t('Показано с') + ' ' + from + ' ' + t('по') + ' ' + to
+      + ' ' + t('из') + ' ' + safeTotal + ' ' + t('записей');
+  }
+
+  /** Достаёт payload списка из detail Metro (`{source,data}`) или из самого ответа. */
+  function extractListPayload(detail) {
+    if (!detail || typeof detail !== 'object') {
+      return null;
+    }
+
+    if (
+      detail.data
+      && typeof detail.data === 'object'
+      && !Array.isArray(detail.data)
+      && typeof detail.data.total !== 'undefined'
+    ) {
+      return detail.data;
+    }
+
+    if (typeof detail.total !== 'undefined') {
+      return detail;
+    }
+
+    return null;
+  }
+
+  function applyServerPaging(tableEl, data) {
+    if (!isServerPagedTable(tableEl) || !data || typeof data.total === 'undefined') {
+      return;
+    }
+
+    const total = Math.max(0, parseInt(String(data.total), 10) || 0);
+    const pending = tableEl._dcPendingPage
+      ? Math.max(1, parseInt(String(tableEl._dcPendingPage), 10) || 0)
+      : 0;
+    const dataPage = Math.max(1, parseInt(String(data.page || 1), 10) || 1);
+    // Устаревший ответ (другое поколение или чужая страница) — не трогаем пейджер.
+    if (isStaleListPayload(tableEl, data)) {
+      return;
+    }
+    if (pending && dataPage !== pending) {
+      return;
+    }
+
+    const page = dataPage;
+    const perPage = Math.max(
+      1,
+      parseInt(String(data.perPage || tableEl.getAttribute('data-rows') || 25), 10) || 25,
+    );
+    const pages = Math.max(
+      1,
+      parseInt(String(data.pages || 0), 10) || Math.max(1, Math.ceil(total / perPage) || 1),
+    );
+
+    // Не трогаем data-dc-server-page (флаг "1") — иначе isServerPagedTable ломается.
+    tableEl.dataset.dcPagerPage = String(page);
+    tableEl.dataset.dcPagerPages = String(pages);
+    tableEl.dataset.dcPagerTotal = String(total);
+    tableEl._dcServerPageData = {
+      total: total,
+      page: page,
+      perPage: perPage,
+      pages: pages,
+    };
+    tableEl._dcPendingPage = null;
+
+    getServerPaginationWraps(tableEl).forEach(function (wrap) {
+      renderServerPagination(wrap, page, pages);
+    });
+    updateServerTableInfo(tableEl, page, perPage, total);
+    syncPageInHistory(page);
+  }
+
+  function bindServerPaginationClicks(tableEl) {
+    if (!isServerPagedTable(tableEl) || tableEl.dataset.dcServerPagerBound === '1') {
+      return;
+    }
+
+    tableEl.dataset.dcServerPagerBound = '1';
+
+    // Делегирование на page-content: оба блока (верх/низ) и перерисовка innerHTML.
+    const root = document.getElementById('page-content') || document.body;
+    root.addEventListener('click', function (event) {
+      const wraps = getServerPaginationWraps(tableEl);
+      if (!wraps.length) {
+        return;
+      }
+
+      const btn = event.target && event.target.closest
+        ? event.target.closest('[data-dc-server-page-to]')
+        : null;
+
+      if (!btn || btn.disabled) {
+        return;
+      }
+
+      const inWrap = wraps.some(function (wrap) {
+        return wrap.contains(btn);
+      });
+
+      if (!inWrap) {
+        return;
+      }
+
+      event.preventDefault();
+      event.stopPropagation();
+      const nextPage = Math.max(1, parseInt(btn.getAttribute('data-dc-server-page-to') || '1', 10) || 1);
+      tableEl._dcPendingPage = nextPage;
+      syncPageInHistory(nextPage);
+      reloadFilterTable(nextPage);
+    });
   }
 
   function updateTableTotalDisplay(total) {
@@ -556,7 +884,141 @@
     return getFilterTablePlugin();
   }
 
-  function reloadFilterTable() {
+  /** Ответ устарел: ждём gen, а в JSON его нет или он другой. */
+  function isStaleListPayload(tableEl, data) {
+    const currentGen = parseInt(String((tableEl && tableEl._dcLoadGen) || 0), 10) || 0;
+    if (currentGen <= 0) {
+      return false;
+    }
+
+    const dataGen = parseInt(String((data && data.dc_load_gen) || 0), 10) || 0;
+    return dataGen !== currentGen;
+  }
+
+  /**
+   * Для серверных таблиц: свой fetch с AbortController и проверкой dc_load_gen
+   * до _createItemsFromJSON / _rebuild (иначе Metro рисует чужие строки).
+   */
+  function wrapServerPagedTableLoadData(tableEl, plugin) {
+    if (!tableEl || !plugin || typeof plugin.loadData !== 'function') {
+      return;
+    }
+    if (!isServerPagedTable(tableEl) || plugin._dcLoadDataWrapped === true) {
+      return;
+    }
+
+    plugin._dcLoadDataWrapped = true;
+
+    plugin.loadData = function (source, rebuild) {
+      const nextRebuild = rebuild !== false;
+      const url = (source != null && String(source) !== '')
+        ? source
+        : (plugin.options && plugin.options.source);
+
+      if (!url) {
+        if (typeof plugin._rebuild === 'function') {
+          plugin._rebuild(nextRebuild);
+        }
+        return;
+      }
+
+      if (plugin._dcFetchAbort) {
+        try {
+          plugin._dcFetchAbort.abort();
+        } catch (error) {
+          // ignore
+        }
+      }
+
+      const ac = new AbortController();
+      plugin._dcFetchAbort = ac;
+      const expectedGen = parseInt(String(tableEl._dcLoadGen || 0), 10) || 0;
+
+      if (plugin.options) {
+        plugin.options.source = url;
+      }
+
+      if (plugin.element && typeof plugin.element.html === 'function') {
+        plugin.element.html('');
+      }
+
+      if (typeof plugin._fireEvent === 'function') {
+        plugin._fireEvent('data-load', { source: url });
+      }
+
+      const runFetch = function () {
+        fetch(url, { signal: ac.signal })
+          .then(function (res) {
+            if (!res.ok) {
+              throw new Error(String(res.status));
+            }
+            return res.json();
+          })
+          .then(function (payload) {
+            if (expectedGen > 0) {
+              const dataGen = parseInt(String((payload && payload.dc_load_gen) || 0), 10) || 0;
+              if (dataGen !== expectedGen) {
+                if (plugin.activity && typeof plugin.activity.hide === 'function') {
+                  plugin.activity.hide();
+                }
+                return;
+              }
+            }
+
+            if (plugin.activity && typeof plugin.activity.hide === 'function') {
+              plugin.activity.hide();
+            }
+
+            plugin.items = [];
+            plugin.heads = [];
+            plugin.foots = [];
+
+            if (typeof plugin._fireEvent === 'function') {
+              plugin._fireEvent('data-loaded', { source: url, data: payload });
+            }
+
+            if (plugin.options && Array.isArray(plugin.options.head)) {
+              plugin.heads = plugin.options.head;
+            }
+            if (plugin.options && Array.isArray(plugin.options.body)) {
+              plugin.items = plugin.options.body;
+            }
+
+            if (typeof plugin._createItemsFromJSON === 'function') {
+              plugin._createItemsFromJSON(payload);
+            }
+            if (typeof plugin._rebuild === 'function') {
+              plugin._rebuild(nextRebuild);
+            }
+            if (typeof plugin._resetInspector === 'function') {
+              plugin._resetInspector();
+            }
+            if (typeof plugin._fireEvent === 'function') {
+              plugin._fireEvent('data-load-end', { source: url, data: payload });
+            }
+          })
+          .catch(function (error) {
+            if (error && error.name === 'AbortError') {
+              return;
+            }
+            if (plugin.activity && typeof plugin.activity.hide === 'function') {
+              plugin.activity.hide();
+            }
+            if (typeof plugin._fireEvent === 'function') {
+              plugin._fireEvent('data-load-error', { source: url, error: error });
+            }
+          });
+      };
+
+      if (plugin.activity && typeof plugin.activity.show === 'function') {
+        plugin.activity.show(runFetch);
+      } else {
+        runFetch();
+      }
+    };
+  }
+
+  function reloadFilterTable(pageOverride) {
     const tableEl = getFilterTableEl();
     const plugin = getFilterTablePlugin();
 
@@ -564,7 +1026,20 @@
       return;
     }
 
-    const sourceUrl = buildTableSourceUrl();
+    wrapServerPagedTableLoadData(tableEl, plugin);
+
+    // Старые строки остаются до ответа — только уведомление и индикатор Metro.
+    showListLoadingAlert();
+
+    tableEl._dcLoadGen = (tableEl._dcLoadGen || 0) + 1;
+
+    const pageUrl = new URL(window.location.href);
+    const expectedPage = pageOverride != null
+      ? Math.max(1, parseInt(String(pageOverride), 10) || 1)
+      : Math.max(1, parseInt(pageUrl.searchParams.get('page') || '1', 10) || 1);
+    tableEl._dcPendingPage = expectedPage;
+
+    const sourceUrl = buildTableSourceUrl(pageOverride != null ? pageOverride : expectedPage);
     tableEl.setAttribute('data-source', sourceUrl);
 
     if (typeof plugin.setDataSourceUrl === 'function') {
@@ -642,23 +1117,66 @@
 
     tableEl.dataset.logsMetroEventsBound = '1';
 
-    $table.on('data-loaded', function (event) {
-      const detail = getMetroEventDetail(event);
-      const data = detail.data || detail;
+    function onListPayload(detail) {
+      hideListLoadingAlert();
+      const data = extractListPayload(detail) || (detail && detail.data) || detail;
 
       if (data && typeof data.total !== 'undefined') {
+        if (isStaleListPayload(tableEl, data)) {
+          return;
+        }
         updateTableTotalDisplay(data.total);
-      } else if (data && Array.isArray(data.data)) {
+        // Пейджер — на dataloadend/draw (после _rebuild Metro), не здесь.
+        if (isServerPagedTable(tableEl)) {
+          tableEl._dcServerPageData = data;
+        }
+      } else if (data && Array.isArray(data) && !isServerPagedTable(tableEl)) {
+        updateTableTotalDisplay(data.length);
+      } else if (data && Array.isArray(data.data) && !isServerPagedTable(tableEl)) {
         updateTableTotalDisplay(data.data.length);
+      }
+    }
+
+    function onServerPagingApply(detail) {
+      if (!isServerPagedTable(tableEl)) {
+        return;
+      }
+
+      const payload = extractListPayload(detail) || tableEl._dcServerPageData;
+      if (payload && typeof payload.total !== 'undefined') {
+        applyServerPaging(tableEl, payload);
+      }
+    }
+
+    // Нативные события Metro (имена без дефисов: dataloaded / dataloadend / draw).
+    tableEl.addEventListener('dataloaded', function (event) {
+      onListPayload(event.detail || {});
+    });
+
+    // data-load-end — после _rebuild/_draw/_resetInspector, Metro уже не затирает наш пейджер.
+    tableEl.addEventListener('dataloadend', function (event) {
+      onServerPagingApply(event.detail || {});
+    });
+
+    tableEl.addEventListener('draw', function () {
+      if (isServerPagedTable(tableEl) && tableEl._dcServerPageData) {
+        applyServerPaging(tableEl, tableEl._dcServerPageData);
       }
     });
 
-    $table.on('data-load-error', function (event) {
-      const detail = getMetroEventDetail(event);
-      const error = detail.error || detail;
-
-      console.error('[DevCraft] Ошибка загрузки таблицы фильтра', error, detail.source || '');
+    tableEl.addEventListener('dataloaderror', function (event) {
+      hideListLoadingAlert();
+      const detail = event.detail || {};
+      console.error('[DevCraft] Ошибка загрузки таблицы фильтра', detail.error || detail, detail.source || '');
     });
+
+    tableEl.addEventListener('rowscountchange', function (event) {
+      const detail = event.detail || {};
+      const val = detail.val != null ? detail.val : detail;
+      handleServerRowsCountChange(tableEl, val);
+    });
+
+    bindServerPaginationClicks(tableEl);
   }
 
   function formatFilterRuleSummary(rule, catalog) {
@@ -772,7 +1290,7 @@
     }
 
     if (hasAjaxFilterTable()) {
-      reloadFilterTable();
+      reloadFilterTable(1);
     }
   }
 
@@ -1533,23 +2051,32 @@
       bindLogsTableMetroEvents(tableEl);
     }
 
-    const sourceUrl = buildTableSourceUrl();
-    tableEl.setAttribute('data-source', sourceUrl);
+    tableEl._dcLoadGen = (tableEl._dcLoadGen || 0) + 1;
 
-    const plugin = getFilterTablePlugin();
+    const sourceUrl = buildTableSourceUrl();
+
+    let plugin = getFilterTablePlugin();
+
+    // Без source на create — иначе Metro сам fetch до нашей обёртки.
+    if (!plugin) {
+      tableEl.setAttribute('data-source', '');
+      DevCraft.Metro.makePlugin(tableEl, 'table');
+      plugin = getFilterTablePlugin();
+    }
 
     if (!plugin) {
-      DevCraft.Metro.makePlugin(tableEl, 'table');
+      tableEl.setAttribute('data-source', sourceUrl);
       return;
     }
 
-    const existingSource = (plugin.options && plugin.options.source) || tableEl.getAttribute('data-source') || '';
+    wrapServerPagedTableLoadData(tableEl, plugin);
 
+    tableEl.setAttribute('data-source', sourceUrl);
     if (plugin.options) {
       plugin.options.source = sourceUrl;
     }
 
-    if (!logsTableSourcesMatch(existingSource, sourceUrl) && typeof plugin.loadData === 'function') {
+    if (typeof plugin.loadData === 'function') {
       plugin.loadData(sourceUrl);
     }
   }

@@ -40,6 +40,20 @@ use DevCraft\Core\Exception\JsonResponseException;
 final class DataManager {
 
 	/**
+	 * Манифесты модулей в рамках одного запроса.
+	 *
+	 * @var array<string, ModuleManifest>|null
+	 */
+	private static ?array $manifestsCache = null;
+
+	/**
+	 * PSR-4 карта модулей в рамках одного запроса.
+	 *
+	 * @var list<array{id: string, namespace: string, path: string}>|null
+	 */
+	private static ?array $psr4MapCache = null;
+
+	/**
 	 * Возвращает карту манифестов модулей, индексированную по `mod`.
 	 *
 	 * @since 200.4.0
@@ -51,6 +65,81 @@ final class DataManager {
 	 */
 	public static function readManifest(): array {
 		return self::loadManifests();
+	}
+
+	/**
+	 * Лёгкая карта namespace → path для PSR-4 (файловый кэш между запросами).
+	 *
+	 * На публичном boot не нужно `require` всех manifest.php на каждый hit.
+	 *
+	 * @return list<array{id: string, namespace: string, path: string}>
+	 */
+	public static function modulePsr4Map(): array {
+		if(self::$psr4MapCache !== null) {
+			return self::$psr4MapCache;
+		}
+
+		$modulesRoot = Paths::modules();
+
+		if(!is_dir($modulesRoot)) {
+			return self::$psr4MapCache = [];
+		}
+
+		// ponytail: без scandir/mtime на каждый hit — доверяем файлу до resetManifestCache().
+		$cacheFile = rtrim(Paths::cache(), '/\\') . '/module_psr4.php';
+
+		if(is_file($cacheFile)) {
+			try {
+				/** @var mixed $cached */
+				$cached = include $cacheFile;
+
+				if(is_array($cached) && isset($cached['map']) && is_array($cached['map'])) {
+					/** @var list<array{id: string, namespace: string, path: string}> $map */
+					$map = [];
+
+					foreach($cached['map'] as $row) {
+						if(!is_array($row)) {
+							continue;
+						}
+
+						$id  = (string) ($row['id'] ?? '');
+						$ns  = (string) ($row['namespace'] ?? '');
+						$dir = (string) ($row['path'] ?? '');
+
+						if($id === '' || $ns === '' || $dir === '') {
+							continue;
+						}
+
+						$map[] = ['id' => $id, 'namespace' => $ns, 'path' => $dir];
+					}
+
+					return self::$psr4MapCache = $map;
+				}
+			} catch(Throwable) {
+				// Пересоберём карту ниже.
+			}
+		}
+
+		$fingerprint = self::moduleManifestFingerprint($modulesRoot);
+
+		$map = self::buildModulePsr4Map($modulesRoot);
+		self::writeModulePsr4Cache($cacheFile, $fingerprint, $map);
+
+		return self::$psr4MapCache = $map;
+	}
+
+	/**
+	 * Сбрасывает кэш манифестов (после генерации модуля / смены каталогов).
+	 */
+	public static function resetManifestCache(): void {
+		self::$manifestsCache = null;
+		self::$psr4MapCache   = null;
+
+		$cacheFile = rtrim(Paths::cache(), '/\\') . '/module_psr4.php';
+
+		if(is_file($cacheFile)) {
+			@unlink($cacheFile);
+		}
 	}
 
 	/**
@@ -72,12 +161,12 @@ final class DataManager {
 		$codename = trim($codename);
 
 		if($codename === '') {
-			JsonResponse::fail(
+			JsonResponse::abort(
 				__('Ошибка'),
 				__('Код модуля не указан'),
 				'manifest_code_missing',
 				400,
-			)->send();
+			);
 		}
 
 		$manifests = self::readManifest();
@@ -92,14 +181,12 @@ final class DataManager {
 			}
 		}
 
-		JsonResponse::fail(
+		JsonResponse::abort(
 			__('Ошибка'),
 			__('Модуль не найден: {code}', ['{code}' => $codename]),
 			'manifest_not_found',
 			404,
-		)->send();
-
-		return NULL;
+		);
 	}
 
 	/**
@@ -109,23 +196,19 @@ final class DataManager {
 	 *
 	 * @return array<string, ModuleManifest> Карта mod → метаданные.
 	 */
-	private static function loadManifests(): array {
-		$modulesRoot = Paths::modules();
+	/**
+	 * @return list<array{id: string, namespace: string, path: string}>
+	 */
+	private static function buildModulePsr4Map(string $modulesRoot): array {
+		$map     = [];
+		$entries = scandir($modulesRoot, SCANDIR_SORT_NONE);
 
-		if(!is_dir($modulesRoot)) {
+		if($entries === false) {
 			return [];
 		}
 
-		$entries = self::scanDirectory($modulesRoot);
-
-		if($entries === []) {
-			return [];
-		}
-
-		$manifests = [];
-
-		foreach($entries as $entry => $subtree) {
-			if(!is_string($entry)) {
+		foreach($entries as $entry) {
+			if($entry === '.' || $entry === '..') {
 				continue;
 			}
 
@@ -137,28 +220,168 @@ final class DataManager {
 			}
 
 			try {
-				/** @var array<string, mixed> $manifest */
-				$manifest = require DLEPlugins::Check($manifestFile);
+				$loaded = require DLEPlugins::Check($manifestFile);
 
-				if(!is_array($manifest)) {
+				if(!$loaded instanceof ModuleManifest && !is_array($loaded)) {
 					continue;
 				}
 
-				$mod = (string) ($manifest['mod'] ?? '');
+				$manifest = ModuleManifest::fromLoaded(
+					$loaded instanceof ModuleManifest ? $loaded->id : (string) ($loaded['mod'] ?? $entry),
+					$loaded,
+					$modulePath,
+				);
+				$ns = ModuleManifest::normalizeNamespace($manifest->namespace);
+
+				if($ns === '') {
+					continue;
+				}
+
+				$map[] = [
+					'id'        => $manifest->id,
+					'namespace' => $ns,
+					'path'      => rtrim($manifest->path, '/\\'),
+				];
+			} catch(Throwable) {
+				continue;
+			}
+		}
+
+		return $map;
+	}
+
+	private static function moduleManifestFingerprint(string $modulesRoot): string {
+		$parts   = [];
+		$entries = scandir($modulesRoot, SCANDIR_SORT_NONE);
+
+		if($entries === false) {
+			return 'empty';
+		}
+
+		foreach($entries as $entry) {
+			if($entry === '.' || $entry === '..') {
+				continue;
+			}
+
+			$manifestFile = $modulesRoot . '/' . $entry . '/manifest.php';
+
+			if(!is_file($manifestFile)) {
+				continue;
+			}
+
+			$parts[] = $entry . ':' . (string) filemtime($manifestFile);
+		}
+
+		sort($parts);
+
+		return hash('xxh3', implode('|', $parts));
+	}
+
+	/**
+	 * @param   list<array{id: string, namespace: string, path: string}>  $map
+	 */
+	private static function writeModulePsr4Cache(string $cacheFile, string $fingerprint, array $map): void {
+		$dir = dirname($cacheFile);
+
+		if(!is_dir($dir) && !self::createDir($dir)) {
+			return;
+		}
+
+		$export = var_export(
+			[
+				'fp'  => $fingerprint,
+				'map' => $map,
+			],
+			true,
+		);
+
+		@file_put_contents($cacheFile, "<?php\n\nreturn " . $export . ";\n", LOCK_EX);
+	}
+
+	private static function loadManifests(): array {
+		if(self::$manifestsCache !== null) {
+			return self::$manifestsCache;
+		}
+
+		$modulesRoot = Paths::modules();
+
+		if(!is_dir($modulesRoot)) {
+			return self::$manifestsCache = [];
+		}
+
+		// Только каталоги верхнего уровня: полный scanDirectory обходил все 600+ файлов модулей.
+		$entries = scandir($modulesRoot, SCANDIR_SORT_NONE);
+
+		if($entries === false) {
+			return self::$manifestsCache = [];
+		}
+
+		$manifests = [];
+
+		foreach($entries as $entry) {
+			if($entry === '.' || $entry === '..') {
+				continue;
+			}
+
+			$modulePath   = self::normalizePath($modulesRoot . '/' . $entry);
+			$manifestFile = $modulePath . '/manifest.php';
+
+			if(!is_dir($modulePath) || !is_file($manifestFile)) {
+				continue;
+			}
+
+			try {
+				$loaded = require DLEPlugins::Check($manifestFile);
+
+				if(!$loaded instanceof ModuleManifest && !is_array($loaded)) {
+					LogGenerator::for(self::class)->log(
+						__('Некорректный manifest.php в «{dir}» — модуль пропущен', ['{dir}' => $entry]),
+						'warning',
+					);
+
+					continue;
+				}
+
+				$mod = $loaded instanceof ModuleManifest
+					? $loaded->id
+					: (string) ($loaded['mod'] ?? '');
 
 				if($mod === '') {
+					LogGenerator::for(self::class)->log(
+						__('Манифест без mod в каталоге «{dir}» пропущен', ['{dir}' => $entry]),
+						'warning',
+					);
+
 					continue;
 				}
 
-				$manifests[$mod] = ModuleManifest::fromManifest($mod, $manifest, $modulePath);
+				if(isset($manifests[$mod])) {
+					$previous = $manifests[$mod];
+					LogGenerator::for(self::class)->log(
+						__('Дубликат mod «{mod}»: каталог «{prev}» вытеснен «{next}» (побеждает последний)', [
+							'{mod}'  => $mod,
+							'{prev}' => basename($previous->path),
+							'{next}' => $entry,
+						]),
+						'warning',
+					);
+				}
+
+				$manifests[$mod] = ModuleManifest::fromLoaded($mod, $loaded, $modulePath);
 			} catch(Throwable $throwable) {
-				LogGenerator::for(self::class)->log($throwable->getMessage());
+				LogGenerator::for(self::class)->log(
+					__('Ошибка манифеста «{dir}»: {msg}', [
+						'{dir}' => $entry,
+						'{msg}' => $throwable->getMessage(),
+					]),
+					'warning',
+				);
 			}
 		}
 
 		ksort($manifests);
 
-		return $manifests;
+		return self::$manifestsCache = $manifests;
 	}
 
 	/**
@@ -371,6 +594,46 @@ final class DataManager {
 	}
 
 	/**
+	 * Очищает содержимое канонического cache-каталога (не удаляя сам корень и чужие пути).
+	 *
+	 * В отличие от {@see deleteDir()}, сюда можно передать Paths::cache() — защита deleteDir
+	 * для cache остаётся; инвалидация идёт через этот узкий метод.
+	 *
+	 * @since 200.4.0
+	 *
+	 * @param   string  $path  Абсолютный путь внутри или равный Paths::cache().
+	 *
+	 * @return bool true, если путь допустим и очистка выполнена (или каталога не было).
+	 */
+	public static function clearCacheContents(string $path): bool {
+		$cacheRoot = rtrim(Paths::cache(), DIRECTORY_SEPARATOR);
+		$path      = rtrim(self::normalizePath($path) !== '' ? self::normalizePath($path) : $path, DIRECTORY_SEPARATOR);
+
+		if($path === '' || ($path !== $cacheRoot && !str_starts_with($path, $cacheRoot . DIRECTORY_SEPARATOR))) {
+			return false;
+		}
+
+		if(!is_dir($path)) {
+			return true;
+		}
+
+		$iterator = new RecursiveIteratorIterator(
+			new RecursiveDirectoryIterator($path, FilesystemIterator::SKIP_DOTS),
+			RecursiveIteratorIterator::CHILD_FIRST,
+		);
+
+		foreach($iterator as $fileInfo) {
+			if($fileInfo->isFile() || $fileInfo->isLink()) {
+				@unlink($fileInfo->getPathname());
+			} elseif($fileInfo->isDir()) {
+				@rmdir($fileInfo->getPathname());
+			}
+		}
+
+		return true;
+	}
+
+	/**
 	 * Преобразует вложенный массив аргументов в плоский ассоциативный массив.
 	 *
 	 * @since 173.3.0
@@ -486,18 +749,102 @@ final class DataManager {
 	 * @param   array<string, mixed>  $config      Данные конфигурации.
 	 * @param   string|null           $configPath  Каталог конфигурации или null для Paths::config().
 	 *
+	 * @return bool true при успешной атомарной записи.
+	 *
 	 * @example
 	 *     DataManager::saveConfig('app', $settings);
 	 */
-	public static function saveConfig(string $codename, array $config, ?string $configPath = NULL): void {
+	public static function saveConfig(string $codename, array $config, ?string $configPath = NULL): bool {
 		$configPath   = $configPath ?? Paths::config();
 		$jsonFilePath = self::normalizePath($configPath . DIRECTORY_SEPARATOR . $codename . '.json');
 
-		file_put_contents(
-			$jsonFilePath,
-			json_encode($config, JSON_UNESCAPED_UNICODE),
-			LOCK_EX,
-		);
+		try {
+			$json = json_encode($config, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+		} catch(JsonException) {
+			@error_log('[DevCraft] DataManager::saveConfig: JSON encode failed for ' . $codename);
+
+			return false;
+		}
+
+		$dir = dirname($jsonFilePath);
+
+		if(!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) {
+			@error_log('[DevCraft] DataManager::saveConfig: cannot create dir ' . $dir);
+
+			return false;
+		}
+
+		$tmp = $jsonFilePath . '.tmp.' . bin2hex(random_bytes(4));
+
+		if(@file_put_contents($tmp, $json, LOCK_EX) === false) {
+			@unlink($tmp);
+			@error_log('[DevCraft] DataManager::saveConfig: write failed for ' . $codename);
+
+			return false;
+		}
+
+		if(!@rename($tmp, $jsonFilePath)) {
+			@unlink($tmp);
+			@error_log('[DevCraft] DataManager::saveConfig: rename failed for ' . $codename);
+
+			return false;
+		}
+
+		return true;
+	}
+
+	/**
+	 * Накладывает патч на JSON-конфиг модуля и сохраняет результат.
+	 *
+	 * Читает текущий файл (или пустой массив), сливает ключи патча поверх,
+	 * пишет через {@see saveConfig()}. Полная замена конфига — через saveConfig.
+	 *
+	 * @since 200.4.2
+	 *
+	 * @param   string                $codename    Имя конфигурации (имя файла без .json).
+	 * @param   array<string, mixed>  $patch       Ключи для слияния поверх диска.
+	 * @param   string|null           $configPath  Каталог конфигурации или null для Paths::config().
+	 *
+	 * @return bool true при успешной атомарной записи.
+	 *
+	 * @example
+	 *     DataManager::updateConfig('app', ['flag' => true]);
+	 */
+	public static function updateConfig(string $codename, array $patch, ?string $configPath = NULL): bool {
+		$configPath   = $configPath ?? Paths::config();
+		$jsonFilePath = self::normalizePath($configPath . DIRECTORY_SEPARATOR . $codename . '.json');
+		$lockPath     = ($jsonFilePath !== ''? $jsonFilePath : ($configPath . DIRECTORY_SEPARATOR . $codename . '.json'))
+			. '.lock';
+		$lock         = @fopen($lockPath, 'c+');
+
+		if($lock === false || !flock($lock, LOCK_EX)) {
+			if(is_resource($lock)) {
+				fclose($lock);
+			}
+
+			@error_log('[DevCraft] DataManager::updateConfig: lock failed for ' . $codename);
+
+			return false;
+		}
+
+		try {
+			if($jsonFilePath !== '' && is_file($jsonFilePath)) {
+				try {
+					$disk = self::loadJsonConfig($jsonFilePath);
+				} catch(JsonException) {
+					@error_log('[DevCraft] DataManager::updateConfig: invalid JSON, refuse patch for ' . $codename);
+
+					return false;
+				}
+			} else {
+				$disk = self::getConfig($codename, $configPath);
+			}
+
+			return self::saveConfig($codename, array_merge($disk, $patch), $configPath);
+		} finally {
+			flock($lock, LOCK_UN);
+			fclose($lock);
+		}
 	}
 
 	/**
@@ -522,9 +869,8 @@ final class DataManager {
 			try {
 				return self::loadJsonConfig($jsonFilePath);
 			} catch(JsonException) {
-				LogGenerator::for('DataManager')->log(
-					__('Некорректный JSON в файле конфигурации: {file}', ['{file}' => $jsonFilePath]),
-				);
+				// F05: без __() / LogGenerator — иначе рекурсия через DevCraftConfig::raw()
+				@error_log('[DevCraft] DataManager::getConfig: invalid JSON in ' . $jsonFilePath);
 
 				return [];
 			}
@@ -638,7 +984,8 @@ final class DataManager {
 			$transliterated = $input;
 		}
 
-		$filtered    = preg_replace('/[^a-zA-Z0-9\.\+\s]/', '', (string) $transliterated) ?? '';
+		// Разрешены `_` и `-` (latin-код модуля / code: dle_connections).
+		$filtered    = preg_replace('/[^a-zA-Z0-9\.\+\s_\-]/', '', (string) $transliterated) ?? '';
 		$underscored = preg_replace('/\s+/', '_', $filtered) ?? '';
 
 		if($lowercase) {
@@ -790,7 +1137,7 @@ final class DataManager {
 	}
 
 	/**
-	 * Загружает и санитизирует JSON-конфигурацию из файла.
+	 * Загружает JSON-конфигурацию из файла без HTML-экранирования (сырые типы).
 	 *
 	 * @since 173.3.0
 	 *
@@ -806,12 +1153,7 @@ final class DataManager {
 			JSON_THROW_ON_ERROR,
 		);
 
-		return array_map(
-			static fn($value) => is_array($value)
-				? $value
-				: filter_var($value, FILTER_SANITIZE_FULL_SPECIAL_CHARS),
-			$jsonData,
-		);
+		return is_array($jsonData) ? $jsonData : [];
 	}
 
 	/**

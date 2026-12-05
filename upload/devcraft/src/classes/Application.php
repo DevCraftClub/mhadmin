@@ -21,20 +21,28 @@ use Twig\Environment;
 use DevCraft\Core\Config\Paths;
 use DevCraft\Core\Admin\Router;
 use DevCraft\Enums\AdminErrorKind;
+use DevCraft\Core\Cache\CacheControl;
 use DevCraft\Core\Module\Registry;
-use DevCraft\Core\Support\DleDataService;
+use DevCraft\Core\Module\ModulePsr4Registrar;
 use DevCraft\Core\Twig\EnvironmentFactory;
 use DevCraft\Core\Admin\AdminErrorRenderer;
 use DevCraft\Core\Database\DatabaseGateway;
-use DevCraft\Core\Support\DataLoaderService;
 use DevCraft\Core\Exception\DevCraftException;
+use DevCraft\Core\Module\PluginContext;
 use DevCraft\Core\Support\AssetsCheckerService;
+use DevCraft\Core\Support\DataManager;
+use DevCraft\Core\Support\ExceptionDetailFormatter;
+use DevCraft\Core\Config\DevCraftConfig;
+use DevCraft\Core\Debug\DebugHooks;
+use DevCraft\Core\Logging\LogGenerator;
+use DevCraft\Modules\Admin\AdminIdentity;
 
 /**
  * Главный контейнер приложения DevCraft (Singleton).
  *
  * Инициализирует реестр модулей, Twig и лениво предоставляет сервисы
- * базы данных, загрузки данных и проверки ассетов.
+ * базы данных и проверки ассетов. Загрузка DLE-данных — static
+ * {@see \DevCraft\Core\Support\DataLoaderService} / {@see \DevCraft\Core\Support\DleDataService}.
  *
  * @package    DevCraft
  * @since      200.4.0
@@ -83,22 +91,6 @@ final class Application {
 	private ?DatabaseGateway $database = NULL;
 
 	/**
-	 * Сервис загрузки данных из таблиц DLE с кешированием.
-	 *
-	 * @since 200.4.0
-	 * @var DataLoaderService|null
-	 */
-	private ?DataLoaderService $dataLoader = NULL;
-
-	/**
-	 * Сервис агрегированных данных DLE (пользователи, категории и т.д.).
-	 *
-	 * @since 200.4.0
-	 * @var DleDataService|null
-	 */
-	private ?DleDataService $dleData = NULL;
-
-	/**
 	 * Сервис проверки целостности публичных ассетов.
 	 *
 	 * @since 200.4.0
@@ -139,13 +131,19 @@ final class Application {
 	 */
 	public function twig(): Environment {
 		$this->boot();
+
+		if($this->twig === NULL) {
+			$this->twig = EnvironmentFactory::create();
+		}
+
 		EnvironmentFactory::ensureTranslationExtension($this->twig);
 
 		return $this->twig;
 	}
 
 	/**
-	 * Выполняет однократную инициализацию путей, реестра модулей и Twig.
+	 * Однократная инициализация путей и реестра модулей.
+	 * Twig поднимается лениво в {@see twig()} — публичные теги assets не платят за шаблоны.
 	 *
 	 * @since 200.4.0
 	 *
@@ -157,10 +155,24 @@ final class Application {
 			return;
 		}
 
+		DebugHooks::mark('devcraft_boot_start');
+
 		Paths::register();
 		$this->registry = new Registry();
-		$this->twig     = EnvironmentFactory::create();
 		$this->booted   = true;
+		// После booted: загрузка манифестов может снова вызвать boot() (БД и т.п.).
+		ModulePsr4Registrar::registerAll();
+		DebugHooks::mark('devcraft_psr4');
+
+		// Админка DLE: ранний хук. Публичный boot панели — позже (есть $member_id),
+		// из PublicAssetTagService / runAdmin — иначе SQL собирали бы у всех гостей.
+		DebugHooks::hookDleAdmin();
+
+		if(!DebugHooks::isBooted()) {
+			DebugHooks::boot('public');
+		}
+
+		DebugHooks::mark('devcraft_boot_end');
 	}
 
 	/**
@@ -181,6 +193,14 @@ final class Application {
 	public function runAdmin(string $moduleDir, ?string $mod = NULL): void {
 		$this->boot();
 
+		// ?dc_debug=1 до страницы — иначе boot панели и сбор SQL не успевают.
+		if(isset($_GET['dc_debug']) && (string) $_GET['dc_debug'] === '1') {
+			$_SESSION['dc_debug'] = true;
+		}
+
+		DebugHooks::boot('admin');
+		DebugHooks::mark('run_admin_start');
+
 		$action = '';
 
 		if(isset($_GET['action']) && (string) $_GET['action'] !== '') {
@@ -194,6 +214,12 @@ final class Application {
 
 		try {
 			$plugin = $this->registry()->forModuleDir($moduleDir, $mod);
+
+			if($action === 'clear_cache') {
+				$this->handleClearCacheAction($plugin?->mod() ?? ($mod ?? AdminIdentity::mod()), $plugin);
+
+				return;
+			}
 
 			if($plugin === NULL) {
 				$errorRenderer->render(
@@ -209,6 +235,7 @@ final class Application {
 
 			(new Router())->dispatch($plugin, $action);
 		} catch(DevCraftException $exception) {
+			LogGenerator::for($plugin?->moduleData()->name ?? 'DevCraft')->log($exception->getMessage(), 'error');
 			$errorRenderer->render(
 				AdminErrorKind::Generic,
 				__('Ошибка'),
@@ -218,15 +245,65 @@ final class Application {
 				$plugin,
 			);
 		} catch(Throwable $exception) {
+			LogGenerator::for($plugin?->moduleData()->name ?? 'DevCraft')->log(
+				$exception::class . ': ' . $exception->getMessage(),
+				'error',
+			);
+			$detail = (new ExceptionDetailFormatter($this->registry))->format($exception);
+
 			$errorRenderer->render(
 				AdminErrorKind::ServerError,
 				__('Внутренняя ошибка'),
 				__('Что-то пошло не так. Повторите попытку позже.'),
 				500,
-				$exception->getMessage(),
+				$detail,
 				$plugin,
 			);
 		}
+	}
+
+	/**
+	 * Очищает кэш DLE и DevCraft, затем возвращает на указанный раздел или на главную.
+	 *
+	 * @since 200.4.2
+	 */
+	private function handleClearCacheAction(string $mod, ?PluginContext $plugin = NULL): void {
+		global $dle_login_hash;
+
+		$requestHash = (string) ($_REQUEST['user_hash'] ?? '');
+		$sessionHash = (string) ($dle_login_hash ?? '');
+
+		if($requestHash === '' || $sessionHash === '' || $requestHash !== $sessionHash) {
+			(new AdminErrorRenderer())->render(
+				AdminErrorKind::Generic,
+				__('Ошибка'),
+				__('Недопустимый хеш сессии. Обновите страницу и повторите.'),
+				403,
+				NULL,
+				$plugin,
+			);
+
+			return;
+		}
+
+		if(function_exists('clear_cache')) {
+			clear_cache();
+		}
+
+		CacheControl::clearCache('all');
+		DataManager::clearCacheContents(Paths::cache());
+		DataManager::resetManifestCache();
+		DevCraftConfig::resetCache();
+
+		$return = (string) ($_GET['return'] ?? '');
+
+		if($return === '' || preg_match('/^[a-z0-9_-]{1,64}$/i', $return) !== 1 || $return === 'clear_cache') {
+			$return = 'dashboard';
+		}
+
+		$target = '?mod=' . rawurlencode($mod) . '&action=' . rawurlencode($return);
+		header('Location: ' . $target);
+		exit;
 	}
 
 	/**
@@ -243,38 +320,6 @@ final class Application {
 		$this->boot();
 
 		return $this->registry;
-	}
-
-	/**
-	 * Возвращает сервис агрегированных данных DLE с кешированием.
-	 *
-	 * @since 200.4.0
-	 *
-	 * @return DleDataService Сервис высокоуровневых данных DLE.
-	 * @example
-	 *        $users = Application::instance()->dleData()->users();
-	 *
-	 */
-	public function dleData(): DleDataService {
-		$this->boot();
-
-		return $this->dleData ??= new DleDataService($this->dataLoader());
-	}
-
-	/**
-	 * Возвращает сервис загрузки данных с учётом таймера кеша из настроек.
-	 *
-	 * @since 200.4.0
-	 *
-	 * @return DataLoaderService Сервис выборки данных DLE.
-	 * @example
-	 *        $rows = Application::instance()->dataLoader()->loadData(['table' => 'users']);
-	 *
-	 */
-	public function dataLoader(): DataLoaderService {
-		$this->boot();
-
-		return $this->dataLoader ??= new DataLoaderService($this->database());
 	}
 
 	/**
@@ -297,6 +342,15 @@ final class Application {
 		}
 
 		return $this->database ??= new DatabaseGateway($this->registry);
+	}
+
+	/**
+	 * Подключает перехват Cycle SQL, если панель уже запущена и шлюз создан.
+	 *
+	 * @since 200.4.2
+	 */
+	public function notifyDebugSqlTap(): void {
+		$this->database?->enableCycleSqlTap();
 	}
 
 	/**

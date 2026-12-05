@@ -14,6 +14,8 @@
 
 declare(strict_types=1);
 
+use DevCraft\Modules\Admin\AdminIdentity;
+
 use DevCraft\Core\Config\Paths;
 use DevCraft\Core\Enums\FormLayout;
 use DevCraft\Core\I18n\Translation;
@@ -39,7 +41,23 @@ $logsSaveTypesDescr = __('Какие типы записывать в файл, 
                      . __('При включённом debug DevCraft сохраняются все типы независимо от выбора.<br>')
                      . __('Если выбрано «Все», остальные выбранные значения игнорируются');
 
-return FormSchemaBuilder::create('devcraft')
+$debugToolbarGroupOptions = [];
+global $user_group;
+if(is_array($user_group ?? null)) {
+	foreach($user_group as $groupId => $group) {
+		if(!is_array($group) || empty($group['allow_admin'])) {
+			continue;
+		}
+
+		$debugToolbarGroupOptions[(string) $groupId] = (string) ($group['group_name'] ?? $groupId);
+	}
+}
+
+if($debugToolbarGroupOptions === []) {
+	$debugToolbarGroupOptions = ['1' => __('Администраторы')];
+}
+
+return FormSchemaBuilder::create(AdminIdentity::code())
                         ->layout(FormLayout::TABS)
                         ->section(__('Общие'))
 	                        ->number('list_count', __('Количество объектов'))
@@ -70,11 +88,19 @@ return FormSchemaBuilder::create('devcraft')
 			                        'dark'  => __('Тёмная'),
 		                        ])
 		                        ->default('light')
-//	                        ->checkbox('cache_icon', __('Добавить кнопку с очищением кеша?'))
-//		                        ->description(
-//			                        __('При включенном параметре в шапку админпанели DLE добавится кнопка с функционалом об очищении кеша системы'),
-//		                        )
-//		                        ->default(false)
+                        ->section(__('Публичные ресурсы'))
+	                        ->checkbox('public_assets_compress', __('Компрессия публичных стилей и скриптов'))
+		                        ->description(
+			                        __('При включении CSS и JS оболочки объединяются и минифицируются в кэш-файлы. ')
+			                        . __('При выключении каждый файл подключается отдельным тегом.'),
+		                        )
+		                        ->default(true)
+	                        ->hidden('public_assets_list_manually_ordered_css', '')
+		                        ->default(false)
+	                        ->hidden('public_assets_list_manually_ordered_js', '')
+		                        ->default(false)
+	                        ->hidden('public_assets_list_manually_ordered_meta', '')
+		                        ->default(false)
                         ->section(__('Отладка'))
 	                        ->checkbox('debug', __('Режим отладки'))
 		                        ->description(
@@ -83,6 +109,36 @@ return FormSchemaBuilder::create('devcraft')
 			                        __('Для разовой проверки без сохранения настроек: <code>?dc_debug=1</code> (сессия DLE, действует во всех вкладках браузера).'),
 		                        )
 		                        ->default(false)
+	                        ->checkbox('debug_toolbar', __('Показывать панель отладки'))
+		                        ->description(
+			                        __('Нижняя панель с SQL-запросами ($db, Cycle и прочие). Не зависит от «Режим отладки» и <code>?dc_debug=1</code> — достаточно этой настройки, группы и места показа. По умолчанию выключено.'),
+		                        )
+		                        ->default(false)
+	                        ->checkbox('debug_toolbar_admin', __('Панель в админке'))
+		                        ->description(__('Показывать панель на всех страницах admin.php: настройки DLE, чужие модули и DevCraft.'))
+		                        ->default(false)
+	                        ->checkbox('debug_toolbar_public', __('Панель на сайте'))
+		                        ->description(__('Показывать панель на публичных страницах сайта. Сбор SQL только у разрешённых групп.'))
+		                        ->default(false)
+	                        ->multi('debug_toolbar_groups', __('Группы с доступом к панели'))
+		                        ->description(
+			                        __('Панель видна только выбранным группам. По умолчанию — администраторы. ')
+			                        . __('Если не выбрано ни одной группы, панель скрыта для всех. ')
+			                        . __('В списке только группы с доступом в админку: панель показывает SQL-запросы.'),
+		                        )
+		                        ->options($debugToolbarGroupOptions)
+		                        ->default('1')
+	                        ->multi('debug_toolbar_panels', __('Источники SQL в панели'))
+		                        ->description(
+			                        __('Какие вкладки показывать в панели. Вкладка All собирает выбранные источники. ')
+			                        . __('Если ничего не выбрано — SQL-вкладки пустые, остаётся только время запроса.'),
+		                        )
+		                        ->options([
+			                        'dle'   => __('$db (DLE)'),
+			                        'cycle' => __('Cycle ORM'),
+			                        'other' => __('Прочие'),
+		                        ])
+		                        ->default('dle cycle other')
                         ->section(__('Пути'))
 	                        ->text('cache_path', __('Путь до кеша файлов'))
 		                        ->description(
@@ -96,6 +152,12 @@ return FormSchemaBuilder::create('devcraft')
 				                        ['{path}' => str_replace(ROOT_DIR, '', Paths::locales())]),
 		                        )
 		                        ->default(str_replace(ROOT_DIR, '', Paths::locales()))
+	                        ->text('plugin_exports_path', __('Путь экспорта плагинов'))
+		                        ->description(
+			                        __('Каталог для install.xml / ZIP при вызове SDK <code>PluginPresenter::export()</code> без явного <code>$path</code>.<br>По умолчанию: <code>{path}</code>',
+				                        ['{path}' => str_replace(ROOT_DIR, '', Paths::cache() . '/plugin_exports')]),
+		                        )
+		                        ->default(str_replace(ROOT_DIR, '', Paths::cache() . '/plugin_exports'))
 		                ->section(__('Логирование'))
 	                        ->checkbox('logs', __('Включить логирование?'))
 		                        ->description(__('При включенном параметре будет создавать текстовые логи в папке <b>{path}</b>',

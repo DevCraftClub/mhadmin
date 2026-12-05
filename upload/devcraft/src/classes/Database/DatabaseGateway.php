@@ -17,32 +17,20 @@ declare(strict_types=1);
 namespace DevCraft\Core\Database;
 
 use Cycle\ORM;
-use Cycle\Schema;
-use Cycle\Annotated;
-use Cycle\Migrations;
 use Cycle\Database\Config;
-use Cycle\Schema\Compiler;
-use Cycle\Migrations\State;
-use Cycle\Schema\Generator;
 use Cycle\ORM\EntityManager;
-use Cycle\Migrations\Capsule;
+use Cycle\ORM\SchemaInterface;
 use DevCraft\Core\Config\Paths;
 use Spiral\Pagination\Paginator;
 use Cycle\ORM\RepositoryInterface;
 use DevCraft\Core\Module\Registry;
-use Spiral\Tokenizer\ClassLocator;
+use DevCraft\Core\Module\ModulePsr4Registrar;
 use Cycle\Database\DatabaseManager;
-use Symfony\Component\Finder\Finder;
 use Cycle\Database\DatabaseInterface;
 use Cycle\Database\StatementInterface;
 use Cycle\ORM\Transaction\StateInterface;
-use Cycle\Schema\Registry as SchemaRegistry;
-use Cycle\Migrations\Config\MigrationConfig;
-use Cycle\Annotated\Locator\TokenizerEntityLocator;
 use Symfony\Component\DependencyInjection\Container;
-use Cycle\Annotated\Locator\TokenizerEmbeddingLocator;
-use Cycle\Schema\Generator\Migrations\Strategy\SingleFileStrategy;
-use Cycle\Schema\Generator\Migrations\NameBasedOnChangesGenerator;
+use DevCraft\Core\Debug\DebugHooks;
 
 /**
  * Шлюз доступа к базе данных через Cycle ORM.
@@ -316,6 +304,7 @@ final class DatabaseGateway {
 	 *     $stmt = $db->query('SELECT COUNT(*) FROM {table}', ['table' => 'users']);
 	 */
 	public function query(string $sql, array $params = []): StatementInterface {
+		// SQL пишется в панель через CycleQueryLogger на драйвере (и raw query, и ORM Select).
 		return $this->connection()->query($sql, $params);
 	}
 
@@ -366,9 +355,10 @@ final class DatabaseGateway {
 	}
 
 	/**
-	 * Лениво создаёт и кэширует экземпляр ORM.
+	 * Лениво создаёт ORM. Схему готовит {@see SchemaSyncService::ensureSchemaReady()}.
 	 *
 	 * @since 171.3.0
+	 * @since 200.4.1 Схема через SchemaSyncService (debug → SyncTables, иначе файлы при diff).
 	 *
 	 * @return ORM\ORM Инициализированный ORM.
 	 */
@@ -378,11 +368,12 @@ final class DatabaseGateway {
 		}
 
 		Paths::register();
+		// Псевдонимы FQCN → роль в Cycle строятся только если class_exists на момент new Schema.
+		ModulePsr4Registrar::registerAll();
 
-		$registry = new SchemaRegistry($this->generateManager());
-		[$schema_array, $migrator] = $this->compileSchema($registry);
-
-		$schema            = new ORM\Schema($schema_array);
+		$schema_array = (new SchemaSyncService($this->registry, $this))->ensureSchemaReady();
+		$this->warmSchemaEntityClasses($schema_array);
+		$schema = new ORM\Schema($schema_array);
 		$factory           = new ORM\Factory($this->generateManager());
 		$container         = new Container();
 		$command_generator = new ORM\Entity\Behavior\EventDrivenCommandGenerator($schema, $container);
@@ -393,28 +384,79 @@ final class DatabaseGateway {
 			commandGenerator: $command_generator,
 		);
 
-		$capsule = new Capsule($this->generateManager()->database());
-
-		$this->skipCreateMigrationsForExistingTables($migrator);
-
-		while($migrator->run($capsule) !== NULL) {
-			$this->skipCreateMigrationsForExistingTables($migrator);
-		}
-
 		$this->setManager();
 
 		return $this->orm;
 	}
 
 	/**
-	 * Возвращает менеджер базы данных Cycle, создавая его при необходимости.
+	 * Подгружает классы ENTITY из массива схемы до new Schema — иначе Cycle не ставит псевдоним FQCN → роль.
 	 *
-	 * @since 171.3.0
-	 *
-	 * @return DatabaseManager Менеджер подключений.
+	 * @param   array<string, mixed>  $schema
 	 */
+	private function warmSchemaEntityClasses(array $schema): void {
+		foreach($schema as $def) {
+			if(!is_array($def)) {
+				continue;
+			}
+
+			$entity = $def[SchemaInterface::ENTITY] ?? null;
+
+			if(!is_string($entity) || $entity === '') {
+				continue;
+			}
+
+			try {
+				class_exists($entity, true);
+			} catch(\Throwable) {
+				// Класс битый — псевдонима не будет; подсказка попадёт в 500.
+			}
+		}
+	}
+
+	/**
+	 * Возвращает менеджер подключений Cycle (без инициализации ORM).
+	 *
+	 * @since 200.4.1
+	 *
+	 * @return DatabaseManager Менеджер БД.
+	 */
+	public function databaseManager(): DatabaseManager {
+		return $this->generateManager();
+	}
+
 	private function generateManager(): DatabaseManager {
-		return $this->database_manager ??= new DatabaseManager($this->generateOrmConfig());
+		if($this->database_manager !== null) {
+			return $this->database_manager;
+		}
+
+		$this->database_manager = new DatabaseManager($this->generateOrmConfig());
+		$this->attachCycleSqlLoggerIfNeeded();
+
+		return $this->database_manager;
+	}
+
+	/**
+	 * Включает перехват SQL Cycle, если панель отладки уже запущена.
+	 *
+	 * @since 200.4.2
+	 */
+	public function enableCycleSqlTap(): void {
+		$this->attachCycleSqlLoggerIfNeeded();
+	}
+
+	private function attachCycleSqlLoggerIfNeeded(): void {
+		if($this->database_manager === null || !DebugHooks::isBooted()) {
+			return;
+		}
+
+		$loggerClass = 'DevCraft\\Modules\\Admin\\DebugToolbar\\CycleQueryLogger';
+
+		if(!class_exists($loggerClass)) {
+			return;
+		}
+
+		$this->database_manager->setLogger(new $loggerClass());
 	}
 
 	/**
@@ -462,162 +504,14 @@ final class DatabaseGateway {
 						reconnect : true,
 						timezone  : $config['date_adjust'] ?? 'UTC',
 						queryCache: true,
+						// Интерполяция SQL — только пока панель уже собирает (иначе лишний CPU).
+						options   : ['logInterpolatedQueries' => DebugHooks::isBooted()],
 					),
 				],
 			],
 		);
 
 		return $this->database_config;
-	}
-
-	/**
-	 * Компилирует схему ORM и возвращает массив схемы вместе с мигратором.
-	 *
-	 * @since 171.3.0
-	 *
-	 * @param   SchemaRegistry  $registry  Реестр Cycle Schema.
-	 *
-	 * @return array{0: array<string, mixed>, 1: Migrations\Migrator} Схема и мигратор.
-	 */
-	private function compileSchema(SchemaRegistry $registry): array {
-		$path_resolver     = new EntityPathResolver($this->registry);
-		$model_directories = $path_resolver->entityModelDirectories();
-
-		if($model_directories === []) {
-			$class_locator = new ClassLocator(new \ArrayIterator([]));
-		} else {
-			$finder        = new Finder();
-			$files         = $finder->files()->in($model_directories);
-			$class_locator = new ClassLocator($files);
-		}
-
-		$migrator_config = new MigrationConfig(
-			[
-				'directory' => $path_resolver->migrationsDirectory(),
-				'table'     => 'devcraft_migrations',
-				'safe'      => true,
-			],
-		);
-
-		$migrator = new Migrations\Migrator(
-			$migrator_config,
-			$this->generateManager(),
-			new Migrations\FileRepository($migrator_config),
-		);
-
-		$migrator->configure();
-
-		$compiler = new Compiler();
-		$schemas  = $compiler->compile(
-			$registry,
-			[
-				new Generator\ResetTables(),
-				new Annotated\Embeddings(new TokenizerEmbeddingLocator($class_locator)),
-				new Annotated\Entities(new TokenizerEntityLocator($class_locator)),
-				new Annotated\TableInheritance(),
-				new Annotated\MergeColumns(),
-				new Generator\GenerateRelations(),
-				new Generator\GenerateModifiers(),
-				new Generator\ValidateEntities(),
-				new Generator\RenderTables(),
-				new Generator\RenderRelations(),
-				new Generator\RenderModifiers(),
-				new Generator\ForeignKeys(),
-				new Annotated\MergeIndexes(),
-				new Schema\Generator\Migrations\GenerateMigrations(
-					$migrator->getRepository(),
-					$migrator->getConfig(),
-					new SingleFileStrategy(
-						$migrator->getConfig(),
-						new NameBasedOnChangesGenerator(),
-					),
-				),
-				new Generator\GenerateTypecast(),
-			],
-		);
-
-		return [$schemas, $migrator];
-	}
-
-	/**
-	 * Помечает create-миграции как выполненные, если целевая таблица уже существует.
-	 *
-	 * Это предотвращает повторный CREATE существующих таблиц и конфликты
-	 * вида "column already exists" для исторических миграций.
-	 *
-	 * @since 200.4.0
-	 */
-	private function skipCreateMigrationsForExistingTables(Migrations\Migrator $migrator): void {
-		$migrationTable = PREFIX . '_devcraft_migrations';
-
-		if(!$this->tableExists($migrationTable)) {
-			return;
-		}
-
-		foreach($migrator->getMigrations() as $migration) {
-			$state = $migration->getState();
-
-			if($state->getStatus() === State::STATUS_EXECUTED) {
-				continue;
-			}
-
-			$migrationName = $state->getName();
-			$tableKey      = '';
-
-			if(preg_match('/_create_dle_(.+?)(?:_change_|$)/', $migrationName, $matches) === 1) {
-				$tableKey = (string) ($matches[1] ?? '');
-			}
-
-			if($tableKey === '') {
-				continue;
-			}
-
-			$tableName = PREFIX . '_' . $tableKey;
-
-			if(!$this->tableExists($tableName)) {
-				continue;
-			}
-
-			$this->markMigrationAsExecuted($migrationTable, $migrationName);
-		}
-	}
-
-	/**
-	 * Проверяет существование таблицы в текущей БД.
-	 */
-	private function tableExists(string $tableName): bool {
-		$result = $this->query(
-			'SELECT COUNT(*) AS total FROM information_schema.tables WHERE table_schema = :schema AND table_name = :table',
-			[
-				'schema' => DBNAME,
-				'table'  => $tableName,
-			],
-		)->fetchAll();
-
-		$total = isset($result[0]['total'])? (int) $result[0]['total'] : 0;
-
-		return $total > 0;
-	}
-
-	/**
-	 * Регистрирует миграцию как выполненную, если её нет в журнале.
-	 */
-	private function markMigrationAsExecuted(string $migrationTable, string $migrationName): void {
-		$existsResult = $this->query(
-			"SELECT COUNT(*) AS total FROM `{$migrationTable}` WHERE `migration` = :migration",
-			['migration' => $migrationName],
-		)->fetchAll();
-
-		$exists = isset($existsResult[0]['total'])? (int) $existsResult[0]['total'] : 0;
-
-		if($exists > 0) {
-			return;
-		}
-
-		$this->query(
-			"INSERT INTO `{$migrationTable}` (`migration`, `time_executed`, `created_at`) VALUES (:migration, NOW(), NOW())",
-			['migration' => $migrationName],
-		);
 	}
 
 	/**
@@ -658,7 +552,7 @@ final class DatabaseGateway {
 		}
 
 		/** Подключение файла конфигурации базы данных DLE. */
-		require_once $dbconfig;
+		require_once \DLEPlugins::Check($dbconfig);
 	}
 
 }

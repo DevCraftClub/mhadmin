@@ -16,11 +16,14 @@ declare(strict_types=1);
 
 namespace DevCraft\Core\Abstracts;
 
+use ReflectionProperty;
 use DevCraft\Core\Application;
 use Cycle\ORM\Select\Repository;
 use Cycle\ORM\RepositoryInterface;
+use Cycle\Database\Injection\Fragment;
 use Cycle\Database\Injection\Parameter;
 use DevCraft\Core\Admin\FilterFormService;
+use DevCraft\Core\Support\DataLoaderService;
 use DevCraft\Core\Interfaces\FilterableRepositoryInterface;
 
 /**
@@ -119,6 +122,7 @@ abstract class AbstractRepository extends Repository implements RepositoryInterf
 	 * @param   string                                                 $sort                 Направление (`asc` или `desc`).
 	 * @param   list<string>                                           $allowedOrderColumns  Допустимые колонки сортировки.
 	 * @param   string                                                 $defaultOrder         Колонка сортировки по умолчанию.
+	 * @param   list<string>|null                                      $columns              Явные колонки SELECT; `null` — все поля сущности.
 	 *
 	 * @return array{items: object[], total: int} Элементы текущей страницы и общее количество.
 	 *
@@ -133,25 +137,117 @@ abstract class AbstractRepository extends Repository implements RepositoryInterf
 		string $sort,
 		array  $allowedOrderColumns,
 		string $defaultOrder = 'created_at',
+		?array $columns = null,
 	): array {
 		$select = $this->select();
 		$this->applyCriteria($select, $criteria);
 
-		$total = $select->count();
-		$page  = max(1, $page);
-		$order = in_array($order, $allowedOrderColumns, true)? $order : $defaultOrder;
-
-		/** @var object[] $items */
-		$items = $select
-			->orderBy($order, FilterFormService::getSort($sort))
-			->limit($perPage)
-			->offset(($page - 1) * $perPage)
-			->fetchAll();
+		$total   = $select->count();
+		$perPage = max(1, $perPage);
+		$pages   = $total === 0 ? 1 : (int) max(1, (int) ceil($total / $perPage));
+		$page    = min(max(1, $page), $pages);
+		$order   = in_array($order, $allowedOrderColumns, true)? $order : $defaultOrder;
 
 		return [
-			'items' => $items,
+			'items' => $this->fetchFilteredPage($select, $order, $sort, $perPage, $page, $columns),
 			'total' => $total,
 		];
+	}
+
+	/**
+	 * Считает строки по критериям фильтра без выборки страницы.
+	 *
+	 * @param   list<array{column: string, op: string, value: mixed}>  $criteria
+	 */
+	public function countFiltered(array $criteria): int {
+		$select = $this->select();
+		$this->applyCriteria($select, $criteria);
+
+		return $select->count();
+	}
+
+	/**
+	 * Страница выборки: при явных колонках — DBAL без `*`, иначе полная гидратация ORM.
+	 *
+	 * Cycle ORM Select::columns() перед fetchAll() всё равно подставляет все поля сущности —
+	 * поэтому узкий список колонок идёт через клон DBAL-запроса.
+	 *
+	 * @param   list<string>|null  $columns
+	 *
+	 * @return object[]
+	 */
+	protected function fetchFilteredPage(
+		mixed  $select,
+		string $order,
+		string $sort,
+		int    $perPage,
+		int    $page,
+		?array $columns,
+	): array {
+		$direction = FilterFormService::getSort($sort);
+		$offset    = ($page - 1) * $perPage;
+
+		if($columns === null || $columns === []) {
+			/** @var object[] */
+			return $select
+				->orderBy($order, $direction)
+				->limit($perPage)
+				->offset($offset)
+				->fetchAll();
+		}
+
+		$columns = DataLoaderService::requireColumns($columns);
+		$query   = $select->getBuilder()->getQuery();
+
+		if($query === null) {
+			/** @var object[] */
+			return $select
+				->orderBy($order, $direction)
+				->limit($perPage)
+				->offset($offset)
+				->fetchAll();
+		}
+
+		$rows = $query
+			->columns($columns)
+			->orderBy($order, $direction)
+			->limit($perPage)
+			->offset($offset)
+			->fetchAll();
+
+		return $this->hydrateRawRows($select, $rows);
+	}
+
+	/**
+	 * Собирает сущности из сырых строк DBAL через mapper роли Select.
+	 *
+	 * @param   list<array<string, mixed>>  $rows
+	 *
+	 * @return object[]
+	 */
+	protected function hydrateRawRows(mixed $select, array $rows): array {
+		if($rows === []) {
+			return [];
+		}
+
+		// ponytail: Cycle Select не отдаёт target публично — Reflection на private loader.
+		// Потолок: смена внутренней структуры Select в Cycle → переписать на стабильный API, если появится.
+		$loader = (new ReflectionProperty($select, 'loader'))->getValue($select);
+		$mapper = Application::instance()->database()->getOrm()->getMapper($loader->getTarget());
+
+		$items = [];
+
+		foreach($rows as $row) {
+			if(!is_array($row)) {
+				continue;
+			}
+
+			$data    = $mapper->cast($row);
+			$entity  = $mapper->init($data);
+			$items[] = $mapper->hydrate($entity, $data);
+		}
+
+		return $items;
 	}
 
 	/**
@@ -171,10 +267,22 @@ abstract class AbstractRepository extends Repository implements RepositoryInterf
 			return $this->distinctCache[$column];
 		}
 
-		$rows = $this
-			->select()
+		if(!$this->isSafeColumnName($column)) {
+			return $this->distinctCache[$column] = [];
+		}
+
+		// ORM Select->columns()+groupBy()+fetchAll() всё равно тянет все поля сущности
+		// (см. логи: GROUP BY plugin при SELECT uuid, message, … → 100+ мс).
+		// Берём клон DBAL-запроса и делаем настоящий DISTINCT по одной колонке.
+		$query = $this->select()->getBuilder()->getQuery();
+
+		if($query === null) {
+			return $this->distinctCache[$column] = [];
+		}
+
+		$rows = $query
 			->columns([$column])
-			->groupBy($column)
+			->distinct()
 			->orderBy($column)
 			->fetchAll();
 
@@ -188,9 +296,7 @@ abstract class AbstractRepository extends Repository implements RepositoryInterf
 			}
 		}
 
-		$this->distinctCache[$column] = $values;
-
-		return $values;
+		return $this->distinctCache[$column] = $values;
 	}
 
 	/**
@@ -210,28 +316,52 @@ abstract class AbstractRepository extends Repository implements RepositoryInterf
 			return $this->boundsCache[$column];
 		}
 
-		$rows = $this
-			->select()
-			->columns([$column])
-			->orderBy($column)
+		if(!$this->isSafeColumnName($column)) {
+			return $this->boundsCache[$column] = ['min' => NULL, 'max' => NULL];
+		}
+
+		// Один SELECT MIN/MAX вместо двух отдельных проходов.
+		$query = $this->select()->getBuilder()->getQuery();
+
+		if($query === null) {
+			return $this->boundsCache[$column] = ['min' => NULL, 'max' => NULL];
+		}
+
+		$quoted = '`' . str_replace('`', '``', $column) . '`';
+		$rows   = $query
+			->columns([
+				new Fragment('MIN(' . $quoted . ') AS bound_min'),
+				new Fragment('MAX(' . $quoted . ') AS bound_max'),
+			])
 			->fetchAll();
 
-		if($rows === []) {
+		$row = $rows[0] ?? null;
+		$min = is_array($row)? ($row['bound_min'] ?? null) : null;
+		$max = is_array($row)? ($row['bound_max'] ?? null) : null;
+
+		if($min === null && $max === null) {
 			return $this->boundsCache[$column] = ['min' => NULL, 'max' => NULL];
 		}
 
 		return $this->boundsCache[$column] = [
-			'min' => $this->extractColumnValue($rows[0], $column),
-			'max' => $this->extractColumnValue($rows[count($rows) - 1], $column),
+			'min' => $min,
+			'max' => $max,
 		];
+	}
+
+	/**
+	 * Имя колонки без точки/выражений — только для DISTINCT/MIN/MAX в фильтрах.
+	 */
+	private function isSafeColumnName(string $column): bool {
+		return preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $column) === 1;
 	}
 
 	/**
 	 * Сохраняет сущность (INSERT или UPDATE) через DatabaseGateway::run.
 	 *
-	 * Вызывает `beforeSave()` у сущности, если метод есть.
+	 * Вызывает `beforeSave()` у сущности, если метод есть (автор пишут поведения Cycle).
 	 *
-	 * @since 200.4.1
+	 * @since 200.4.0
 	 *
 	 * @param   object  $entity  Экземпляр сущности для сохранения.
 	 *

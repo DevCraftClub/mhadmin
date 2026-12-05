@@ -1,8 +1,61 @@
 /**
  * DevCraft-Admin-Basis-Assets (CSS)
- * Version: 200.4.0
+ * Version: 200.4.2
  * Build: 100
  */
+.navview-content {
+  position: relative;
+}
+
+.dc-topbar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+  height: 52px;
+  padding: 0 1rem;
+  background: var(--default-background, #fff);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+html.dark-side .dc-topbar {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+.dc-topbar__lang .button, .dc-topbar__theme, .dc-topbar__cache {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.dc-topbar__lang .dropdown-caret {
+  display: none;
+}
+.dc-topbar__lang .d-menu li.active > a {
+  color: var(--d-menu-item-color-hover);
+  background-color: var(--d-menu-item-background-hover);
+  box-shadow: inset 3px 0 0 var(--navview-item-marker-color, #468cff);
+}
+.dc-topbar__avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: middle;
+}
+.dc-topbar__avatar--empty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+}
+.dc-topbar__name {
+  margin-left: 0.4rem;
+}
+
 .dc-settings-tabs {
   margin: 1rem 0 0;
 }
@@ -63,6 +116,11 @@
   background: var(--color-light-gray);
 }
 
+.dark-side .dc-field-row:not(.dc-field-head):hover {
+  background: var(--table-hover-background);
+  color: var(--table-hover-color);
+}
+
 .dc-settings-save-bar.form-actions {
   margin-bottom: 0;
 }
@@ -89,6 +147,60 @@
 
 .dc-dashboard-hero {
   padding: 1.25rem 1.5rem;
+}
+
+.dc-dashboard-stats {
+  overflow: visible;
+}
+.dc-dashboard-stats .row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 0.75rem;
+  margin-right: 0;
+  min-width: 0;
+  container-type: normal;
+  flex: none;
+}
+.dc-dashboard-stats .row > * {
+  flex: none;
+  max-width: none;
+  min-width: 0;
+}
+.dc-dashboard-stats .dc-dashboard-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 0.5rem;
+  min-height: 5.5rem;
+  border-radius: 0.35rem;
+  background: rgba(0, 0, 0, 0.03);
+}
+.dc-dashboard-stats .dc-dashboard-stat-link {
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.15s ease;
+}
+.dc-dashboard-stats .dc-dashboard-stat-link:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+.dc-dashboard-stats .dc-dashboard-stat-icon {
+  font-size: 1.35rem;
+  opacity: 0.7;
+  margin-bottom: 0.25rem;
+}
+.dc-dashboard-stats .dc-dashboard-stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.dc-dashboard-stats .dc-dashboard-stat-label {
+  font-size: 0.8rem;
+  opacity: 0.75;
+  margin-top: 0.15rem;
 }
 
 .dc-dashboard-app-header {
@@ -319,6 +431,26 @@
 .dark-side .dc-error-cog {
   color: #212225 !important;
 }
+.dark-side .button.flat,
+.dark-side button.flat,
+.dark-side .button.link,
+.dark-side button.link {
+  --button-color: var(--default-color);
+}
+.dark-side .button.outline,
+.dark-side button.outline,
+.dark-side a.button.outline {
+  color: var(--default-color);
+  border-color: var(--border-color);
+}
+.dark-side .button.outline:hover, .dark-side .button.outline:active,
+.dark-side button.outline:hover,
+.dark-side button.outline:active,
+.dark-side a.button.outline:hover,
+.dark-side a.button.outline:active {
+  color: var(--button-color);
+  border-color: var(--button-background);
+}
 
 .dc-filter-bar .dc-filter-chips {
   gap: 0.25rem;
@@ -349,6 +481,52 @@
 }
 #dc-logs-table .dc-table-sort-link:hover {
   text-decoration: underline;
+}
+
+/* Публичные CSS/JS/meta — DnD как у Connections */
+.dc-public-assets-page .dc-public-drag-cell,
+.dc-public-headers-page .dc-public-drag-cell {
+  width: 2.5rem;
+  white-space: nowrap;
+}
+.dc-public-assets-page .dc-public-drag.button,
+.dc-public-headers-page .dc-public-drag.button {
+  width: var(--control-height, 36px);
+  height: var(--control-height, 36px);
+  min-width: var(--control-height, 36px);
+  padding: 0 !important;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.dc-public-assets-page .dc-public-drag.button:active,
+.dc-public-headers-page .dc-public-drag.button:active {
+  cursor: grabbing;
+}
+.dc-public-assets-page tr.dragged-item,
+.dc-public-headers-page tr.dragged-item {
+  opacity: 0.35;
+}
+.dc-public-assets-page .dc-public-header-content,
+.dc-public-assets-page .dc-public-asset-path,
+.dc-public-headers-page .dc-public-header-content,
+.dc-public-headers-page .dc-public-asset-path {
+  max-width: 28rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dc-public-drag-avatar,
+.dragged-item-avatar.dc-public-drag-avatar {
+  box-sizing: border-box;
+  border: 1px solid rgba(27, 161, 226, 0.55);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 2000;
 }
 
 /*# sourceMappingURL=devcraft.css.map */

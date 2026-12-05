@@ -1,0 +1,14 @@
+{# Зона уведомления при обновлении AJAX-списка (stale-строки остаются в таблице). #}
+{% set hydrate = hydrate|default(null) %}
+{% if hydrate %}
+<div class="dc-hydrate-alert remark info mb-2 d-none"
+     role="status"
+     data-dc-hydrate-alert
+     data-dc-hydrate-endpoint="{{ hydrate.endpoint|e('html_attr') }}"
+     data-dc-hydrate-table="{{ hydrate.table_id|e('html_attr') }}"
+     data-dc-hydrate-page="{{ hydrate.page|default(1) }}"
+     data-dc-hydrate-per-page="{{ hydrate.per_page|default(25) }}">
+    <span class="mif-spinner4 mif-ani-spin mr-2"></span>
+    <span data-dc-hydrate-alert-text>{{ 'Обновляю данные…'|trans }}</span>
+</div>
+{% endif %}

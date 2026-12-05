@@ -16,10 +16,14 @@ declare(strict_types=1);
 
 namespace DevCraft\Modules\Admin\Pages;
 
+use DevCraft\Modules\Admin\AdminIdentity;
+
 use DevCraft\Core\Application;
 use DevCraft\Core\Module\PluginContext;
 use DevCraft\Core\Abstracts\AbstractPage;
+use DevCraft\Core\Composer\ComposerInstallAllPlaceholder;
 use DevCraft\Modules\Admin\Services\DashboardPackageMetricService;
+use DevCraft\Modules\Admin\Services\PublicAssetSeedService;
 
 /**
  * Главная страница (панель) модуля DevCraft Admin.
@@ -41,8 +45,10 @@ final class DashboardPage extends AbstractPage {
 	 *     $result = (new DashboardPage())->handle();
 	 */
 	public function handle(): array {
+		(new PublicAssetSeedService())->ensureRegistered();
+
 		$registry = Application::instance()->registry();
-		$plugin   = $registry->forMod('devcraft');
+		$plugin   = $registry->forMod(AdminIdentity::mod());
 		$meta     = $plugin?->meta() ?? [];
 		$context  = $this->adminContext();
 
@@ -53,11 +59,23 @@ final class DashboardPage extends AbstractPage {
 			$latest['teaser_items'] = $changelog[0]->teaserItems(3);
 		}
 
-		$mod         = $plugin?->mod() ?? 'devcraft';
+		$mod         = $plugin?->mod() ?? AdminIdentity::mod();
 		$menu        = [];
 		$composerUrl = '?mod=' . $mod . '&action=composer';
-		$crowdin     = $this->buildCrowdinDisplay($plugin);
 		$metrics     = new DashboardPackageMetricService();
+		$packages    = $metrics->packagesForDashboard();
+		$missing     = 0;
+		$hasUninst   = false;
+
+		foreach($packages as $package) {
+			$installed = (bool) ($package['installed'] ?? false);
+			if(($package['isHardRequired'] ?? false) && !$installed) {
+				$missing++;
+			}
+			if(!$installed) {
+				$hasUninst = true;
+			}
+		}
 
 		foreach($context->menu() as $link) {
 			if($link->type !== 'link' || $link->action === NULL || $link->action === 'dashboard') {
@@ -77,16 +95,7 @@ final class DashboardPage extends AbstractPage {
 			'data' => [
 				'page_title' => (string) ($meta['name'] ?? 'DevCraft'),
 				'dashboard'  => [
-					'app'              => [
-						'name'        => (string) ($meta['name'] ?? 'DevCraft'),
-						'version'     => (string) ($meta['version'] ?? '0.0.0'),
-						'description' => (string) ($meta['description'] ?? ''),
-						'icon'        => (string) ($meta['icon'] ?? ''),
-						'docs_link'   => (string) ($meta['docsLink'] ?? ''),
-						'site_link'   => (string) ($meta['siteLink'] ?? ''),
-						'site_id'     => (int) ($meta['siteId'] ?? 0),
-						'code'        => (string) ($meta['module_code'] ?? $mod),
-					],
+					'app'              => $meta,
 					'author'           => $context->author()->toArray(),
 					'lic_link'         => $context->licLink(),
 					'menu'             => $menu,
@@ -95,44 +104,15 @@ final class DashboardPage extends AbstractPage {
 					'show_assets'      => true,
 					'show_update'      => true,
 					'composer'         => [
-						'url'               => $composerUrl,
-						'missing_required'  => $metrics->missingRequiredCount(),
-						'packages'          => $metrics->packagesForDashboard(),
-						'dump_autoload_url' => 'dump_autoload',
-					],
-					'crowdin'          => $crowdin,
-					'public_js'        => [
-						'path'    => '/devcraft/src/templates/core/assets/js/dc_public.js',
-						'example' => '<script src="/devcraft/src/templates/core/assets/js/dc_public.js"></script>',
-					],
+						'url'                 => $composerUrl,
+						'missing_required'    => $missing,
+						'has_uninstalled'     => $hasUninst,
+						'install_all_package' => ComposerInstallAllPlaceholder::PACKAGE,
+						'packages'            => $packages,
+						'dump_autoload_url'   => 'dump_autoload',
+					]
 				],
 			],
-		];
-	}
-
-	/**
-	 * Формирует данные для статического Crowdin-бейджа на панели.
-	 *
-	 * @since 200.4.0
-	 *
-	 * @param   PluginContext|null  $plugin  Контекст модуля из реестра.
-	 *
-	 * @return  array<string, string>|null  URL и идентификаторы или null без конфигурации.
-	 */
-	private function buildCrowdinDisplay(?PluginContext $plugin): ?array {
-		$data   = $plugin?->moduleData();
-		$name   = $data?->crowdinName !== NULL? trim($data->crowdinName) : '';
-		$statId = $data?->crowdinStatId !== NULL? trim($data->crowdinStatId) : '';
-
-		if($name === '' || $statId === '') {
-			return NULL;
-		}
-
-		return [
-			'name'        => $name,
-			'stat_id'     => $statId,
-			'badge_url'   => 'https://d322cqt584bo4o.cloudfront.net/' . rawurlencode($statId) . '.png',
-			'project_url' => 'https://crowdin.com/project/' . rawurlencode($name),
 		];
 	}
 

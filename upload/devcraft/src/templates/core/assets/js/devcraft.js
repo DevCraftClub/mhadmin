@@ -604,11 +604,21 @@
     }
 
     /**
-     * Печать `_dc_debug` в консоль (debug.js ставит window.DevCraftDebug).
+     * Печать `_dc_debug` в консоль (debug.js вешает consumeAjax / window.DevCraftDebug).
      */
     function emitDcDebug(payload) {
-        if (window.DevCraftDebug && typeof window.DevCraftDebug.consume === 'function') {
-            window.DevCraftDebug.consume(payload);
+        var viaDevCraft = global.DevCraft && global.DevCraft.Debug
+            && typeof global.DevCraft.Debug.consumeAjax === 'function';
+        var viaWindow = global.DevCraftDebug
+            && typeof global.DevCraftDebug.consume === 'function';
+
+        if (viaDevCraft) {
+            global.DevCraft.Debug.consumeAjax(payload);
+            return;
+        }
+
+        if (viaWindow) {
+            global.DevCraftDebug.consume(payload);
         }
     }
 
@@ -803,6 +813,8 @@
     DevCraftAjax.baseUrl = ajaxBaseUrl;
     DevCraftAjax.getUserHash = getUserHash;
     DevCraftAjax.handleNotice = handleApiNotice;
+    // debug.js и сторонний код ждут window.DevCraftAjax (не только DevCraft.Ajax).
+    global.DevCraftAjax = DevCraftAjax;
     DevCraftAjax.serializeForm = function (form) {
         return DevCraftSettings.serialize(form);
     };

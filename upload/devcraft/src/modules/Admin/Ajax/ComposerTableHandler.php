@@ -16,8 +16,10 @@ use DevCraft\Core\Interfaces\AjaxHandlerInterface;
 use DevCraft\Core\Composer\Repositories\ComposerDataRepository;
 use DevCraft\Core\Logging\LogGenerator;
 use DevCraft\Core\Support\ListPageResolver;
+use DevCraft\Core\Http\Attribute\AccessRole;
 use DevCraft\Modules\Admin\AdminIdentity;
 
+#[AccessRole(AccessRole::ADMIN)]
 final class ComposerTableHandler implements AjaxHandlerInterface {
 
 	/** @var list<string> Колонки списка пакетов Composer. */
@@ -48,6 +50,10 @@ final class ComposerTableHandler implements AjaxHandlerInterface {
 
 			/** @var ComposerDataRepository $repository */
 			$repository = Application::instance()->database()->repository(ComposerData::class);
+			$sync       = new ComposerDbSyncService();
+
+			// Сначала mtime lock (без лишнего SELECT при грязном маркере); пустая таблица — принудительный sync.
+			$sync->syncIfLockChanged();
 			$listResult = $repository->findFiltered(
 				$criteria,
 				$listRequest->page,
@@ -59,9 +65,8 @@ final class ComposerTableHandler implements AjaxHandlerInterface {
 				self::LIST_COLUMNS,
 			);
 
-			// Если таблица пуста, мягко подставляем зависимости из composer.json и повторяем выборку.
 			if((int) ($listResult['total'] ?? 0) === 0) {
-				(new ComposerDbSyncService())->syncFromRuntimeSnapshot();
+				$sync->syncFromRuntimeSnapshot();
 				$listResult = $repository->findFiltered(
 					$criteria,
 					$listRequest->page,

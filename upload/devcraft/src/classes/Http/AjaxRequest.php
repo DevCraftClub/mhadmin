@@ -82,7 +82,7 @@ final readonly class AjaxRequest {
 			$data = $_POST;
 		}
 
-		LogGenerator::for(AjaxRequest::class)->debug([
+		LogGenerator::for('AjaxRequest')->debug([
 			'controller' => $controller,
 			'method'     => $method,
 			'data'       => $data,

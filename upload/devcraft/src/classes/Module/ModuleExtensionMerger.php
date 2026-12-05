@@ -22,7 +22,7 @@ final class ModuleExtensionMerger {
 	public static function enrich(PluginContext $host, Registry $registry): void {
 		$hostMod = $host->mod();
 
-		LogGenerator::for(ModuleExtensionMerger::class)->debug(
+		LogGenerator::for('ModuleExtensionMerger')->debug(
 			__('Подмешиваем сателлиты модуля: {host}', ['host' => $hostMod]),
 			['host' => $host, 'registry' => $registry]
 		);

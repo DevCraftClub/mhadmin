@@ -34,7 +34,8 @@ body:
             label: Версия DLE
             description: На какую версию DLE рассчитывать?
             options:
-                - "20.0 (Default)"
+                - "21.x (Default)"
+                - "20.x"
                 - "19.x"
                 - "18.x"
                 - "17.x"

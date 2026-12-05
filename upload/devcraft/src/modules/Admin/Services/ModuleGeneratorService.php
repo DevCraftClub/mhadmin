@@ -22,6 +22,7 @@ use DevCraft\Core\Config\Paths;
 use DevCraft\Core\I18n\Translation;
 use DevCraft\Core\Support\DataManager;
 use DevCraft\Core\Logging\LogGenerator;
+use DevCraft\Modules\Admin\AdminIdentity;
 
 /**
  * Сервис генерации каркаса нового DevCraft-модуля из шаблонов.
@@ -142,7 +143,7 @@ final class ModuleGeneratorService {
 					'path'    => $dir,
 					'message' => __('Ошибка во время создания папки'),
 				];
-				LogGenerator::for(self::class)->log(__('Путь не был создан: {dir}', ['{dir}' => $dir]));
+				LogGenerator::for(AdminIdentity::name())->log(__('Путь не был создан: {dir}', ['{dir}' => $dir]));
 
 				continue;
 			}
@@ -188,7 +189,7 @@ final class ModuleGeneratorService {
 
 		if($report['success']) {
 			DataManager::resetManifestCache();
-			LogGenerator::for(self::class)->log(
+			LogGenerator::for(AdminIdentity::name())->log(
 				__('Каркас модуля {dir} записан', ['{dir}' => $dirName]),
 				'info',
 			);
@@ -405,7 +406,7 @@ final class ModuleGeneratorService {
 				'path'    => $targetFile,
 				'message' => $throwable->getMessage(),
 			];
-			LogGenerator::for(self::class)->log($throwable->getMessage());
+			LogGenerator::for(AdminIdentity::name())->log($throwable->getMessage());
 		}
 	}
 
@@ -569,7 +570,7 @@ SQL;
 			];
 		} catch(Throwable $throwable) {
 			$report['plugin']['fails'][] = ['message' => $throwable->getMessage()];
-			LogGenerator::for(self::class)->log($throwable->getMessage());
+			LogGenerator::for(AdminIdentity::name())->log($throwable->getMessage());
 		}
 	}
 

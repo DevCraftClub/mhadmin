@@ -18,6 +18,7 @@ use DevCraft\Core\Interfaces\AjaxHandlerInterface;
 use DevCraft\Core\Exception\JsonResponseException;
 use DevCraft\Core\Logging\LogGenerator;
 use DevCraft\Core\Debug\DebugHooks;
+use DevCraft\Core\Http\Attribute\AccessRole;
 use DevCraft\Core\Http\Attribute\RequiresSuperAdmin;
 use DevCraft\Core\Support\AdminAccess;
 use DevCraft\Core\Support\ExceptionDetailFormatter;
@@ -86,7 +87,7 @@ final class AjaxController {
 			|| !class_exists($handlerClass)
 			|| !is_subclass_of($handlerClass, AjaxHandlerInterface::class)
 		) {
-			LogGenerator::for(AjaxController::class)->log([
+			LogGenerator::for('DevCraft')->log([
 				'error'        => __('Неизвестный AJAX-метод: {method} (mod={mod}, controller={controller})', [
 					'{method}'     => $request->method,
 					'{mod}'        => $request->mod,
@@ -113,12 +114,17 @@ final class AjaxController {
 			return;
 		}
 
-		$allowGuest  = $isPublic && $registry->allowsGuest($request->mod, $request->controller, $request->method);
-		$requestHash = (string) ($_REQUEST['user_hash'] ?? '');
+		// AccessRole = ACL; стадии URL — маршрутизация.
+		// Без атрибута: public→guest, admin/mod→admin. CSRF/вход без сессии — только public+guest.
+		// allow_guest на public остаётся совместимостью на переходный срок.
+		$accessRole       = AccessRoleGate::roleForHandler($handlerClass, $request->controller);
+		$legacyAllowGuest = $isPublic && $registry->allowsGuest($request->mod, $request->controller, $request->method);
+		$allowGuest       = $isPublic && ($accessRole === AccessRole::GUEST || $legacyAllowGuest);
+		$requestHash      = (string) ($_REQUEST['user_hash'] ?? '');
 
 		if (!$allowGuest) {
 			if ($requestHash === '' || !isset($dle_login_hash) || !hash_equals((string) $dle_login_hash, $requestHash)) {
-				LogGenerator::for(AjaxController::class)->log([
+				LogGenerator::for('DevCraft')->log([
 					'error'      => __('Недопустимый хеш сессии'),
 					'mod'        => $request->mod,
 					'controller' => $request->controller,
@@ -139,7 +145,7 @@ final class AjaxController {
 
 		$mark('auth_ok');
 
-		if (!$isPublic && empty($is_loged_in)) {
+		if (!$allowGuest && !$isPublic && empty($is_loged_in)) {
 			$this->sendTimed(JsonResponse::fail(
 				__('Ошибка'),
 				__('Требуется аутентификация'),
@@ -151,7 +157,7 @@ final class AjaxController {
 			return;
 		}
 
-		if (!$isPublic && !AdminAccess::allowsAjaxMod($request->mod)) {
+		if (!$allowGuest && !$isPublic && !AdminAccess::allowsAjaxMod($request->mod)) {
 			$this->sendTimed(JsonResponse::fail(
 				__('Ошибка'),
 				__('Недостаточно прав'),
@@ -166,12 +172,15 @@ final class AjaxController {
 		$mark('access_ok');
 
 		// Сбор SQL/таймингов для `_dc_debug` (те же гейты, что у панели на странице).
-		if (!$isPublic) {
+		// Public AJAX с формы новости (ParserKit fill) тоже нужен снимок — иначе консоль пустая.
+		if ($isPublic) {
+			DebugHooks::boot(!empty($is_loged_in) ? 'admin' : 'public');
+		} else {
 			DebugHooks::boot('admin');
-			DebugHooks::mark('ajax_access_ok');
 		}
+		DebugHooks::mark('ajax_access_ok');
 
-		if ($isPublic && !$allowGuest && empty($is_logged)) {
+		if (!$allowGuest && $isPublic && empty($is_logged)) {
 			$this->sendTimed(JsonResponse::fail(
 				__('Ошибка'),
 				__('Требуется авторизация на сайте'),
@@ -210,6 +219,18 @@ final class AjaxController {
 			return;
 		}
 
+		if (!AccessRoleGate::allows($accessRole)) {
+			$this->sendTimed(JsonResponse::fail(
+				__('Ошибка'),
+				__('Недостаточно прав'),
+				'forbidden',
+				403,
+			),
+				$mark);
+
+			return;
+		}
+
 		$handler = new $handlerClass();
 
 		try {
@@ -223,7 +244,7 @@ final class AjaxController {
 			}
 		} catch (JsonResponseException $e) {
 			$mark('handler_fail');
-			LogGenerator::for(AjaxController::class)->log([
+			LogGenerator::for('DevCraft')->log([
 				'error'        => $e->getMessage(),
 				'handlerClass' => $handlerClass,
 				'plugin'       => $plugin,
@@ -236,7 +257,7 @@ final class AjaxController {
 			return;
 		} catch (\Throwable $e) {
 			$mark('handler_fail');
-			LogGenerator::for(AjaxController::class)->log([
+			LogGenerator::for('DevCraft')->log([
 				'error'        => $e->getMessage(),
 				'handlerClass' => $handlerClass,
 				'plugin'       => $plugin,
@@ -249,7 +270,7 @@ final class AjaxController {
 			return;
 		}
 
-		LogGenerator::for(AjaxController::class)->log([
+		LogGenerator::for('DevCraft')->log([
 			'error' => __('Обработчик недоступен для вызова: {method} (mod={mod}, controller={controller})', [
 				'{method}'     => $request->method,
 				'{mod}'        => $request->mod,
@@ -284,10 +305,27 @@ final class AjaxController {
 		$mark('before_send');
 
 		if ($response instanceof JsonResponse) {
-			$marks   = is_array($GLOBALS['__dc_ajax_marks'] ?? NULL)
+			$request  = $this->currentRequest;
+			$isPublic = ($request?->controller ?? '') === 'public';
+
+			// На ранних 403/404 boot ещё не вызывался — поднимаем панель только если есть пользователь
+			// (не «догоняем» сбор для анонима на public).
+			if (!DebugHooks::isBooted()) {
+				global $is_loged_in, $is_logged, $member_id;
+				$hasMember = is_array($member_id ?? null) && isset($member_id['user_group']);
+
+				if ($isPublic) {
+					if (!empty($is_loged_in) || !empty($is_logged) || $hasMember) {
+						DebugHooks::boot(!empty($is_loged_in) ? 'admin' : 'public');
+					}
+				} else {
+					DebugHooks::boot('admin');
+				}
+			}
+
+			$marks = is_array($GLOBALS['__dc_ajax_marks'] ?? NULL)
 				? $GLOBALS['__dc_ajax_marks']
 				: [];
-			$request = $this->currentRequest;
 
 			$bag = DebugHooks::ajaxDebugBag($marks, [
 				'mod'        => $request?->mod ?? '',

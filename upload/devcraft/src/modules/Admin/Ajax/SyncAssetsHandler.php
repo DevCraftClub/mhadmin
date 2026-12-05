@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace DevCraft\Modules\Admin\Ajax;
 
 use DevCraft\Core\Application;
+use DevCraft\Core\Http\Attribute\AccessRole;
 use DevCraft\Core\Http\Attribute\RequiresSuperAdmin;
 use DevCraft\Core\Http\AjaxRequest;
 use DevCraft\Core\Http\JsonResponse;
@@ -31,6 +32,7 @@ use DevCraft\Modules\Admin\AdminIdentity;
  * @since      200.4.0
  * @subpackage Modules.Admin
  */
+#[AccessRole(AccessRole::ADMIN)]
 #[RequiresSuperAdmin]
 final class SyncAssetsHandler implements AjaxHandlerInterface {
 

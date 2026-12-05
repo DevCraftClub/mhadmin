@@ -16,6 +16,7 @@ declare(strict_types=1);
 
 namespace DevCraft\Modules\Admin\Ajax;
 
+use DevCraft\Core\Http\Attribute\AccessRole;
 use DevCraft\Modules\Admin\AdminIdentity;
 
 use DLEPlugins;
@@ -36,6 +37,7 @@ use DevCraft\Modules\Admin\Repositories\LogRecordRepository;
  * @since      200.4.0
  * @subpackage Modules.Admin
  */
+#[AccessRole(AccessRole::ADMIN)]
 final class LogsTableHandler implements AjaxHandlerInterface {
 
 	/** @var list<string> Колонки списка журнала (без лишних полей аудита). */

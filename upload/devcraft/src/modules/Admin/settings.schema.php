@@ -42,19 +42,35 @@ $logsSaveTypesDescr = __('Какие типы записывать в файл, 
                      . __('Если выбрано «Все», остальные выбранные значения игнорируются');
 
 $debugToolbarGroupOptions = [];
+$accessRoleGroupOptions   = [];
 global $user_group;
 if(is_array($user_group ?? null)) {
 	foreach($user_group as $groupId => $group) {
-		if(!is_array($group) || empty($group['allow_admin'])) {
+		if(!is_array($group)) {
 			continue;
 		}
 
-		$debugToolbarGroupOptions[(string) $groupId] = (string) ($group['group_name'] ?? $groupId);
+		$label = (string) ($group['group_name'] ?? $groupId);
+		$accessRoleGroupOptions[(string) $groupId] = $label;
+
+		if(!empty($group['allow_admin'])) {
+			$debugToolbarGroupOptions[(string) $groupId] = $label;
+		}
 	}
 }
 
 if($debugToolbarGroupOptions === []) {
 	$debugToolbarGroupOptions = ['1' => __('Администраторы')];
+}
+
+if($accessRoleGroupOptions === []) {
+	$accessRoleGroupOptions = [
+		'1' => __('Администраторы'),
+		'2' => __('Гости'),
+		'3' => __('Пользователи'),
+		'4' => '4',
+		'5' => '5',
+	];
 }
 
 return FormSchemaBuilder::create(AdminIdentity::code())
@@ -198,4 +214,28 @@ return FormSchemaBuilder::create(AdminIdentity::code())
 			                        'debug'    => __('Отладка'),
 		                        ])
 		                        ->default('all')
+                        ->section(__('Роли доступа AJAX'))
+	                        ->multi('access_role_admin', __('Роль admin'))
+		                        ->description(
+			                        __('Группы для внутренних методов DC AP. Иерархия: admin ⊃ mod ⊃ public ⊃ guest. ')
+			                        . __('Без AccessRole у обработчика — guest (в т.ч. без сессии). ')
+			                        . __('Стадии URL — только маршрут. По умолчанию: группа 1.'),
+		                        )
+		                        ->options($accessRoleGroupOptions)
+		                        ->default('1')
+	                        ->multi('access_role_mod', __('Роль mod'))
+		                        ->description(__('Методы вне сателлита DC AP. По умолчанию: группа 2.'))
+		                        ->options($accessRoleGroupOptions)
+		                        ->default('2')
+	                        ->multi('access_role_public', __('Роль public'))
+		                        ->description(__('Авторизованный пользователь сайта. По умолчанию: группы 3 и 4.'))
+		                        ->options($accessRoleGroupOptions)
+		                        ->default('3,4')
+	                        ->multi('access_role_guest', __('Роль guest'))
+		                        ->description(
+			                        __('Без сессии DLE (cron и снаружи): CSRF/вход не требуются на стадии public. ')
+			                        . __('Список групп здесь справочный — проверка allows(guest) всегда пропускает. По умолчанию: группа 5.'),
+		                        )
+		                        ->options($accessRoleGroupOptions)
+		                        ->default('5')
                         ->build();

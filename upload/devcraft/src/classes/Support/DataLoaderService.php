@@ -205,7 +205,7 @@ final class DataLoaderService {
 			                   ->withLimit(1)
 			                   ->first();
 		} catch(Throwable $exception) {
-			LogGenerator::for(self::class)->log($exception->getMessage());
+			LogGenerator::for('DataLoaderService')->log($exception->getMessage());
 
 			return [];
 		}
@@ -248,7 +248,7 @@ final class DataLoaderService {
 			                   ->withConditions($conditions)
 			                   ->load();
 		} catch(Throwable $exception) {
-			LogGenerator::for(self::class)->log($exception->getMessage());
+			LogGenerator::for('DataLoaderService')->log($exception->getMessage());
 
 			return [];
 		}
@@ -290,7 +290,7 @@ final class DataLoaderService {
 
 			return true;
 		} catch(Throwable $exception) {
-			LogGenerator::for(self::class)->log($exception->getMessage());
+			LogGenerator::for('DataLoaderService')->log($exception->getMessage());
 
 			return false;
 		}

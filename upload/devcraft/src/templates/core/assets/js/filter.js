@@ -17,6 +17,18 @@
     return DevCraft.__(phrase, params || {});
   };
 
+  /** Сырой fetch таблицы обходит DevCraft.Ajax — печатаем `_dc_debug` сами. */
+  function emitTableDcDebug(payload) {
+    if (DevCraft.Debug && typeof DevCraft.Debug.consumeAjax === 'function') {
+      DevCraft.Debug.consumeAjax(payload);
+      return;
+    }
+
+    if (global.DevCraftDebug && typeof global.DevCraftDebug.consume === 'function') {
+      global.DevCraftDebug.consume(payload);
+    }
+  }
+
   const DevCraftFilter = global.DevCraft.Filter || {};
   DevCraftFilter.activeChipIndex = null;
   DevCraftFilter._chipMenuCloseHandler = null;
@@ -955,6 +967,8 @@
             return res.json();
           })
           .then(function (payload) {
+            emitTableDcDebug(payload);
+
             if (expectedGen > 0) {
               const dataGen = parseInt(String((payload && payload.dc_load_gen) || 0), 10) || 0;
               if (dataGen !== expectedGen) {

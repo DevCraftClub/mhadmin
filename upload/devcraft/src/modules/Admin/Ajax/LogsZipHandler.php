@@ -27,6 +27,7 @@ use DevCraft\Modules\Admin\Repositories\LogRecordRepository;
 use DevCraft\Modules\Admin\Services\LogsZipExportService;
 use DevCraft\Core\Logging\LogGenerator;
 use DevCraft\Modules\Admin\AdminIdentity;
+use DevCraft\Core\Http\Attribute\AccessRole;
 use Throwable;
 
 /**
@@ -36,6 +37,7 @@ use Throwable;
  * @since      200.4.2
  * @subpackage Modules.Admin
  */
+#[AccessRole(AccessRole::ADMIN)]
 final class LogsZipHandler implements AjaxHandlerInterface {
 
 	private const int MAX_IDS = 1000;

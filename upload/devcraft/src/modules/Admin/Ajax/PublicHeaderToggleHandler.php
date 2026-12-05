@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace DevCraft\Modules\Admin\Ajax;
 
 use DevCraft\Core\Application;
+use DevCraft\Core\Http\Attribute\AccessRole;
 use DevCraft\Core\Http\Attribute\RequiresSuperAdmin;
 use DevCraft\Core\Http\AjaxRequest;
 use DevCraft\Core\Http\JsonResponse;
@@ -21,6 +22,7 @@ use Throwable;
 /**
  * Включение/выключение публичного meta-заголовка.
  */
+#[AccessRole(AccessRole::ADMIN)]
 #[RequiresSuperAdmin]
 final class PublicHeaderToggleHandler implements AjaxHandlerInterface {
 

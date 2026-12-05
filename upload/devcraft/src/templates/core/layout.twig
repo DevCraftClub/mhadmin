@@ -137,12 +137,12 @@
 <script src="{{ asset_base }}js/i18n/translator.js"></script>
 {# devcraft.js — обязательное ядро для всех модулей DevCraft Admin (настройки, AJAX, уведомления) #}
 <script src="{{ asset_base }}js/devcraft.js?v={{ asset_js_mtime|default(version) }}"></script>
-<script src="{{ asset_base }}js/debug.js?v={{ debug_js_mtime|default(asset_js_mtime)|default(version) }}"></script>
 <script src="{{ asset_base }}js/filter.js?v={{ filter_js_mtime|default(asset_js_mtime)|default(version) }}"></script>
 {% for js_url in module_js_urls|default([]) %}
     <script src="{{ js_url }}"></script>
 {% endfor %}
 {% if debug_toolbar is defined and debug_toolbar %}
+    <script src="{{ asset_base }}js/debug.js?v={{ debug_js_mtime|default(asset_js_mtime)|default(version) }}" data-dc-debug-js></script>
     {% include 'core/includes/debug_toolbar.twig' with { toolbar: debug_toolbar } %}
 {% endif %}
 </body>

@@ -263,7 +263,7 @@ final class Registry {
 
 			return $context;
 		} catch(\Throwable $throwable) {
-			LogGenerator::for(Registry::class)->log($throwable->getMessage());
+			LogGenerator::for('Registry')->log($throwable->getMessage());
 
 			return $this->contextCache[$cacheKey] = NULL;
 		}

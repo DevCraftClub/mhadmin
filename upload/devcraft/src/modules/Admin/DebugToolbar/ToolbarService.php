@@ -7,6 +7,8 @@ namespace DevCraft\Modules\Admin\DebugToolbar;
 use DevCraft\Core\Application;
 use DevCraft\Core\Config\DevCraftConfig;
 use DevCraft\Core\Debug\DebugHooks;
+use DevCraft\Core\Logging\LogGenerator;
+use DevCraft\Modules\Admin\AdminIdentity;
 
 /**
  * Сборщик и рендер отладочной панели.
@@ -71,10 +73,6 @@ final class ToolbarService
 		self::mark('ajax_export');
 		$vm = $this->viewModel();
 
-		if($vm === []) {
-			return null;
-		}
-
 		$mod        = (string) ($route['mod'] ?? '');
 		$controller = (string) ($route['controller'] ?? '');
 		$method     = (string) ($route['method'] ?? '');
@@ -88,8 +86,9 @@ final class ToolbarService
 			}
 
 			$items = [];
+			$kind  = (string) ($section['kind'] ?? '');
 
-			if(($section['kind'] ?? '') === 'sql' && isset($section['items']) && is_array($section['items'])) {
+			if($kind === 'sql' && isset($section['items']) && is_array($section['items'])) {
 				foreach(array_slice($section['items'], 0, 40) as $item) {
 					if(!is_array($item)) {
 						continue;
@@ -106,9 +105,17 @@ final class ToolbarService
 			$sectionsOut[$key] = [
 				'label' => (string) ($section['label'] ?? $key),
 				'count' => (int) ($section['count'] ?? count($items)),
-				'kind'  => (string) ($section['kind'] ?? ''),
+				'kind'  => $kind,
 				'items' => $items,
 			];
+		}
+
+		$varsOut = $this->exportAjaxVars($vm['vars'] ?? null);
+
+		if($varsOut !== null && isset($sectionsOut['vars'])) {
+			$sectionsOut['vars']['count'] = (int) ($varsOut['count'] ?? 0);
+			$sectionsOut['vars']['bags']  = $varsOut['bags'];
+			$sectionsOut['vars']['note']  = (string) ($varsOut['note'] ?? '');
 		}
 
 		return [
@@ -117,8 +124,60 @@ final class ToolbarService
 			'request_ms'    => $vm['request_ms'] ?? null,
 			'sql_ms'        => $vm['sql_ms'] ?? null,
 			'total_count'   => (int) ($vm['total_count'] ?? 0),
+			'vars'          => $varsOut,
 			'sections'      => $sectionsOut,
 			'timing_stages' => $vm['timing_stages'] ?? ($vm['sections']['time'] ?? null),
+		];
+	}
+
+	/**
+	 * GET/POST/REQUEST/SESSION/COOKIE для `_dc_debug` (урезанный снимок панели).
+	 *
+	 * @param   mixed  $vars  Блок `vars` из viewModel.
+	 *
+	 * @return array{count: int, note: string, bags: list<array{key: string, label: string, count: int, items: list<array{name: string, value: string, redacted: bool}>}>}|null
+	 */
+	private function exportAjaxVars(mixed $vars): ?array
+	{
+		if(!is_array($vars) || !isset($vars['bags']) || !is_array($vars['bags'])) {
+			return null;
+		}
+
+		$bags = [];
+
+		foreach($vars['bags'] as $bag) {
+			if(!is_array($bag)) {
+				continue;
+			}
+
+			$items = [];
+
+			if(isset($bag['items']) && is_array($bag['items'])) {
+				foreach(array_slice($bag['items'], 0, 80) as $item) {
+					if(!is_array($item)) {
+						continue;
+					}
+
+					$items[] = [
+						'name'     => (string) ($item['name'] ?? ''),
+						'value'    => (string) ($item['value'] ?? ''),
+						'redacted' => (bool) ($item['redacted'] ?? false),
+					];
+				}
+			}
+
+			$bags[] = [
+				'key'   => (string) ($bag['key'] ?? ''),
+				'label' => (string) ($bag['label'] ?? ''),
+				'count' => (int) ($bag['count'] ?? count($items)),
+				'items' => $items,
+			];
+		}
+
+		return [
+			'count' => (int) ($vars['count'] ?? 0),
+			'note'  => (string) ($vars['note'] ?? ''),
+			'bags'  => $bags,
 		];
 	}
 
@@ -139,7 +198,21 @@ final class ToolbarService
 
 	public function boot(string $surface = 'admin'): void
 	{
-		if($this->booted || !$this->canCollect($surface)) {
+		if($this->booted) {
+			// ajax.php сначала мог поднять public — повышаем до admin, если панель admin разрешена.
+			if(
+				$surface === 'admin'
+				&& $this->surface === 'public'
+				&& $this->canCollect('admin')
+				&& $this->currentUserAllowed()
+			) {
+				$this->surface = 'admin';
+			}
+
+			return;
+		}
+
+		if(!$this->canCollect($surface)) {
 			return;
 		}
 
@@ -182,12 +255,43 @@ final class ToolbarService
 			$html = Application::instance()->twig()->render('core/includes/debug_toolbar.twig', [
 				'toolbar' => $this->viewModel(),
 			]);
-			$this->rendered = ($html !== '');
 
-			return $html;
-		} catch(\Throwable) {
+			if($html === '') {
+				return '';
+			}
+
+			// Скрипт снаружи Twig: autoescape/кэш шаблона не должен съесть тег <script>.
+			$this->rendered = true;
+
+			return self::debugJsTag() . $html;
+		} catch(\Throwable $e) {
+			LogGenerator::for(AdminIdentity::name())->log(
+				__('Панель отладки: ошибка шаблона — {msg}', ['{msg}' => $e->getMessage()]),
+				'warn',
+			);
+
 			return '';
 		}
+	}
+
+	/**
+	 * URL скрипта консольного разбора `_dc_debug` (тот же канал, что HTML панели).
+	 */
+	public static function debugJsUrl(): string {
+		$path = \DevCraft\Core\Config\Paths::templates() . '/core/assets/js/debug.js';
+		$v    = is_file($path)? (string) filemtime($path) : '1';
+
+		return Application::instance()->public_asset_url() . 'js/debug.js?v=' . rawurlencode($v);
+	}
+
+	/**
+	 * Тег `<script debug.js>` с защитой от второго подключения.
+	 */
+	public static function debugJsTag(): string {
+		$url = self::debugJsUrl();
+
+		return '<script src="' . htmlspecialchars($url, ENT_QUOTES|ENT_SUBSTITUTE, 'UTF-8')
+			. '" data-dc-debug-js></script>' . "\n";
 	}
 
 	public function injectIntoHtml(string $html): string
@@ -199,19 +303,28 @@ final class ToolbarService
 		self::mark('footer');
 
 		try {
-			$toolbar = $this->renderHtml();
+			$hasToolbar = str_contains($html, 'data-devcraft-debug-toolbar');
+			$hasDebugJs = str_contains($html, 'data-dc-debug-js');
+			$chunk      = '';
 
-			if($toolbar === '' || str_contains($html, 'data-devcraft-debug-toolbar')) {
+			if(!$hasToolbar) {
+				$chunk = $this->renderHtml();
+			} elseif(!$hasDebugJs) {
+				// Панель уже в разметке (редкий путь), скрипта нет — только debug.js.
+				$chunk = self::debugJsTag();
+			}
+
+			if($chunk === '') {
 				return $html;
 			}
 
 			$position = strripos($html, '</body>');
 
 			if($position === false) {
-				return $html . $toolbar;
+				return $html . $chunk;
 			}
 
-			return substr($html, 0, $position) . $toolbar . substr($html, $position);
+			return substr($html, 0, $position) . $chunk . substr($html, $position);
 		} catch(\Throwable) {
 			return $html;
 		}

@@ -7,6 +7,8 @@ namespace DevCraft\Core\Composer;
 use DevCraft\Core\Application;
 use DevCraft\Core\Composer\Models\ComposerData;
 use DevCraft\Core\Composer\Repositories\ComposerDataRepository;
+use DevCraft\Core\Config\Paths;
+use DevCraft\Core\Logging\LogGenerator;
 
 /**
  * Синхронизирует данные Composer между runtime-снимком (json/lock/manifest) и БД.
@@ -20,10 +22,31 @@ use DevCraft\Core\Composer\Repositories\ComposerDataRepository;
  */
 final class ComposerDbSyncService {
 
+	private const string MTIME_MARKER = 'composer_lock_mtime.txt';
+
 	public function __construct(
 		private readonly ComposerStateReader   $stateReader = new ComposerStateReader(),
 		private readonly ManifestPackageReader $manifestReader = new ManifestPackageReader(),
 	) {}
+
+	/**
+	 * Sync при смене mtime `composer.lock` или отсутствии маркера.
+	 *
+	 * @return bool true, если снимок перезаписан
+	 */
+	public function syncIfLockChanged(): bool {
+		$lockMtime = $this->stateReader->lockMtime();
+		$marker    = $this->mtimeMarkerPath();
+		$known     = is_file($marker)? (int) trim((string) file_get_contents($marker)) : -1;
+
+		if($known === $lockMtime && $known >= 0) {
+			return false;
+		}
+
+		$this->syncFromRuntimeSnapshot();
+
+		return true;
+	}
 
 	/**
 	 * Выполняет полный ручной sync из composer.json, manifest и composer.lock.
@@ -67,6 +90,33 @@ final class ComposerDbSyncService {
 		/** @var ComposerDataRepository $repository */
 		$repository = Application::instance()->database()->repository(ComposerData::class);
 		$repository->replaceFromSnapshot($snapshot);
+		$this->writeMtimeMarker($this->stateReader->lockMtime());
+	}
+
+	private function mtimeMarkerPath(): string {
+		return rtrim(Paths::cache(), '/\\') . '/' . self::MTIME_MARKER;
+	}
+
+	private function writeMtimeMarker(int $mtime): void {
+		$dir = Paths::cache();
+
+		if(!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) {
+			LogGenerator::for('Composer')->log(
+				__('Не удалось создать каталог кэша для маркера composer.lock'),
+				'warn',
+			);
+
+			return;
+		}
+
+		$written = @file_put_contents($this->mtimeMarkerPath(), (string) $mtime);
+
+		if($written === false) {
+			LogGenerator::for('Composer')->log(
+				__('Не удалось записать маркер mtime composer.lock — sync может повторяться на каждый запрос'),
+				'warn',
+			);
+		}
 	}
 
 	/**

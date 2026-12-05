@@ -85,7 +85,7 @@ final class FileResponse implements ResponseInterface {
 	 */
 	public function send(): void {
 		if (!is_file($this->filePath) || !is_readable($this->filePath)) {
-			LogGenerator::for(FileResponse::class)->log([
+			LogGenerator::for('FileResponse')->log([
 				'error'        => __('Файл недоступен для чтения'),
 				'filePath'     => $this->filePath,
 				'fileInfo'     => [
@@ -102,7 +102,7 @@ final class FileResponse implements ResponseInterface {
 		$fileSize = filesize($this->filePath);
 
 		if ($fileSize === FALSE) {
-			LogGenerator::for(FileResponse::class)->log([
+			LogGenerator::for('FileResponse')->log([
 				'error'        => __('Не удалось определить размер файла'),
 				'filePath'     => $this->filePath,
 				'fileInfo'     => [
@@ -131,7 +131,7 @@ final class FileResponse implements ResponseInterface {
 		$readResult = readfile($this->filePath);
 
 		if ($readResult === FALSE) {
-			LogGenerator::for(FileResponse::class)->log([
+			LogGenerator::for('FileResponse')->log([
 				'error'        => __('Ошибка чтения файла'),
 				'filePath'     => $this->filePath,
 				'fileInfo'     => [

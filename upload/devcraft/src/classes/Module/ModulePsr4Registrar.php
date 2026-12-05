@@ -30,7 +30,7 @@ final class ModulePsr4Registrar {
 		try {
 			$map = DataManager::modulePsr4Map();
 		} catch(Throwable $throwable) {
-			LogGenerator::for(self::class)->log(
+			LogGenerator::for('ModulePsr4Registrar')->log(
 				__('Не удалось загрузить карту PSR-4: {msg}', ['{msg}' => $throwable->getMessage()]),
 				'warning',
 			);
@@ -42,7 +42,7 @@ final class ModulePsr4Registrar {
 			try {
 				self::registerPrefix($row['namespace'], $row['path'], $row['id']);
 			} catch(Throwable $throwable) {
-				LogGenerator::for(self::class)->log(
+				LogGenerator::for('ModulePsr4Registrar')->log(
 					__('PSR-4 модуля «{mod}»: {msg}', [
 						'{mod}' => $row['id'],
 						'{msg}' => $throwable->getMessage(),
@@ -79,7 +79,7 @@ final class ModulePsr4Registrar {
 		$path = rtrim($path, '/\\');
 
 		if($path === '' || !is_dir($path)) {
-			LogGenerator::for(self::class)->log(
+			LogGenerator::for('ModulePsr4Registrar')->log(
 				__('PSR-4: каталог модуля «{mod}» недоступен: {path}', [
 					'{mod}'  => $modId !== '' ? $modId : $prefix,
 					'{path}' => $path,

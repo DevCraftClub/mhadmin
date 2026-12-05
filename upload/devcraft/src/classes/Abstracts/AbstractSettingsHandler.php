@@ -54,7 +54,7 @@ abstract class AbstractSettingsHandler implements AjaxHandlerInterface {
 		$schema = $plugin?->settingsSchema();
 
 		if ($schema === NULL) {
-			LogGenerator::for(AbstractSettingsHandler::class)->log(['error'   => __('Схема настроек недоступна'),
+			LogGenerator::for('AbstractSettingsHandler')->log(['error'   => __('Схема настроек недоступна'),
 			                                                        'context' => $plugin,
 			                                                        'request' => $request,
 			]);
@@ -70,7 +70,7 @@ abstract class AbstractSettingsHandler implements AjaxHandlerInterface {
 		$configFile = $configDir . '/' . $schema->codename . '.json';
 
 		if (is_file($configFile) && !is_writable($configFile)) {
-			LogGenerator::for(AbstractSettingsHandler::class)->log(['error'   => __('Файл конфигурации недоступен для записи'),
+			LogGenerator::for('AbstractSettingsHandler')->log(['error'   => __('Файл конфигурации недоступен для записи'),
 			                                                        'context' => $plugin,
 			                                                        'request' => $request,
 			]);
@@ -84,7 +84,7 @@ abstract class AbstractSettingsHandler implements AjaxHandlerInterface {
 		}
 
 		if (!is_dir($configDir) && !DataManager::createDir($configDir)) {
-			LogGenerator::for(AbstractSettingsHandler::class)->log(['error'   => __('Каталог конфигурации недоступен для записи'),
+			LogGenerator::for('AbstractSettingsHandler')->log(['error'   => __('Каталог конфигурации недоступен для записи'),
 			                                                        'context' => $plugin,
 			                                                        'request' => $request,
 			]);
@@ -101,7 +101,7 @@ abstract class AbstractSettingsHandler implements AjaxHandlerInterface {
 		$result  = $service->validatePartial($request->data, $schema);
 
 		if ($result['valid'] === [] && $result['errors'] !== []) {
-			LogGenerator::for(AbstractSettingsHandler::class)->log(['error'   => __('Каталог конфигурации недоступен для записи'),
+			LogGenerator::for('AbstractSettingsHandler')->log(['error'   => __('Каталог конфигурации недоступен для записи'),
 			                                                        'fields'  => $result['errors'],
 			                                                        'context' => $result,
 			]);
@@ -130,7 +130,7 @@ abstract class AbstractSettingsHandler implements AjaxHandlerInterface {
 
 			if ($hostValid !== [] || $prepared !== (is_array($existing) ? $existing : [])) {
 				if (!DataManager::saveConfig($schema->codename, $prepared)) {
-					LogGenerator::for(AbstractSettingsHandler::class)->log([
+					LogGenerator::for('AbstractSettingsHandler')->log([
 						'error'     => __('Не удалось сохранить настройки'),
 						'hostValid' => $hostValid,
 						'context'   => $result,
@@ -212,7 +212,7 @@ abstract class AbstractSettingsHandler implements AjaxHandlerInterface {
 	protected function partialErrorResponse(array $fields): JsonResponse {
 		$partialMessage = __('Частичное сохранение завершено с ошибками в полях');
 
-		LogGenerator::for(AbstractSettingsHandler::class)->log(['message' => $partialMessage, 'fields' => $fields,], 'warning');
+		LogGenerator::for('AbstractSettingsHandler')->log(['message' => $partialMessage, 'fields' => $fields,], 'warning');
 
 		return JsonResponse::notify(
 			__('Внимание'),

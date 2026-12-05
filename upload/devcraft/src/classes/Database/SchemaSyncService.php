@@ -54,6 +54,9 @@ final class SchemaSyncService {
 	/** Migrator на запрос: без повторного Cycle configure(). */
 	private static ?Migrations\Migrator $migratorMemo = null;
 
+	/** `configure()` уже вызывали в этом HTTP-запросе (Cycle final — без subclass). */
+	private static bool $migratorConfigured = false;
+
 	/**
 	 * @since 200.4.1
 	 *
@@ -435,7 +438,7 @@ final class SchemaSyncService {
 	/** @internal Для `SchemaMigrationService`; вызывать под блокировкой схемы. */
 	public function runPending(Migrations\Migrator $migrator): void {
 		$capsule = new Capsule($this->gateway->databaseManager()->database());
-		$migrator->configure();
+		$this->ensureMigratorConfigured($migrator);
 		$this->skipCreateMigrationsForExistingTables($migrator);
 		// Создание недостающих таблиц — раньше старых change: иначе change падает и очередь стоит.
 		$this->runMissingTableCreates($migrator, $capsule);
@@ -673,7 +676,8 @@ final class SchemaSyncService {
 	/**
 	 * Migrator Cycle над каталогами `Migrations` всех модулей (Admin — основной, остальные — vendorDirectories).
 	 *
-	 * Один экземпляр на HTTP-запрос. `configure()` — один раз при создании memo (не на каждый вызов).
+	 * Один экземпляр на HTTP-запрос. `configure()` не зовём при уже существующей таблице учёта:
+	 * у Cycle `Migrator` — `final`, а `isConfigured()` сам по себе даёт до 6× `getSchema()`.
 	 *
 	 * @since 200.4.2
 	 *
@@ -703,10 +707,24 @@ final class SchemaSyncService {
 			new Migrations\FileRepository($migrator_config),
 		);
 
-		// Один configure на memo: Cycle workbench/getMigrations нуждаются в нём и при существующей таблице.
-		$migrator->configure();
+		// Список статусов (workbench) не требует configure. Создаём таблицу только если её нет.
+		if(!$this->tableExists(PREFIX . '_devcraft_migrations')) {
+			$this->ensureMigratorConfigured($migrator);
+		}
 
 		return self::$migratorMemo = $migrator;
+	}
+
+	/**
+	 * Один `configure()` на запрос (накат/откат; Cycle требует isConfigured).
+	 */
+	private function ensureMigratorConfigured(Migrations\Migrator $migrator): void {
+		if(self::$migratorConfigured) {
+			return;
+		}
+
+		$migrator->configure();
+		self::$migratorConfigured = true;
 	}
 
 	/**

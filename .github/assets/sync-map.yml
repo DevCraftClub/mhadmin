@@ -22,5 +22,7 @@ entries:
     ftp: assets/js/devcraft.js
   - repo: upload/devcraft/src/templates/core/assets/js/filter.js
     ftp: assets/js/filter.js
+  - repo: upload/devcraft/src/templates/core/assets/js/debug.js
+    ftp: assets/js/debug.js
   - repo: upload/devcraft/src/modules/Admin/Public/admin.js
     ftp: assets/js/admin.js

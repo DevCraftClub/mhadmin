@@ -23,6 +23,7 @@ use DevCraft\Modules\Admin\Models\LogRecord;
 use DevCraft\Core\Interfaces\AjaxHandlerInterface;
 use DevCraft\Modules\Admin\Repositories\LogRecordRepository;
 use DevCraft\Core\Logging\LogGenerator;
+use DevCraft\Core\Http\Attribute\AccessRole;
 use DevCraft\Modules\Admin\AdminIdentity;
 
 /**
@@ -32,6 +33,7 @@ use DevCraft\Modules\Admin\AdminIdentity;
  * @since      200.4.0
  * @subpackage Modules.Admin
  */
+#[AccessRole(AccessRole::ADMIN)]
 final class DeleteLogHandler implements AjaxHandlerInterface {
 
 	/**

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace DevCraft\Modules\Admin\Ajax;
 
 use DevCraft\Core\Http\AjaxRequest;
+use DevCraft\Core\Http\Attribute\AccessRole;
 use DevCraft\Core\Http\Attribute\RequiresSuperAdmin;
 use DevCraft\Core\Http\JsonResponse;
 use DevCraft\Core\Interfaces\AjaxHandlerInterface;
@@ -12,6 +13,7 @@ use DevCraft\Core\Composer\ComposerRuntimeAdapter;
 use DevCraft\Core\Logging\LogGenerator;
 use DevCraft\Modules\Admin\AdminIdentity;
 
+#[AccessRole(AccessRole::ADMIN)]
 #[RequiresSuperAdmin]
 final class DumpAutoloadHandler implements AjaxHandlerInterface {
 

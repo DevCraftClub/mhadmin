@@ -16,6 +16,21 @@ namespace DevCraft\Core\Composer;
 final class ComposerStateReader {
 
 	/**
+	 * mtime файла `devcraft/composer.lock` или `0`, если файла нет.
+	 */
+	public function lockMtime(): int {
+		$lockPath = ROOT_DIR . '/devcraft/composer.lock';
+
+		if(!is_file($lockPath)) {
+			return 0;
+		}
+
+		$mtime = filemtime($lockPath);
+
+		return $mtime === false? 0 : (int) $mtime;
+	}
+
+	/**
 	 * @return array<string, array{name: string, installedVersion: string, isInstalled: bool, source: string}>
 	 */
 	public function installedPackages(): array {

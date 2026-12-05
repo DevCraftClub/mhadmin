@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace DevCraft\Modules\Admin\Ajax;
 
 use DevCraft\Core\Http\AjaxRequest;
+use DevCraft\Core\Http\Attribute\AccessRole;
 use DevCraft\Core\Http\Attribute\RequiresSuperAdmin;
 use DevCraft\Core\Http\JsonResponse;
 use DevCraft\Core\Interfaces\AjaxHandlerInterface;
@@ -14,6 +15,7 @@ use DevCraft\Modules\Admin\Services\PublicAssetWriteService;
 use Throwable;
 
 /** Включение/выключение записи публичного CSS/JS. */
+#[AccessRole(AccessRole::ADMIN)]
 #[RequiresSuperAdmin]
 final class PublicAssetToggleHandler implements AjaxHandlerInterface {
 

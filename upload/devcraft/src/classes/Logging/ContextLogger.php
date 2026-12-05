@@ -55,6 +55,44 @@ final class ContextLogger {
 	}
 
 	/**
+	 * Информационное сообщение.
+	 *
+	 * @since 210.4.3
+	 *
+	 * @param   mixed  $message  Текст или структура; class/method подставит стек.
+	 */
+	public function info(mixed $message): void {
+		$this->log($message, 'info');
+	}
+
+	/**
+	 * Предупреждение (тип warn в каналах).
+	 *
+	 * @since 210.4.3
+	 */
+	public function warn(mixed $message): void {
+		$this->log($message, 'warn');
+	}
+
+	/**
+	 * Ошибка.
+	 *
+	 * @since 210.4.3
+	 */
+	public function error(mixed $message): void {
+		$this->log($message, 'error');
+	}
+
+	/**
+	 * Критическая ошибка.
+	 *
+	 * @since 210.4.3
+	 */
+	public function critical(mixed $message): void {
+		$this->log($message, 'critical');
+	}
+
+	/**
 	 * Записывает событие в каналы логирования через LogGenerator::dispatchLog().
 	 *
 	 * @since 200.4.0

@@ -78,14 +78,14 @@ final class ModuleManifestBuilder {
 			$reflection = new \ReflectionClass($identity);
 		}
 		catch (\ReflectionException $e) {
-			LogGenerator::for(ModuleManifestBuilder::class)
+			LogGenerator::for('ModuleManifestBuilder')
 			            ->log(__('Не удалось получить информацию о модуле: {message}', ['{message}' => $e->getMessage()]));
 
 			return $this;
 		}
 
 		if (!$reflection->isSubclassOf(AbstractModuleIdentity::class)) {
-			LogGenerator::for(ModuleManifestBuilder::class)
+			LogGenerator::for('ModuleManifestBuilder')
 			            ->log(__('Идентификация плагина должна быть подклассом AbstractModuleIdentity'));
 
 			return $this;
@@ -112,7 +112,7 @@ final class ModuleManifestBuilder {
 			$this->meta['licLink'] = $id->licenceAgreement();
 
 		} catch (\Throwable|\Exception $e) {
-			LogGenerator::for(ModuleManifestBuilder::class)
+			LogGenerator::for('ModuleManifestBuilder')
 			            ->log(__('Ошибка при инициализации идентификации модуля: {error}', ['error' => $e->getMessage()]));
 		}
 

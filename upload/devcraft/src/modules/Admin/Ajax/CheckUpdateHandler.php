@@ -16,6 +16,7 @@ declare(strict_types=1);
 
 namespace DevCraft\Modules\Admin\Ajax;
 
+use DevCraft\Core\Http\Attribute\AccessRole;
 use DevCraft\Modules\Admin\AdminIdentity;
 
 use DevCraft\Core\Application;
@@ -31,6 +32,7 @@ use DevCraft\Core\Interfaces\AjaxHandlerInterface;
  * @since      200.4.0
  * @subpackage Modules.Admin
  */
+#[AccessRole(AccessRole::ADMIN)]
 final class CheckUpdateHandler implements AjaxHandlerInterface {
 
 	/**

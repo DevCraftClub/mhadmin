@@ -35,18 +35,26 @@ return [
 			->added([
 				__('AJAX: поле `_dc_debug` в том же JSON-ответе и скрипт `debug.js` для консоли браузера.'),
 				__('Настройка «Аватар через Gravatar» (по умолчанию выкл.); локальный normalize.css без CDN.'),
+				__('AJAX: атрибут `#[AccessRole]` (admin ⊃ mod ⊃ public ⊃ guest); без атрибута — guest; вкладка «Роли доступа AJAX» в настройках.'),
+				__('Журнал: `#[DcLogger]` + trait `UsesDcLogger` → `$this->logs()->info|debug|warn|error|critical(...)`; plugin из Identity.'),
 			])
 			->changed([
 				__('Версия пакета для линейки DLE 21: **210.4.3**.'),
 				__('Реестр AJAX: `[модуль][стадия][метод]` (`admin` / `public` / `mod`); чужой `mod` не подставляет чужой обработчик.'),
 				__('При установке/включении `allow_groups=1`; обновление не затирает список групп; проверка членства на странице раздела.'),
 				__('Страницы ошибок без Google Fonts; CI Actions на commit-SHA; Metro CDN предпочитает versioned URL + sha256 в логе.'),
+				__('Стадии URL (`admin`/`public`/`mod`) — маршрутизация; ACL — `AccessRole`. `allow_guest` на public остаётся на переходный срок.'),
+				__('`debug.js` грузится только вместе с HTML панели отладки (DevCraft / native admin / сайт).'),
+				__('Таблица Composer: повторный sync при смене mtime `composer.lock`; кнопка sync сохранена.'),
 			])
 			->fixed([
 				__('Гостевой `dc_debug` ужесточён; опасные AJAX — группа 1 / `RequiresSuperAdmin`.'),
 				__('Проверка SHA `composer.phar`; безопасный кэш схемы ORM; таймауты загрузок и Telegram; CSRF через `hash_equals`.'),
 				__('Без утечки `dle_login_hash` в 403; заголовки `JsonResponse`; `session_regenerate_id(true)`; ключ обновлений через `DevCraftConfig`.'),
 				__('Шаблон `[has]`: битый блок не останавливает остальные; AJAX пишет ошибки в журнал сервера без вывода на экран; лимит ZIP журнала 1000 записей.'),
+				__('В журнале plugin больше не пишется как FQCN/`::class` на горячих путях ядра и Admin.'),
+				__('AccessRole: без атрибута на admin/mod — fail-closed admin; CSRF без сессии только на public+guest; разбор Group ID принимает пробелы multi.'),
+				__('Панель: `debug.js` из PHP-тега; surface public→admin на AJAX; guest-настройка пояснена.'),
 			])
 		->build(),
 	ChangelogBuilder::create('200.4.2')

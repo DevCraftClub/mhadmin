@@ -334,7 +334,7 @@ final class DataManager {
 				$loaded = require DLEPlugins::Check($manifestFile);
 
 				if(!$loaded instanceof ModuleManifest && !is_array($loaded)) {
-					LogGenerator::for(self::class)->log(
+					LogGenerator::for('DataManager')->log(
 						__('Некорректный manifest.php в «{dir}» — модуль пропущен', ['{dir}' => $entry]),
 						'warning',
 					);
@@ -347,7 +347,7 @@ final class DataManager {
 					: (string) ($loaded['mod'] ?? '');
 
 				if($mod === '') {
-					LogGenerator::for(self::class)->log(
+					LogGenerator::for('DataManager')->log(
 						__('Манифест без mod в каталоге «{dir}» пропущен', ['{dir}' => $entry]),
 						'warning',
 					);
@@ -357,7 +357,7 @@ final class DataManager {
 
 				if(isset($manifests[$mod])) {
 					$previous = $manifests[$mod];
-					LogGenerator::for(self::class)->log(
+					LogGenerator::for('DataManager')->log(
 						__('Дубликат mod «{mod}»: каталог «{prev}» вытеснен «{next}» (побеждает последний)', [
 							'{mod}'  => $mod,
 							'{prev}' => basename($previous->path),
@@ -369,7 +369,7 @@ final class DataManager {
 
 				$manifests[$mod] = ModuleManifest::fromLoaded($mod, $loaded, $modulePath);
 			} catch(Throwable $throwable) {
-				LogGenerator::for(self::class)->log(
+				LogGenerator::for('DataManager')->log(
 					__('Ошибка манифеста «{dir}»: {msg}', [
 						'{dir}' => $entry,
 						'{msg}' => $throwable->getMessage(),

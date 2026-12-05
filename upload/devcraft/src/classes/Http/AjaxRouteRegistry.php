@@ -69,7 +69,7 @@ final class AjaxRouteRegistry {
 		bool $allowGuest = false,
 	): void {
 		if(!in_array($controller, self::STAGES, true)) {
-			LogGenerator::for(AjaxRouteRegistry::class)->log([
+			LogGenerator::for('AjaxRouteRegistry')->log([
 				'error'      => __('Неизвестная стадия AJAX: {controller}', ['{controller}' => $controller]),
 				'mod'        => $mod,
 				'controller' => $controller,
@@ -82,7 +82,7 @@ final class AjaxRouteRegistry {
 		$this->routes[$mod][$controller][$method]     = $handlerClass;
 		$this->guestFlags[$mod][$controller][$method] = $allowGuest;
 
-		LogGenerator::for(AjaxRouteRegistry::class)->debug(__('Регистрирую {method} для {mod}/{controller}', [
+		LogGenerator::for('AjaxRouteRegistry')->debug(__('Регистрирую {method} для {mod}/{controller}', [
 			'{method}'     => $method,
 			'{mod}'        => $mod,
 			'{controller}' => $controller,
@@ -110,7 +110,7 @@ final class AjaxRouteRegistry {
 	 *     $class = $registry->resolve('devcraft', 'admin', 'saveSettings');
 	 */
 	public function resolve(string $mod, string $controller, string $method): ?string {
-		LogGenerator::for(AjaxRouteRegistry::class)->debug(__('Запрашиваю {method} у {mod}/{controller}', [
+		LogGenerator::for('AjaxRouteRegistry')->debug(__('Запрашиваю {method} у {mod}/{controller}', [
 			'{method}'     => $method,
 			'{mod}'        => $mod,
 			'{controller}' => $controller,

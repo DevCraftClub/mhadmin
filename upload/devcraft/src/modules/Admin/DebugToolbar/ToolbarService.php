@@ -285,6 +285,18 @@ final class ToolbarService
 	}
 
 	/**
+	 * URL иконки панели отладки (`Public/debug-icon.svg`).
+	 */
+	private function debugIconUrl(): string {
+		$modulePath = dirname(__DIR__);
+		$file       = $modulePath . '/Public/debug-icon.svg';
+		$v          = is_file($file) ? (string) filemtime($file) : '1';
+
+		return Application::instance()->modulePublicAssetUrl($modulePath)
+			. 'debug-icon.svg?v=' . rawurlencode($v);
+	}
+
+	/**
 	 * Тег `<script debug.js>` с защитой от второго подключения.
 	 */
 	public static function debugJsTag(): string {
@@ -370,9 +382,10 @@ final class ToolbarService
 			$vars = $this->buildRequestVars();
 
 			$this->viewModel = [
-				'total_count' => count($all),
-				'vars'        => $vars,
-				'sections'    => [
+				'total_count'     => count($all),
+				'debug_icon_url'  => $this->debugIconUrl(),
+				'vars'            => $vars,
+				'sections'        => [
 					'time'  => [
 						'label' => 'Время',
 						'count' => 0,

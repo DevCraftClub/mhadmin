@@ -244,7 +244,11 @@
             aria-expanded="false"
         >
             <span class="dc-debug-toolbar__brand" title="Debug" aria-label="Отладка">
-                <span class="mif-bug dc-debug-toolbar__icon" aria-hidden="true"></span>
+                <span
+                    class="dc-debug-toolbar__icon"
+                    style="--dc-debug-icon: url('{{ toolbar.debug_icon_url|e('html_attr') }}')"
+                    aria-hidden="true"
+                ></span>
                 <span class="dc-debug-toolbar__brand-text">Debug</span>
             </span>
             <span class="dc-debug-toolbar__metrics">
@@ -793,13 +797,13 @@
 }
 
 .dc-debug-toolbar__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    line-height: 1;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    background-color: #ffffff;
+    -webkit-mask: var(--dc-debug-icon) center / contain no-repeat;
+    mask: var(--dc-debug-icon) center / contain no-repeat;
 }
 
 .dc-debug-toolbar__metrics,

@@ -46,6 +46,7 @@ return [
 				__('Стадии URL (`admin`/`public`/`mod`) — маршрутизация; ACL — `AccessRole`. `allow_guest` на public остаётся на переходный срок.'),
 				__('`debug.js` грузится только вместе с HTML панели отладки (DevCraft / native admin / сайт).'),
 				__('Таблица Composer: повторный sync при смене mtime `composer.lock`; кнопка sync сохранена.'),
+				__('Панель отладки: иконка `Public/debug-icon.svg` вместо Metro `mif-bug`.'),
 			])
 			->fixed([
 				__('Гостевой `dc_debug` ужесточён; опасные AJAX — группа 1 / `RequiresSuperAdmin`.'),

@@ -115,6 +115,11 @@ final class AccessRoleGate {
 		global $member_id;
 		$gid = (int) ($member_id['user_group'] ?? 0);
 
+		// Как AdminAccess: группа 1 всегда проходит (нельзя случайно выкинуть суперадмина из карты).
+		if($gid === 1) {
+			return true;
+		}
+
 		if($gid <= 0) {
 			return false;
 		}

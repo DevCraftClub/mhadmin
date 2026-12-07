@@ -34,7 +34,7 @@ final class SchemaCacheFile {
 
 		$path = self::path();
 
-		if(!is_file($path)) {
+		if(is_link($path) || !is_file($path)) {
 			return null;
 		}
 

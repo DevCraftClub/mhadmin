@@ -409,7 +409,12 @@ final class SchemaSyncService {
 			return NULL;
 		}
 
-		$path   = $dir . '/cycle_orm_schema.lock';
+		$path = $dir . '/cycle_orm_schema.lock';
+
+		if (is_link($path)) {
+			return NULL;
+		}
+
 		$handle = @fopen($path, 'c');
 
 		if ($handle === FALSE) {
@@ -665,11 +670,42 @@ final class SchemaSyncService {
 		}
 
 		$path = $dir . '/cycle_orm_schema.ser';
-		@file_put_contents($path, serialize([
+
+		if (is_link($path)) {
+			return;
+		}
+
+		$payload = serialize([
 			'version'     => 2,
 			'fingerprint' => $fingerprint,
 			'schema'      => $schema,
-		]), LOCK_EX);
+		]);
+		$tmp = @tempnam($dir, 'dc_schema_');
+
+		if ($tmp === FALSE) {
+			if (!is_link($path)) {
+				@file_put_contents($path, $payload, LOCK_EX);
+			}
+			SchemaCacheFile::reset();
+
+			return;
+		}
+
+		if (@file_put_contents($tmp, $payload) === FALSE) {
+			@unlink($tmp);
+			SchemaCacheFile::reset();
+
+			return;
+		}
+
+		if (!@rename($tmp, $path)) {
+			@unlink($tmp);
+
+			if (!is_link($path)) {
+				@file_put_contents($path, $payload, LOCK_EX);
+			}
+		}
+
 		SchemaCacheFile::reset();
 	}
 

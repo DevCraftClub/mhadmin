@@ -52,19 +52,56 @@ class ComposerDataRepository extends AbstractRepository {
 	}
 
 	/**
+	 * Приводит таблицу к снимку: обновляет/добавляет по `package`, удаляет отсутствующие.
+	 * Сохраняет id существующих строк (без delete-all).
+	 *
 	 * @param   list<array{name:string,version:string,installed:bool,required:bool,plugin?:string,appCode?:string}>  $snapshot
 	 */
 	public function replaceFromSnapshot(array $snapshot): void {
 		$manager = Application::instance()->database()->getManager();
-		/** @var list<ComposerData> $existing */
-		$existing = $this->select()->fetchAll();
 
-		foreach($existing as $entity) {
-			$manager->delete($entity);
+		/** @var array<string, ComposerData> $existingByPackage */
+		$existingByPackage = [];
+
+		foreach($this->select()->fetchAll() as $entity) {
+			if(!$entity instanceof ComposerData || $entity->package === '') {
+				continue;
+			}
+
+			$existingByPackage[$entity->package] = $entity;
 		}
 
+		$seen = [];
+
 		foreach($snapshot as $payload) {
-			$manager->persist(ComposerData::fromArray($payload));
+			$name = (string) ($payload['name'] ?? '');
+
+			if($name === '') {
+				continue;
+			}
+
+			$seen[$name] = true;
+			$entity      = $existingByPackage[$name] ?? null;
+
+			if($entity === null) {
+				$manager->persist(ComposerData::fromArray($payload));
+
+				continue;
+			}
+
+			$entity->plugin    = (string) ($payload['plugin'] ?? $entity->plugin);
+			$entity->package   = $name;
+			$entity->version   = (string) ($payload['version'] ?? $entity->version);
+			$entity->appCode   = (string) ($payload['appCode'] ?? $entity->appCode);
+			$entity->installed = (bool) ($payload['installed'] ?? $entity->installed);
+			$entity->required  = (bool) ($payload['required'] ?? $entity->required);
+			$manager->persist($entity);
+		}
+
+		foreach($existingByPackage as $name => $entity) {
+			if(!isset($seen[$name])) {
+				$manager->delete($entity);
+			}
 		}
 
 		$manager->run();

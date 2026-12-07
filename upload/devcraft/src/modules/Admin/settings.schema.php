@@ -234,7 +234,8 @@ return FormSchemaBuilder::create(AdminIdentity::code())
 	                        ->multi('access_role_guest', __('Роль guest'))
 		                        ->description(
 			                        __('Без сессии DLE (cron и снаружи): CSRF/вход не требуются на стадии public. ')
-			                        . __('Список групп здесь справочный — проверка allows(guest) всегда пропускает. По умолчанию: группа 5.'),
+			                        . __('На стадии public проверка роли guest пропускает без списка групп; на admin/mod — как admin. ')
+			                        . __('Список групп здесь справочный. По умолчанию: группа 5.'),
 		                        )
 		                        ->options($accessRoleGroupOptions)
 		                        ->default('5')

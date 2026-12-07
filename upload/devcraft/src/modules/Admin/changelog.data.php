@@ -57,6 +57,10 @@ return [
 				__('Панель: `debug.js` из PHP-тега; surface public→admin на AJAX; guest-настройка пояснена.'),
 				__('AccessRole: allows(guest) только на public; описание настроек fail-closed; один Reflection на AJAX.'),
 				__('Composer: фильтр php/hhvm точный; sync при пустой таблице только без фильтра; маркер mtime с запасным путём и отсрочкой.'),
+				__('AccessRole: группа 1 всегда проходит allows(); текст guest — только public.'),
+				__('Composer: sync пустой таблицы по criteria; сохранение plugin/appCode; flock; маркеры только в кэше сайта.'),
+				__('Composer: полный sync и точечный upsert под одним flock; снимок — upsert по package без delete-all.'),
+				__('Кэш схемы Cycle: отказ от symlink и атомарная запись файла.'),
 			])
 		->build(),
 	ChangelogBuilder::create('200.4.2')
